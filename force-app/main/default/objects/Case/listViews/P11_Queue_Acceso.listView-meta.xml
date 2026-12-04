@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_Queue_Acceso</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>P11_ResponseDue__c</columns>
+    <columns>P11_Version__c</columns>
+    <filterScope>Queue</filterScope>
+    <label>P11 · Cola Acceso</label>
+    <queue>P11_Acceso</queue>
+</ListView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitlementProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <SObjectType>Case</SObjectType>
+    <active>true</active>
+    <businessHours>P11_Madrid_v1</businessHours>
+    <description>Prueba técnica aislada. No se aplica a los casos operativos.</description>
+    <entryStartDateField>SlaStartDate</entryStartDateField>
+    <exitCriteriaFormula>IsClosed</exitCriteriaFormula>
+    <isVersionDefault>true</isVersionDefault>
+    <milestones>
+        <businessHours>P11_Madrid_v1</businessHours>
+        <milestoneName>P11_Probe_Response</milestoneName>
+        <minutesToComplete>60</minutesToComplete>
+        <useCriteriaStartTime>false</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>P11_Madrid_v1</businessHours>
+        <milestoneName>P11_Probe_Resolution</milestoneName>
+        <minutesToComplete>480</minutesToComplete>
+        <useCriteriaStartTime>false</useCriteriaStartTime>
+    </milestones>
+    <name>P11 Probe v1</name>
+    <versionMaster>P11Probe</versionMaster>
+    <versionNumber>1</versionNumber>
+</EntitlementProcess>

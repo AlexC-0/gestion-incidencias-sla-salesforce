@@ -1,0 +1,24 @@
+{
+  "name": "gestion-incidencias-sla-salesforce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "P11: gestión de casos y compromisos de atención simulada.",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "verify": "node scripts/verify.cjs",
+    "convert": "node scripts/convert.cjs",
+    "sf:verify": "node scripts/salesforce.cjs verify",
+    "sf:inspect": "node scripts/salesforce.cjs inspect",
+    "sf:deploy": "node scripts/salesforce.cjs deploy",
+    "sf:provision": "node scripts/salesforce.cjs provision",
+    "sf:probe": "node scripts/native-probe.cjs",
+    "sf:setup": "node scripts/setup.cjs",
+    "sf:demo": "node scripts/demo.cjs",
+    "sf:races": "node scripts/races.cjs",
+    "verify:metadata": "node scripts/metadata-shape.cjs"
+  },
+  "devDependencies": {
+    "@apexdevtools/apex-parser": "5.3.0",
+    "@xmldom/xmldom": "0.9.12"
+  }
+}

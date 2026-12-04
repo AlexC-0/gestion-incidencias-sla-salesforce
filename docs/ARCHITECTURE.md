@@ -1,0 +1,71 @@
+# Arquitectura y capacidades
+
+Fecha de revisión: 2026-12-04. Estado de decisión: provisional; sin organización P11 disponible para contrastar capacidades.
+
+## Base nativa y complemento
+
+Case conserva el caso comercial de atención. Group y GroupMember implementan colas y pertenencia directa. BusinessHours y Holiday definen jornada y exclusiones. Las listas y los Flows de pantalla son el acceso principal; las páginas de aplicación colocan los Flows en la navegación.
+
+Apex se limita a autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours y registro atómico de hechos. No hay LWC, integraciones ni trabajos programados por caso.
+
+La clasificación se realiza en el trigger before insert, común a Flow, REST operativo y creación nativa Case. No depende de activar assignmentRuleHeader ni de marcar una casilla de pantalla. Se sobrescribe el propietario entrante con la cola de la categoría; General es el respaldo explícito. No se crean reglas de asignación competidoras.
+
+## Entitlements y Milestones
+
+La documentación confirma APIs de procesos, hitos y horas laborables. Esto no acredita disponibilidad, licencias o comportamiento en un entorno concreto.
+
+La carpeta native-probe contiene un proceso mínimo con dos hitos y un manifiesto propio. scripts/native-probe.cjs lo copia a .local/native-probe y lo despliega únicamente después de verificar la procedencia P11. Crea o recupera un Account, Entitlement y Case ficticios, y consulta los dos CaseMilestone producidos. Debe ejecutarse antes de instalar los triggers operativos. Su repetición no elimina los recursos de prueba.
+
+Brechas por comprobar, sin declarar que la plataforma las incumpla:
+
+| Regla | Contraste pendiente |
+| --- | --- |
+| Inicio truncado al minuto | Comparar SlaStartDate, StartDate y TargetDate persistidos. |
+| Cumplimiento inclusivo | Contrastar actuación efectiva en el objetivo y 59 segundos después con el estado nativo. |
+| Pausa exclusiva de resolución | Comprobar criterios por hito y evitar detener primera respuesta. |
+| Reapertura y ciclos | Preservar el hito original de respuesta y los ciclos anteriores. |
+| Versionado y calendario | Comprobar selección, permanencia de objetivos y asociaciones históricas. |
+| Evidencia transaccional | Comprobar terminación del hito y evento propio en una misma transacción. |
+
+La prueba preparada cubre asociación y comportamiento inicial. Las demás filas requieren ensayos adicionales antes de confirmar o cambiar la decisión. Si las capacidades nativas cubren las reglas, debe adaptarse el candidato local para emplearlas antes de activar el recorrido; no se justificaría mantener un calculador alternativo por mera falta de inspección.
+
+## Fuente autoritativa del candidato
+
+En el candidato local, los únicos objetivos operativos son P11_ResponseDue__c y P11_ResolutionDue__c, calculados una vez mediante BusinessHours.addGmt. Ningún Case operativo admite EntitlementId ni edición de campos SLA nativos, por lo que un mismo caso no ejecuta dos motores. El proceso de prueba queda limitado a su caso ficticio previo a la instalación.
+
+El inicio original se toma de System.now durante la creación válida en servidor, después de validar configuración. CreatedDate permanece como marca independiente de la plataforma. El inicio efectivo y las actuaciones se truncan mediante epoch a múltiplos de 60000 ms. El actor no puede aportar fechas por API. El reloj sustituible es privado y solo accesible a las pruebas Apex.
+
+El hecho de primera respuesta conserva fecha original, fecha efectiva, actor, contenido y comparación efectiva menor o igual que el objetivo. Un cumplimiento tardío queda registrado como tardío aunque todavía no se haya ejecutado ningún proceso de vencimientos.
+
+## Integridad, autorización y concurrencia
+
+P11_Agent permite crear, consultar el ámbito autorizado, tomar desde una cola propia y responder casos propios. P11_Supervisor permite además consultar el equipo y reasignar, con motivo, a colas P11 o agentes activos con permiso y pertenencia P11. P11_Configure concede identificación funcional de configuración y lectura de Setup; la publicación de metadatos utiliza el proceso técnico de despliegue. Este permiso no concede operaciones ni edición general.
+
+El acceso efectivo depende también de CRUD, FLS y sharing. Case tiene modelo privado. La consulta del servicio ejecuta with sharing y comprueba los campos pertinentes. Solo se admite pertenencia directa a las colas; los grupos anidados no se interpretan como membresía operativa.
+
+Cada comando de cambio bloquea Case con FOR UPDATE, revalida ámbito y estado y compara la versión observada. Una versión obsoleta produce un conflicto con indicación de actualizar. Las solicitudes se identifican con la combinación de actor y clave y una huella del contenido. Una clave reutilizada con otra intención se rechaza; una repetición exacta devuelve el estado actual sin repetir el hecho.
+
+Los triggers comparan las filas exactas autorizadas en memoria; no existe un interruptor público de escritura. La evidencia de creación solo puede derivarse de Trigger.new en el after insert de Case. La evidencia solo admite inserción desde el servicio, y no admite actualización o borrado. Se bloquea el borrado de Case para evitar cascadas. El servicio revierte al savepoint si falla cualquier parte, incluso si un Flow captura el fallo mediante un conector.
+
+## Versiones y límites
+
+P11_Settings.Active elige la versión para casos nuevos. Las tres políticas de una versión deben usar el mismo calendario. El caso guarda la política serializada, el calendario publicado, los campos observados de BusinessHours y la colección de Holidays observada, además de ambos objetivos. Un cambio de cola o propietario no recalcula nada.
+
+El despliegue conserva huellas de componentes publicados, rechaza cambiar o retirar los anteriores y permite añadir nuevas versiones. Las instantáneas de casos no se reconstruyen en las acciones. La asociación completa Holiday–BusinessHours y la ausencia de cambios administrativos externos requieren contraste de Metadata API en P11: la colección de Holidays observada no sustituye por sí sola la prueba de esa asociación. La implementación valida los festivos declarados con BusinessHours.isWithin.
+
+Los permisos administrativos técnicos de la plataforma permiten cambiar metadatos fuera de este recorrido. No se afirma protección frente a la sustitución administrativa del propio código o de sus controles. La configuración operativa publicada debe gestionarse mediante versiones y el despliegue comprobado.
+
+## Continuidad
+
+La siguiente entrega añadirá ciclos de resolución, pausas no solapadas posteriores a primera respuesta y anteriores al incumplimiento, motivos cerrados y reanudación con tiempo consumido. El incumplimiento será un hecho persistente que no desaparece al pausar o resolver. Reabrir exigirá responsable y motivo, iniciará otro ciclo con política vigente y conservará respuesta y ciclos originales. Cambiar prioridad no alterará la política del ciclo abierto.
+
+El vencimiento se diseñará como revisión de conjunto cada cinco minutos, sujeto a capacidad real, sin prometer puntualidad exacta. También reconocerá actuaciones tardías ya ocurridas antes de la revisión. No existe todavía este procesamiento.
+
+## Referencias oficiales consultadas
+
+- [BusinessHours](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-classes-businesshours.html).
+- [EntitlementProcess](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-entitlementprocess.html).
+- [BusinessHoursSettings](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-businesshourssettings.html).
+- [Comportamiento de parada y reanudación de hitos](https://help.salesforce.com/s/articleView?id=sf.entitlements_milestones_timer_behavior.htm&language=en_US&type=5).
+- [Estructura de FlexiPage desde API 49](https://developer.salesforce.com/blogs/2020/06/learn-moar-sample-gallery-updates-for-summer-20).
+

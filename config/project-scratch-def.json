@@ -1,0 +1,17 @@
+{
+  "orgName": "P11 Incidencias SLA",
+  "edition": "Enterprise",
+  "features": [
+    "ServiceCloud",
+    "Entitlements"
+  ],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "entitlementSettings": {
+      "enableEntitlements": true,
+      "enableEntitlementVersioning": true
+    }
+  }
+}

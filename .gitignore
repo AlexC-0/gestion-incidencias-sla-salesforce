@@ -1,0 +1,8 @@
+.local/
+.sf/
+.sfdx/
+node_modules/
+.env*
+.playwright-mcp/
+coverage/
+*.log

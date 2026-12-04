@@ -1,0 +1,100 @@
+# Instalación y configuración
+
+## Requisitos y aislamiento
+
+Abrir la raíz de este repositorio P11. No ejecutar estos pasos desde otro proyecto. Se requieren Node.js 24, Git y Salesforce CLI. Las herramientas Node usan la instalación local de Salesforce CLI; si su ruta difiere de la instalación npm de Windows, definir P11_SF_CLI_JS con su bin/run.js. No se modifican valores predeterminados ni se crean alias.
+
+La definición de scratch org solicita edición Enterprise, ServiceCloud, Entitlements y versionado de procesos. Es una solicitud de configuración; la disponibilidad efectiva y las licencias deben inspeccionarse después de crear el entorno. Developer Edition solo permite dos licencias Salesforce y no cubre por sí sola el conjunto previsto de actores. Véase [usuarios de scratch org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-users.html).
+
+El único Dev Hub inspeccionado el 2026-12-04 tiene ActiveScratchOrgs con máximo 3 y restantes 0; DailyScratchOrgs tiene máximo 6 y restantes 6. No existe una organización P11 confirmada. No se borra ni se reutiliza ninguna organización anterior para liberar esa capacidad.
+
+## Comprobación local
+
+~~~powershell
+npm ci
+npm test
+npm run verify
+npm run verify:metadata
+npm run convert
+~~~
+
+verify analiza sintaxis Apex, XML y JavaScript. verify:metadata realiza un contraste parcial contra el esquema incluido en la CLI con campos de compatibilidad documentados; no es una validación completa de Metadata API. convert genera una carpeta distinta en .local/conversions por ejecución. Ninguno de estos pasos acredita compilación o ejecución Apex.
+
+## Aprovisionamiento cuando exista cuota
+
+P11_DEV_HUB debe contener una cuenta Dev Hub autenticada explícita. No usar un alias como comprobación de autorización.
+
+~~~powershell
+$env:P11_DEV_HUB = '<cuenta Dev Hub autenticada>'
+npm run sf:provision
+npm run sf:verify
+npm run sf:inspect
+~~~
+
+El aprovisionador primero verifica identidad y cuota. Si la cuota es cero termina antes de crear recursos. Si existe .local/environment.json, lo contrasta en vivo y conserva el entorno. Si existe un intento pendiente, se detiene para evitar una segunda creación; recuperar el jobId con org resume scratch y comprobar su procedencia antes de completar la vinculación.
+
+La vinculación privada conserva proyecto, orgId, cuenta técnica y userId, Dev Hub y su actor, scratchOrgInfoId y actores funcionales. Se contrastan Organization, User, ScratchOrgInfo, estado activo, organización de origen y CreatedById. No se crea esa vinculación con valores inventados. Las autenticaciones pertenecen al almacén privado de la CLI y no se copian al repositorio.
+
+inspect registra en .local capacidades de objetos y campos, accesibilidad y UserLicense. Revisar también el acceso real a Case, BusinessHours, Holiday, Entitlement, CaseMilestone, MilestoneType y SlaProcess. La mera presencia de la opción en el archivo de definición no acredita capacidad.
+
+## Evaluación nativa antes del despliegue operativo
+
+~~~powershell
+npm run sf:probe
+~~~
+
+La prueba usa exclusivamente la organización P11 vinculada, su manifiesto aislado y datos ficticios. El script comprueba que P11CaseService no esté ya instalado. No deshabilita controles operativos ni elimina recursos. Si un despliegue o asociación falla, conservar su evidencia privada y corregir la causa antes de continuar.
+
+Registrar resultados persistidos y completar los contrastes de la [decisión técnica](ARCHITECTURE.md). La prueba inicial no resuelve por sí sola frontera, pausas, reapertura o historial. El candidato BusinessHours solo podrá desplegarse después de documentar brechas concretas de la alternativa nativa en .local/architecture-decision.json, con project P11, orgId exacto, mode business-hours y reason fundamentado. Si la alternativa nativa cubre las reglas, adaptar el candidato antes de instalarlo. Este es un control de consistencia técnica; no una solicitud de aprobación editorial.
+
+## Despliegue y pruebas Apex
+
+~~~powershell
+npm run sf:deploy
+~~~
+
+La herramienta verifica destino y procedencia, comprueba la decisión técnica y las huellas de configuraciones publicadas y ejecuta project deploy start con manifest/package.xml, destino técnico explícito y RunSpecifiedTests para P11CaseServiceTest y P11CalendarTest.
+
+Las pruebas Apex consultan el calendario y festivos reales de P11 con SeeAllData=true. Requieren las cuatro colas, las políticas, los permission sets y el perfil Minimum Access - Salesforce. Crean sus propios usuarios y datos transaccionales de prueba. Esto permite comprobar BusinessHours auténtico; no es una simulación local. Los usuarios de test no equivalen a sesiones operativas de demostración.
+
+Si Salesforce no permite ejecutar las pruebas contra la configuración recién desplegada en una sola operación, comprobar y registrar la transacción de metadatos de configuración y realizar el despliegue con pruebas después, siempre usando el manifiesto definido y el mismo destino P11. No reducir el nivel de prueba para presentar una instalación como aceptada.
+
+No hay despliegue ejecutado actualmente. Su resultado debe registrarse separado de conversión y pruebas locales.
+
+## Actores y datos ficticios
+
+~~~powershell
+npm run sf:setup
+npm run sf:demo
+~~~
+
+setup requiere capacidad para tres actores nuevos: dos agentes y un responsable, con licencia Salesforce. La cuenta técnica mantiene su función administrativa y no recibe permisos operativos por este paso. Las identidades se derivan de la organización P11, usan example.invalid y quedan vinculadas en .local. Antes de crear se comprueban licencias, perfil y procedencia; no se crean actores parciales por falta conocida de licencias. Un bloqueo local impide dos preparaciones simultáneas. Las asignaciones y membresías se consultan antes de insertar, y las identidades existentes solo se recuperan con vínculo o procedencia de un intento P11 registrado.
+
+No se generan contraseñas ni se envían mensajes. org create user autentica las nuevas cuentas mediante el mecanismo del Dev Hub, sin cambiar el destino predeterminado. Las comprobaciones posteriores usan nombres de usuario explícitos y contrastan la identidad de cada sesión.
+
+demo crea cuatro casos con claves estables, uno por clasificación, y realiza toma y primera respuesta simulada del caso de Acceso. Su repetición usa las mismas claves y no duplica hechos. No necesita Account ni Contact porque son opcionales. No crea datos reales. Esta ejecución API secuencial no acredita interfaz ni concurrencia.
+
+## Interfaz
+
+En la conexión de navegador existente, comprobar primero Organization y actor P11. Mantener la ventana y las pestañas actuales de Playwright; no abrir Chrome desde CLI. No utilizar una organización de otro proyecto para demostrar P11.
+
+Abrir la aplicación P11 · Atención, la pestaña P11 · Crear caso y las listas P11. Para tomar o responder, abrir P11 · Atender caso e indicar el Id real del caso consultado. El Flow lee versión y objetivos antes de confirmar y muestra el historial. No permite introducir la versión manualmente. Un conflicto exige volver a abrir el recorrido y leer de nuevo.
+
+El layout Case-P11 Case está suministrado para asignación a los perfiles P11 mediante Setup después de comprobarlo. No se sobrescriben perfiles compartidos automáticamente. La consulta de objetivos e historial también existe dentro del Flow y no depende de la colocación de acciones rápidas o del layout.
+
+Comprobar el recorrido como agente y responsable y el rechazo de una identidad sin operación; no usar la sesión técnica como única demostración. Si una scratch org exige contraseña para una demostración interactiva, gestionar el acceso únicamente mediante mecanismos privados y conservar la misma conexión de navegador. Ese acceso no está preparado ni comprobado actualmente.
+
+## Carreras
+
+~~~powershell
+npm run sf:races
+~~~
+
+El runner verifica las tres sesiones vinculadas y lanza dos procesos cliente en paralelo para TAKE y después dos para RESPOND, con claves distintas y la misma versión observada por pareja. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. No se ha ejecutado actualmente.
+
+## Publicación y evidencias
+
+No cambiar políticas, jornadas o festivos publicados. Añadir componentes versionados, incorporarlos al manifiesto y mover P11_Settings.Active únicamente para casos nuevos. Comparar después las instantáneas y objetivos antiguos con los previos a la publicación. La prueba de publicación v2 está pendiente.
+
+Los archivos .local, .sf, .sfdx, sesiones y salidas privadas están excluidos de Git. Las herramientas conservan una copia privada antes de sustituir un resultado anterior. No ejecutar staging, commits, push ni crear remotos desde estos scripts.
+

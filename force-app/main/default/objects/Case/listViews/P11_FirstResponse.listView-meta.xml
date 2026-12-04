@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_FirstResponse</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.OWNER_NAME</columns>
+    <columns>P11_Category__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>P11_ResponseDue__c</columns>
+    <columns>P11_ResolutionDue__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>P11_RespondedAt__c</field>
+        <operation>equals</operation>
+        <value/>
+    </filters>
+    <label>P11 · Pendientes de primera respuesta</label>
+</ListView>
