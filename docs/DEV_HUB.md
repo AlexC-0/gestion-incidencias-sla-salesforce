@@ -15,9 +15,9 @@ La cuota diaria tiene seis plazas disponibles; no sustituye la cuota simultánea
 
 El único candidato planteado para evaluar retirada es p10-dev. Se conserva p10-validation como instalación posterior con aceptación documentada. El cierre técnico del proyecto no demuestra por sí solo ausencia de uso actual: la decisión requiere valorar el contenido existente y sus respaldos.
 
-## Propuesta concreta de retirada, sin ejecución
+## Propuesta histórica de retirada, sin ejecución
 
-p10-dev contiene, según consultas actuales: 50 Opportunity, 46 Quote, 69 QuoteLineItem, 6 Product2, 7 P10_Application__c y 30 P10_ApplicationItem__c. No se han inventariado íntegramente adjuntos, todos los objetos auxiliares ni todo el contenido binario. No hay un respaldo nuevo verificado y no se ha solicitado ninguna eliminación.
+p10-dev contiene, según la inspección histórica anterior al respaldo: 50 Opportunity, 46 Quote, 69 QuoteLineItem, 6 Product2, 7 P10_Application__c y 30 P10_ApplicationItem__c. No se han inventariado íntegramente adjuntos, todos los objetos auxiliares ni todo el contenido binario. La preparación posterior del respaldo delimitado y sus resultados están en [CAPACITY_DECISION.md](CAPACITY_DECISION.md). No se ha autorizado ni ejecutado la retirada.
 
 Antes de considerar la retirada:
 
@@ -43,3 +43,7 @@ npm run sf:inspect
 ~~~
 
 La creación exige cuota real y conserva cualquier intento pendiente para impedir duplicados. Después se comprobarán las licencias efectivas de la scratch org P11 antes de crear actores. Las licencias de otros entornos no se trasladan, ni se presuponen plazas nuevas en la cuenta Developer. El escenario de validación conserva dos agentes y un responsable cuando la capacidad comprobada lo permita; si no, se declarará la limitación sin presentar administración como prueba de permisos restringidos.
+
+## Actualización de entrega 4
+
+Se verificó en lectura la procedencia exacta de p10-dev y se preparó el respaldo delimitado autorizado fuera de los repositorios. No se modifica la cuota simultánea con una exportación de lectura. El contenido, hashes, relaciones no recuperables y límites de restauración se registran en [CAPACITY_DECISION.md](CAPACITY_DECISION.md). La decisión de retirada sigue separada y pendiente.

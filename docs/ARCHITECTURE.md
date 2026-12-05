@@ -72,3 +72,9 @@ Se utiliza exclusivamente la cuenta Developer y Dev Hub existentes. El ámbito d
 - [BusinessHoursSettings](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-businesshourssettings.html).
 - [Comportamiento de parada y reanudación de hitos](https://help.salesforce.com/s/articleView?id=sf.entitlements_milestones_timer_behavior.htm&language=en_US&type=5).
 - [Estructura de FlexiPage desde API 49](https://developer.salesforce.com/blogs/2020/06/learn-moar-sample-gallery-updates-for-summer-20).
+
+## Evidencias y aceptación integral
+
+La captura v2 valida procedencia de cada escalado, no solo el origen del barrido seleccionado. Recupera ejecuciones por referencias exactas y todas las páginas, incluidos productores anteriores. Vincula organización y cuenta técnica, Run, Batch terminado sin errores, clases nativas y ScheduledApex.CronTriggerId con el CronTrigger real, su propietario, expresión y disparos. Contrasta marcas del hecho dentro de su ejecución. Productores y confirmación posterior quedan separados; los artefactos antiguos sin ese grafo no se aceptan como demostración autónoma. Los trabajos nativos históricos pueden desaparecer por retención: la falta de procedencia deja el criterio pendiente, no se sustituye por formato de ID.
+
+Los recibos nuevos de despliegue incluyen orgId, project y huella de fuentes anterior a la operación. Si las fuentes cambian, se conserva el resultado pero no se publica como correspondencia acreditada. El reporte distingue comprobación local, conversión, compilación registrada y pruebas reales pendientes. [ACCEPTANCE.md](ACCEPTANCE.md) y config/acceptance-plan.json son la matriz integral; la herramienta local no acepta V1.

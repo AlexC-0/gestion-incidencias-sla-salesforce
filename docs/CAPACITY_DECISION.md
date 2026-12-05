@@ -1,0 +1,45 @@
+﻿# Decisión de capacidad y respaldo previo
+
+Fecha: 2026-12-05. Candidato único: p10-dev, instalación original de P10. Se mantiene p10-validation. La identidad técnica, organización, Dev Hub, registro activo de creación, creador y caducidad se contrastaron en lectura antes y después del respaldo. La caducidad registrada es 2027-01-02. El cierre fuente corresponde a 21279c9f5c85bd9c12b389dd253ebc784dbc9b7e; no había cambios de fuentes versionadas pendientes en P10.
+
+## Contenido delimitado y respaldado
+
+| Objeto | Filas exportadas y contrastadas |
+| --- | ---: |
+| Account | 1 |
+| Contact | 0 |
+| Opportunity | 50 |
+| OpportunityLineItem | 59 |
+| Quote | 46 |
+| QuoteLineItem | 69 |
+| Product2 | 6 |
+| Pricebook2 | 1 |
+| PricebookEntry | 40 |
+| P10_Request__c | 253 |
+| P10_Application__c | 7 |
+| P10_ApplicationItem__c | 30 |
+| Total del grafo comercial autorizado | 562 |
+| Attachment / Document / ContentDocument / ContentVersion | 0 en cada objeto |
+| ContentDocumentLink del grafo | 0 |
+
+El respaldo se conserva en un directorio privado de respaldos p10-dev, fuera de P11 y P10, con acceso local restringido. Su ubicación exacta e identidad de destino quedan en la evidencia privada, sin incorporar datos ni identificadores P10 al repositorio P11.
+
+Se recuperaron fuentes del commit y configuración nativa por Metadata API con estado Succeeded y 58 entradas ZIP. Se comprobaron CRC y extracción de ambos ZIP. Las consultas recuperaron todas las páginas; las 253 solicitudes requieren dos. Una segunda lectura del mismo grafo coincide con la exportación y conserva 13 páginas de JSON original, incluidos sus lexemas decimales. Se guardaron referencias necesarias de 9 identidades, 4 permisos P10, 4 asignaciones, 1 grupo, 5 miembros, 2 perfiles y 84 comparticiones de oportunidades. No se exportaron contraseñas, sesiones, tokens ni almacenes de autenticación.
+
+El inventario SHA-256 verifica 329 archivos sin discrepancias; se comprobaron 76 JSON de datos, páginas, esquemas y metadatos. La guía privada RESTORE.md y verify-hashes.cjs permiten inspeccionar contenido y repetir su comprobación. Estos resultados no constituyen una prueba de restauración.
+
+## Límites encontrados
+
+34 PricebookEntry conservan 68 referencias a 17 Product2 y 2 Pricebook2 que la cuenta técnica no recuperó ni mediante queryAll. Ninguna de las 59 líneas de oportunidad ni de las 69 líneas de presupuesto utiliza esas 34 entradas. Se conservan las entradas y los IDs de sus padres no recuperables, sin inventar sus datos ni afirmar que se conoce la causa de su ausencia.
+
+El usuario de sistema AutomatedProcess referencia un perfil no devuelto por la consulta. Los perfiles de actores funcionales quedan mapeados; no se trata ese usuario de sistema como una identidad importable. Además, 34 Opportunity.LastAmountChangedHistoryId apuntan a historia nativa fuera del alcance comercial delimitado; no se exportó OpportunityHistory. Se conservan los diagnósticos iniciales y finales y estas exclusiones.
+
+No se incluyen papelera, objetos fuera del grafo autorizado ni trazas privadas potencialmente sensibles. Las lecturas sucesivas no forman una instantánea transaccional global. La aprobación específica del respaldo delimitado resolvió el rechazo automático inicial de una exportación más amplia. La retirada nunca estuvo incluida ni se ejecutó. No se ha modificado funcionalmente P10 ni se han reasignado identidades o permisos.
+
+## Reconstrucción y consecuencias
+
+La reconstrucción funcional exige una nueva organización P10 propia, definición y procedencia nuevas, despliegue exclusivo de su manifiesto, actores según licencias reales, catálogo idempotente y pruebas de aceptación. Los IDs y autenticaciones nuevos se mantienen separados de P11. Las comparticiones derivadas y usuarios de sistema deben generarse en su nuevo destino.
+
+La restauración histórica es otra operación: las guardas de P10 impiden insertar de forma ordinaria solicitudes, decisiones y aplicaciones protegidas. No existe un importador histórico autorizado y validado que recupere idénticos los 46 presupuestos, 253 solicitudes, 7 aplicaciones y 30 filas de aplicación. El respaldo conserva esos hechos como evidencia consultable; el sembrado no los repone. Tampoco se promete restaurar referencias cuyos padres o historia nativa no se incluyeron o no fueron recuperables.
+
+Retirar p10-dev destruiría el destino y sus IDs, sesiones y datos vivos. Conservar p10-validation no demuestra que incluya el mismo historial. La autorización del respaldo no autoriza la retirada. La intervención mínima posible es una decisión posterior específica sobre la organización exacta identificada en identity.json, aceptando expresamente estos límites; si ese historial debe seguir operativo en Salesforce, no retirar hasta ampliar y demostrar la restauración, o conservar el entorno hasta su caducidad natural. Esta decisión sigue pendiente. No se ha liberado capacidad.

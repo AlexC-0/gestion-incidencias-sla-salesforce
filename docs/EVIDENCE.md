@@ -1,6 +1,22 @@
 # Evidencia de las entregas
 
-## Entrega 3 · 2026-12-05
+## Corrección de evidencias y preparación de entrega 4 · 2026-12-05
+
+main local y remoto se contrastaron en b5fcec76acecc3349f4b4eb418557a0388082855. Las entregas 1–3 están publicadas; los cambios de esta fase no se han enviado ni preparado en staging. La matriz vigente está en [ACCEPTANCE.md](ACCEPTANCE.md) y el estado en [STATUS.md](STATUS.md).
+
+Ocho regresiones nuevas reprodujeron la aceptación incorrecta de procedencias manuales, desconocidas o incoherentes y la ausencia de separación productor/confirmación. Dos regresiones posteriores detectaron contadores de disparos y ScheduledApex terminado antes de la ejecución. Se corrigieron y aprobaron. La captura recupera ahora todos los IDs referenciados, trabajos Batch y ScheduledApex, clases y triggers nativos, identidad/organización y fechas. No se presentan fixtures locales como observación autónoma.
+
+Resultado local: 53 comprobaciones; análisis de 17 archivos Apex y 183 XML; estructura parcial de 187 XML y conversión correcta. El nuevo ejecutor de aceptación conserva logs y huella de fuentes; la matriz cubre 18 criterios. Compilación, Apex, API, interfaz, carreras y scheduler reales P11 siguen sin ejecutarse. No hay vínculo P11 y no se reconsultó cuota sin indicio de cambio.
+
+Se verificó y respaldó en lectura el candidato p10-dev, tras autorización específica del alcance delimitado. La copia privada externa contiene fuentes del cierre, Metadata API Succeeded, 562 filas comerciales y referencias autorizadas. Se comprobaron todas las páginas, incluidos 253 P10_Request en dos páginas, y 13 páginas de JSON original con valores coincidentes. ZIP legibles, 76 JSON analizados y 329 huellas SHA-256 sin discrepancias. El inventario de archivos y adjuntos fue cero.
+
+La integridad identificó 34 PricebookEntry con 68 referencias a 17 productos y dos listas no recuperados por queryAll; ninguna línea de oportunidad o presupuesto del grafo las utiliza. Queda una referencia de perfil AutomatedProcess no recuperada y 34 referencias a OpportunityHistory fuera del alcance exportado. Los diagnósticos se conservan. No se promete restauración idéntica ni importación de historia protegida. No se modificaron datos, actores o permisos de P10 ni se retiró ningún entorno.
+
+La revisión editorial abarca todos los materiales propios publicables y conserva licencias y referencias legítimas. Los datos e IDs privados del respaldo no se incorporan al repositorio. La V1 sigue abierta. Los apartados posteriores describen observaciones históricas, no la publicación o aceptación actuales.
+
+## Registro histórico de entrega 3 · 2026-12-05
+
+Estado anterior a su publicación posterior en b5fcec7; las referencias y cantidades siguientes se conservan como hechos fechados.
 
 main local y remoto contrastados en lectura: 7a905c298ae3d699f84c3e129a59be27bbc0d02a. La entrega 2 está en esa referencia; la entrega 3 permanece sin staging, commit ni push. No existe vínculo privado de organización P11. No se ha repetido el inventario ni ejecutado retirada, desactivación o reutilización de entornos anteriores.
 

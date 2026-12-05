@@ -4,7 +4,7 @@
 
 Abrir la raíz de este repositorio P11. No ejecutar estos pasos desde otro proyecto. Se requieren Node.js 24, Git y Salesforce CLI. Las herramientas Node usan la instalación local de Salesforce CLI; si su ruta difiere de la instalación npm de Windows, definir P11_SF_CLI_JS con su bin/run.js. No se modifican valores predeterminados ni se crean alias.
 
-La definición de scratch org solicita edición Enterprise, ServiceCloud, Entitlements y versionado de procesos. Es una solicitud de configuración; la disponibilidad efectiva y las licencias deben inspeccionarse después de crear el entorno. Developer Edition solo permite dos licencias Salesforce y no cubre por sí sola el conjunto previsto de actores. Véase [usuarios de scratch org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-users.html).
+La definición de scratch org solicita edición Enterprise, ServiceCloud, Entitlements y versionado de procesos. Es una solicitud de configuración; la disponibilidad efectiva y las licencias deben inspeccionarse después de crear el entorno. La capacidad para actores se determina por UserLicense en el destino real; no se extrapola una cuota universal de otra edición ni del Dev Hub. Véase [usuarios de scratch org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-users.html).
 
 El inventario histórico realizado durante la entrega 2 el 2026-12-05 registró que el único Dev Hub autenticado tenía ActiveScratchOrgs con máximo 3 y restantes 0; DailyScratchOrgs tiene máximo 6 y restantes 6. En la revisión de la entrega 3 sigue sin existir .local/environment.json; no se ha repetido el inventario por falta de un indicio nuevo de cambio. No se borra ni se reutiliza ninguna organización anterior para liberar esa capacidad.
 
@@ -111,3 +111,11 @@ Abrir P11 · Supervisión, las listas de ciclos y los escalados; demostrar ámbi
 No cambiar políticas, jornadas o festivos publicados. Añadir componentes versionados, incorporarlos al manifiesto y mover P11_Settings.Active únicamente para casos nuevos. Comparar después las instantáneas y objetivos antiguos con los previos a la publicación. La prueba de publicación v2 está pendiente.
 
 Los archivos .local, .sf, .sfdx, sesiones y salidas privadas están excluidos de Git. Las herramientas conservan una copia privada antes de sustituir un resultado anterior. No ejecutar staging, commits, push ni crear remotos desde estos scripts.
+
+## Regresión y preparación de aceptación de entrega 4
+
+La entrega 3 está publicada en b5fcec7. Usar `npm run acceptance -- plan`, `npm run acceptance -- local` y `npm run acceptance -- report` para obtener un conjunto local reproducible ligado a fuentes. El último comando no consulta Salesforce ni equivale a aceptación. Tras una instalación real, conservar el recibo con project, orgId, huella y fuentes sin cambios, y los resultados de las cuatro clases Apex. Los recibos heredados se conservan sin atribuirlos al candidato actual.
+
+El recorrido API adicional es `npm run sf:lifecycle`; el plan privado permite recuperar la misma clave tras interrupción y --new solo crea otro escenario explícito terminado el anterior. Un bloqueo local residual tras caída requiere comprobar que no haya proceso activo antes de resolverlo; no borrar planes o recibos para forzar repetición.
+
+[ACCEPTANCE.md](ACCEPTANCE.md) detalla evaluación nativa, instalación nueva, publicación v2, interfaz con actores restringidos, carreras y recuperación. La captura de escalado exige procedencia v2 por cada Run__c, trabajos y triggers compatibles de la misma organización, con todas las páginas. Un barrido posterior sin nuevos escalados puede confirmar existencia, pero no se informa como productor.

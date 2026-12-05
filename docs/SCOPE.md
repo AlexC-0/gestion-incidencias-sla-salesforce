@@ -63,7 +63,7 @@ La implementación local no depende de disponer de un entorno Salesforce ni de h
 | Política y calendario versionados | Snapshots por ciclo y publicación inmutable | Fixtures de validación de configuración | Publicación incremental v2 y regresión real pendientes |
 | Ciclo vigente, pausas y resultados históricos visibles | Flow de atención | XML y referencias | Demostración de pantalla pendiente |
 
-## Entrega 3 implementada como candidato local
+## Entrega 3 publicada, pendiente de aceptación
 
 | Criterio | Implementación | Verificación real / aceptación |
 | --- | --- | --- |
@@ -75,6 +75,12 @@ La implementación local no depende de disponer de un entorno Salesforce ni de h
 | Supervisión | Listas y Flow paginado, estado técnico y permisos separados | CRUD/FLS/sharing y recorrido de pantalla pendientes |
 
 No se aceptan estas funciones por la comprobación local. La arquitectura sigue provisional y no se programa por caso. [DEADLINES.md](DEADLINES.md) recoge contrato y procedimientos.
+
+## Entrega 4: preparación integral
+
+Se corrige el defecto de atribución autónoma: los hechos exigen procedencias reales recuperadas por Id, organización/identidad coherentes, trabajos y triggers compatibles y fechas dentro de la ejecución productora. Se separan generación y confirmación posterior. Se preparan recorrido API de dos ciclos, regresión local con huella de fuentes, recibos de despliegue vinculados y matriz de 18 criterios. Las comprobaciones locales no aceptan la lógica Salesforce.
+
+[ACCEPTANCE.md](ACCEPTANCE.md) registra criterio → implementación → evidencia → resultado → pendiente y procedimientos completos. El respaldo delimitado de capacidad se conserva fuera de P11, con límites explícitos y sin retirada. Preparación y aceptación son estados distintos; V1 continúa abierta.
 
 ## Exclusiones
 

@@ -1,36 +1,48 @@
 ﻿# Estado de las entregas
 
-Fecha: 2026-12-05, Europe/Madrid. main local y main remoto contrastados en lectura: 7a905c298ae3d699f84c3e129a59be27bbc0d02a, correspondiente a los ciclos de la entrega 2. La entrega 3 permanece en el árbol de trabajo, sin staging, commit ni push. La V1 sigue abierta.
+Fecha: 2026-12-05, Europe/Madrid. main local y remoto contrastados en lectura: b5fcec76acecc3349f4b4eb418557a0388082855. Las entregas 1–3 están publicadas en esa referencia; continúan pendientes de aceptación en Salesforce. Los cambios de entrega 4 permanecen locales, sin staging, commit ni push. La V1 sigue abierta.
 
 ## Estados separados
 
-| Área | Implementado | Comprobado localmente | Comprobado en Salesforce | Aceptación |
-| --- | --- | --- | --- | --- |
-| Entrega 1 | Candidato de creación, clasificación, toma y primera respuesta | Contratos, configuración, sintaxis y conversión | Sin destino P11; no compilado ni ejecutado | Pendiente |
-| Entrega 2 | Ciclos, resolución, pausas, reanudación, reapertura, prioridad e interfaz Flow | Contratos, protección declarada, sintaxis y conversión | Pruebas Apex preparadas, sin ejecución P11 | Pendiente |
-| Entrega 3 | Detector, escalados únicos, lotes, programación, recuperación y supervisión | 39 comprobaciones, gramática Apex, XML, estructura parcial y conversión | Apex, API, carreras, interfaz y scheduler autónomo pendientes | Pendiente |
-| Recursos | Se mantiene la cuenta y Dev Hub existentes | No existe .local/environment.json | No se ha repetido inventario de capacidad en esta entrega | Ningún entorno anterior modificado |
+| Área | Implementación / preparación | Comprobación local | Salesforce P11 / aceptación |
+| --- | --- | --- | --- |
+| Entrega 1 | Creación, clasificación, toma y primera respuesta publicadas | Contratos, configuración, sintaxis y conversión | Sin compilación o ejecución; pendiente |
+| Entrega 2 | Ciclos, resolución, pausas, reapertura y prioridad publicados | Contratos y guardas declaradas | Apex y recorrido real pendientes |
+| Entrega 3 | Detector, escalados, lotes, scheduler y supervisión publicados | Implementación revisada; captura corregida en entrega 4 | API, carreras e interfaz pendientes; autonomía no demostrada |
+| Entrega 4 | Procedencia v2, regresión integral, recorrido API de dos ciclos y matriz de 18 criterios | 53 comprobaciones; análisis de 17 Apex y 183 XML; contraste parcial y conversión | Preparación disponible; aceptación no completada |
+| Recursos | Cuenta y Dev Hub existentes conservados | Sin .local/environment.json P11 | Sin despliegue P11; no se retiraron entornos |
+| Respaldo de capacidad | Exportación delimitada de p10-dev autorizada y preparada fuera de ambos proyectos | 562 filas, páginas completas, ZIP y hashes comprobados con límites | Lectura real P10 exclusivamente; no valida P11 ni libera capacidad |
 
-## Implementación de la entrega 3
+## Corrección de evidencias
 
-Primera respuesta original y resolución por ciclo se revisan de manera independiente. Se usa el objetivo vigente de cada ciclo, se excluyen pausas del vencimiento por tiempo y se detectan actuaciones tardías ya registradas y ciclos antiguos. El escalado es un hecho inmutable separado con identidad única persistente y marcas de objetivo, incumplimiento, detección y escalado. Conserva las versiones, política, calendario y contexto observados, sin modificar propietario, prioridad ni ciclos históricos.
+El defecto permitía atribuir autonomía a escalados manuales al presentar otro barrido programado. La captura v2 recupera los Run__c reales y sus trabajos/clases/triggers nativos de la misma organización y cuenta verificadas. Rechaza productores manuales, desconocidos o fallidos, fechas fuera del intervalo y trabajos o triggers incompatibles. Contrasta también disparos suficientes y terminación del ScheduledApex. Recupera todas las referencias y páginas, sin límite de últimas ejecuciones.
 
-El procesamiento usa QueryLocator sin límite global y lotes de 10; relee bajo Case → ciclo, aísla fallos por candidato y reintenta en el siguiente barrido. Conserva incidencias y recuperaciones, estado de ejecución y errores asíncronos. La programación candidata son doce franjas horarias separadas cinco minutos, con IDs propios registrados e instalación idempotente. El coste del barrido de todo el historial y la cadencia efectiva requieren medición real.
+producingRuns y confirmation separan generación y barrido posterior; una repetición puede producir cero hechos y confirmar los anteriores. Los artefactos viejos sin procedencia v2 no acreditan autonomía. Las regresiones reprodujeron el defecto antes de la corrección y pasan después. Son pruebas del validador local, no ejecuciones de scheduler.
 
-La aplicación incorpora listas y un Flow de supervisión paginada, con contexto operativo y lectura de salud restringida al responsable. Los permisos técnicos se separan de los de atención. El origen Manual o Scheduled impide atribuir funcionamiento autónomo a una llamada directa.
+Los recibos nuevos de despliegue vinculan project, orgId y fuentes anteriores a la operación. Si cambian las fuentes, no se acredita correspondencia. El recorrido sf:lifecycle conserva solicitudes, claves y plan ligado a fuentes, verifica dos ciclos y tres identidades y compara historia y objetivos; está preparado, no ejecutado.
 
-## Comprobaciones ejecutadas
+## Verificaciones y resultados
 
-npm test: 39 aprobadas, 0 fallidas. npm run verify: 17 archivos Apex y 183 XML analizados. npm run verify:metadata: 187 XML contrastados con el esquema parcial disponible. npm run convert: manifiesto convertido en una carpeta privada nueva, sin despliegue. Las cantidades describen el candidato local; no son resultados de compilación semántica ni ejecución Apex.
+| Fase | Resultado real |
+| --- | --- |
+| Implementación y preparación | Revisadas mediante matriz y referencias existentes |
+| Regresión local | 53 comprobaciones aprobadas; no lógica Apex ejecutada |
+| Sintaxis / XML | 17 archivos Apex y 183 XML analizados |
+| Estructura Metadata | 187 XML contrastados con esquema parcial; no XSD completo |
+| Conversión | Manifiesto convertido sin despliegue |
+| Compilación y despliegue P11 | No ejecutados |
+| Pruebas Apex P11 | Preparadas, no ejecutadas |
+| API P11 | Herramientas preparadas, no ejecutadas |
+| Interfaz P11 | Sin demostración |
+| Concurrencia real | Sin evidencia de solapamiento en servidor |
+| Scheduler autónomo | Sin observación real; llamada manual y test no lo acreditan |
 
-La invocación de estado técnico sin vínculo P11 se rechaza antes de consultar o mutar Salesforce. P11DeadlineTest prepara 16 escenarios; el contrato local de evidencias rechaza origen manual, ejecución incompleta, errores, falta de escalados, duplicados, cambios operativos y frontera temporal incoherente. No se ha ejecutado el ensayo de volumen.
+npm run acceptance -- local conserva resultados de cada fase local y huella de fuentes en una ejecución privada nueva. report mantiene V1 abierta y no vuelve a contrastar sesiones ni acepta Salesforce. [ACCEPTANCE.md](ACCEPTANCE.md) contiene la matriz criterio → implementación → evidencia → resultado → pendiente y los procedimientos reproducibles.
 
-## Recursos y bloqueos
+## Respaldo y bloqueos concretos
 
-No existe un destino P11 vinculado. El inventario de capacidad realizado durante la entrega 2 se conserva como evidencia histórica: tres scratch orgs activas de tres y licencias limitadas en las organizaciones existentes. No hay motivo nuevo para repetirlo en esta fase y no se presenta como consulta renovada. No se ha ejecutado la propuesta sobre p10-dev, ni se ha reutilizado el Playground. No se solicitan cuentas, Dev Hubs o servicios de pago.
+El respaldo privado p10-dev contiene fuentes, configuración nativa, 562 filas comerciales y sus referencias autorizadas, 13 páginas de JSON original y verificaciones SHA-256 de 329 archivos. Las 253 solicitudes se recuperaron en dos páginas. No había archivos o adjuntos que descargar. Los límites incluyen 34 entradas de catálogo con padres no recuperables, un perfil de usuario de sistema y referencias a historia nativa no exportada; no existe prueba de restauración idéntica de historia protegida. [CAPACITY_DECISION.md](CAPACITY_DECISION.md) detalla contenido y consecuencias.
 
-La ausencia de destino mantiene pendientes compilación, instalación del manifiesto, evaluación nativa completa, despliegue y pruebas Apex, publicación incremental v2, calendario y asociaciones reales de festivos, permisos efectivos, API, carreras, recorrido de pantalla, volumen entre lotes y demostración autónoma del scheduler. La arquitectura continúa provisional en los puntos sin contrastar. No se acepta una funcionalidad por sintaxis o conversión local.
+No hay destino P11 vinculado. El inventario histórico registró tres scratch orgs activas de tres; no se reconsultó capacidad sin un indicio nuevo de cambio. La verificación y respaldo de p10-dev fueron de lectura y no liberaron capacidad. p10-validation, P09 y el Playground se conservaron. No se solicitan nuevas cuentas, Dev Hubs ni servicios de pago.
 
-## Próximo paso
-
-Cuando exista capacidad confirmada en el Dev Hub existente, preparar o verificar exclusivamente un destino propio P11 conforme a INSTALLATION. Ejecutar el contraste nativo y decidir la arquitectura antes del despliegue; después validar las tres entregas, actores con licencias reales, calendario versionado, continuidad y programación observada. El desarrollo local puede continuar mientras la aceptación de entregas anteriores permanece abierta. [DEADLINES.md](DEADLINES.md) contiene los procedimientos reproducibles y sus límites.
+La decisión mínima pendiente sobre capacidad requiere autorización específica de retirada del recurso exacto y aceptación de las pérdidas y límites del respaldo; esa autorización no se ha concedido ni ejecutado. Si se necesita conservar la historia viva, debe mantenerse el destino o demostrarse antes su restauración. Tras capacidad confirmada, preparar P11 propio, completar el contraste nativo y ejecutar todas las fases reales. La arquitectura sigue provisional y V1 no se cierra.

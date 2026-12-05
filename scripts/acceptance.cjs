@@ -1,0 +1,17 @@
+﻿'use strict';
+require('./lib/root.cjs').assertRoot();
+const fs=require('node:fs'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');const {save}=require('./lib/sf.cjs'),{need}=require('./lib/guard.cjs'),{fingerprint}=require('./lib/source.cjs'),{validatePlan,deploymentEvidence}=require('./lib/acceptance.cjs');
+function main(){
+ const mode=process.argv[2]||'plan';need(['plan','local','report'].includes(mode),'Use plan, local o report; este comando no despliega ni acepta V1.');const plan=validatePlan(JSON.parse(fs.readFileSync('config/acceptance-plan.json','utf8')),fs.existsSync),source=fingerprint();
+ if(mode==='plan'){console.log(JSON.stringify({project:'P11',criteria:plan.criteria.length,phases:plan.phases,sourceDigest:source.digest,v1:'open',platformAcceptance:'pending'},null,2));return;}
+ if(mode==='local'){
+  const root='acceptance/runs/'+new Date().toISOString().replaceAll(':','-')+'-'+crypto.randomUUID(),checks=[['tests',['--test',...fs.readdirSync('test').filter(f=>f.endsWith('.test.cjs')).sort().map(f=>'test/'+f)]],['syntax',['scripts/verify.cjs']],['metadata',['scripts/metadata-shape.cjs']],['conversion',['scripts/convert.cjs']]],results=[];
+  for(const [name,args] of checks){const startedAt=new Date().toISOString(),r=spawnSync(process.execPath,args,{encoding:'utf8',windowsHide:true,timeout:180000,maxBuffer:20*1024*1024});const result={name,startedAt,completedAt:new Date().toISOString(),exitCode:r.status,stdout:r.stdout||'',stderr:r.stderr||'',error:r.error?.code};save(root+'/'+name+'.json',result);results.push({name,exitCode:r.status,file:root+'/'+name+'.json'});if(r.status!==0)break;}
+  const current=fingerprint();const receipt={project:'P11',sourceDigest:source.digest,unchangedDuringChecks:source.digest===current.digest,results,success:results.length===checks.length&&results.every(r=>r.exitCode===0)&&source.digest===current.digest,platformExecuted:false};save(root+'/result.json',receipt);save('acceptance/local-latest.json',receipt);need(receipt.success,'La regresión local no terminó correctamente; consultar resultados privados.');console.log('Regresión local y conversión completadas; no se ha ejecutado Salesforce ni aceptado V1.');return;
+ }
+ const bindingFile='.local/environment.json',binding=fs.existsSync(bindingFile)?require('./lib/guard.cjs').validateBinding(JSON.parse(fs.readFileSync(bindingFile,'utf8'))):null,read=file=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;
+ const compilation=binding?deploymentEvidence(read('.local/deploy-result.json'),binding.orgId,source.digest):{status:'pending',reason:'No existe un destino P11 vinculado.'};
+ const result={project:'P11',checkedAt:new Date().toISOString(),sourceDigest:source.digest,preparation:'candidate',local:(()=>{const r=read('.local/acceptance/local-latest.json');return r&&r.sourceDigest===source.digest&&r.unchangedDuringChecks&&r.success?{status:'passed',receipt:r}:{status:'pending-or-stale'};})(),compilation,apex:compilation.apex||'pending',api:'pending-review',interface:'pending',concurrency:'pending-server-overlap',autonomousScheduler:'pending-provenance-capture',criteria:plan.criteria.map(c=>({id:c.id,title:c.title,implementation:'candidate',preparedEvidence:c.preparedEvidence,acceptance:'pending-platform'})),v1:'open',accepted:false};
+ save('acceptance/report.json',result);console.log(JSON.stringify({criteria:plan.criteria.length,compilation,platformBindingPresent:!!binding,accepted:false,v1:'open'},null,2));
+}
+try{main();}catch(e){console.error(e.message);process.exitCode=1;}

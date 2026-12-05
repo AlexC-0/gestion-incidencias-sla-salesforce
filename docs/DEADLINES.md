@@ -1,6 +1,6 @@
-﻿# Vencimientos, escalado y supervisión
+# Vencimientos, escalado y supervisión
 
-Estado: candidato local de la entrega 3, pendiente de compilación y aceptación en Salesforce. Se conserva el modelo y los avances de las entregas 1 y 2.
+Estado: implementación de la entrega 3 publicada en b5fcec7, pendiente de compilación y aceptación en Salesforce. La entrega 4 corrige la captura de procedencias. Se conserva el modelo y los avances de las entregas 1 y 2.
 
 ## Identidad y tiempo
 
@@ -68,7 +68,7 @@ npm run sf:processor -- prepare-volume
 npm run sf:processor -- capture-volume
 ~~~
 
-prepare-volume crea 200 casos ficticios High con el agente vinculado, en una operación allOrNone. Conserva claves e intento privado para recuperar una respuesta perdida sin duplicar la cohorte. capture-volume debe ejecutarse después del objetivo real de respuesta, del minuto inclusivo y de un barrido autónomo completo. Antes de ese momento rechaza la aceptación y conserva la captura. Exige 200 escalados únicos, objetivos y fechas coherentes, propietario/prioridad/versión operativa conservados, origen Scheduled, trigger real, al menos 20 lotes completados y ningún error. Esta comprobación no acepta por sí sola el resto de V1. Los datos no se borran.
+prepare-volume crea 200 casos ficticios High con el agente vinculado, en una operación allOrNone. Conserva claves e intento privado para recuperar una respuesta perdida sin duplicar la cohorte. capture-volume debe ejecutarse después del objetivo real de respuesta, del minuto inclusivo y de un barrido autónomo completo. Antes de ese momento rechaza la aceptación y conserva la captura. Exige 200 escalados únicos, objetivos y fechas coherentes, propietario/prioridad/versión operativa conservados, al menos veinte lotes de confirmación completos y ningún error. Cada hecho se vincula a su Run__c real y a trabajos Batch y ScheduledApex y CronTrigger nativos compatibles, de la misma organización y cuenta verificadas. Recupera todas las referencias y páginas, no las últimas veinte ejecuciones. producingRuns informa productores y confirmation el barrido de confirmación: una repetición puede producir cero escalados sin atribuirse los anteriores. Ejecuciones manuales, fallidas, desconocidas o fechas fuera de intervalo rechazan la demostración. Los artefactos heredados sin procedencia v2 no acreditan autonomía. Esta comprobación local del validador tampoco acredita una ejecución real ni acepta por sí sola el resto de V1. Los datos no se borran.
 
 Preparar por separado un caso P11 DEMO activo y con primera respuesta; lanzar el procesador frente a PAUSE y, en otro caso, frente a RESOLVE:
 

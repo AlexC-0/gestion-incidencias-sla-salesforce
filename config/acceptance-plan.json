@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "project": "P11",
+  "v1": "open",
+  "phases": [
+    "implementation",
+    "local",
+    "conversion",
+    "native",
+    "compilation",
+    "apex",
+    "api",
+    "interface",
+    "concurrency",
+    "autonomous-scheduler"
+  ],
+  "criteria": [
+    {
+      "id": "creation",
+      "title": "Creación, clasificación y asignación",
+      "implementation": [
+        "force-app/main/default/classes/P11CaseService.cls",
+        "force-app/main/default/triggers/P11CaseTrigger.trigger"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11CaseServiceTest.cls"
+      ],
+      "procedure": "npm run sf:demo",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "response",
+      "title": "Primera respuesta autorizada, única y simulada",
+      "implementation": [
+        "force-app/main/default/classes/P11CaseService.cls",
+        "force-app/main/default/classes/P11CaseApi.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11CaseServiceTest.cls"
+      ],
+      "procedure": "npm run sf:demo",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "calendar",
+      "title": "Jornada, festivos, zona y precisión temporal",
+      "implementation": [
+        "force-app/main/default/classes/P11CaseService.cls",
+        "force-app/main/default/settings/BusinessHours.settings-meta.xml"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11CalendarTest.cls"
+      ],
+      "procedure": "Contraste Metadata de asociaciones reales y pruebas Apex",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "resolution",
+      "title": "Resolución con respuesta previa y explicación",
+      "implementation": [
+        "force-app/main/default/classes/P11CaseService.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11ResolutionTest.cls"
+      ],
+      "procedure": "npm run sf:lifecycle",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "pauses",
+      "title": "Pausas, reanudación, calendario conservado y presupuesto cero",
+      "implementation": [
+        "force-app/main/default/classes/P11CaseService.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11ResolutionTest.cls",
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "Apex y recorrido API; selección frente a procesamiento",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "reopening",
+      "title": "Reapertura, primera respuesta original y ciclos cerrados",
+      "implementation": [
+        "force-app/main/default/objects/P11_ResolutionCycle__c/P11_ResolutionCycle__c.object-meta.xml",
+        "force-app/main/default/classes/P11CaseService.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11ResolutionTest.cls",
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "npm run sf:lifecycle",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "priority",
+      "title": "Prioridad y reasignación sin reiniciar plazos",
+      "implementation": [
+        "force-app/main/default/classes/P11CaseService.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11ResolutionTest.cls"
+      ],
+      "procedure": "npm run sf:lifecycle",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "versions",
+      "title": "Políticas y calendarios versionados e inmutables",
+      "implementation": [
+        "force-app/main/default/customMetadata/P11_Settings.Active.md-meta.xml"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11CalendarTest.cls",
+        "force-app/main/default/classes/P11ResolutionTest.cls"
+      ],
+      "procedure": "Publicación incremental descrita en docs/ACCEPTANCE.md",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "history",
+      "title": "Historial protegido, transacción y fechas de servidor",
+      "implementation": [
+        "force-app/main/default/triggers/P11EvidenceTrigger.trigger",
+        "force-app/main/default/triggers/P11CycleTrigger.trigger"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11CaseServiceTest.cls",
+        "force-app/main/default/classes/P11ResolutionTest.cls"
+      ],
+      "procedure": "Apex, rechazo directo y comparación de snapshots",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "escalation",
+      "title": "Objetivos vigentes, tardíos previos y escalados únicos",
+      "implementation": [
+        "force-app/main/default/classes/P11DeadlineProcessor.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "API, lote y repetición",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "permissions",
+      "title": "Permisos mínimos y acceso directo",
+      "implementation": [
+        "force-app/main/default/permissionsets/P11_Agent.permissionset-meta.xml",
+        "force-app/main/default/permissionsets/P11_Supervisor.permissionset-meta.xml",
+        "force-app/main/default/permissionsets/P11_Process.permissionset-meta.xml"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11CaseServiceTest.cls",
+        "force-app/main/default/classes/P11ResolutionTest.cls",
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "Apex, API y navegador con actores restringidos",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "concurrency",
+      "title": "Concurrencia, reintentos y recuperación",
+      "implementation": [
+        "force-app/main/default/classes/P11CaseService.cls",
+        "force-app/main/default/classes/P11DeadlineProcessor.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "npm run sf:races; npm run sf:processor-races",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "supervision",
+      "title": "Ámbito, paginación y estado real del procesamiento",
+      "implementation": [
+        "force-app/main/default/classes/P11Supervision.cls",
+        "force-app/main/default/flows/P11_Supervision.flow-meta.xml"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "Navegador como agente y responsable",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "native",
+      "title": "Evaluación nativa y decisión de arquitectura",
+      "implementation": [
+        "scripts/native-probe.cjs",
+        "native-probe/manifest/package.xml"
+      ],
+      "preparedEvidence": [],
+      "procedure": "npm run sf:probe y seis contrastes adicionales",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "installation",
+      "title": "Instalación propia reproducible y actores según licencias",
+      "implementation": [
+        "scripts/salesforce.cjs",
+        "scripts/setup.cjs",
+        "manifest/package.xml"
+      ],
+      "preparedEvidence": [],
+      "procedure": "npm run sf:verify; npm run sf:deploy; npm run sf:setup",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "volume",
+      "title": "Volumen y continuidad entre lotes",
+      "implementation": [
+        "force-app/main/default/classes/P11DeadlineBatch.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "npm run sf:processor -- prepare-volume; npm run sf:processor -- capture-volume",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "scheduler",
+      "title": "Cadencia observada y procedencia autónoma de cada hecho",
+      "implementation": [
+        "force-app/main/default/classes/P11DeadlineSchedule.cls",
+        "force-app/main/default/classes/P11DeadlineProcessor.cls"
+      ],
+      "preparedEvidence": [
+        "force-app/main/default/classes/P11DeadlineTest.cls"
+      ],
+      "procedure": "Instalar dos veces y capturar varias franjas nativas",
+      "acceptance": "pending-platform"
+    },
+    {
+      "id": "interface",
+      "title": "Recorrido operativo de pantalla con tres identidades",
+      "implementation": [
+        "force-app/main/default/flows/P11_CreateCase.flow-meta.xml",
+        "force-app/main/default/flows/P11_WorkCase.flow-meta.xml",
+        "force-app/main/default/flows/P11_Supervision.flow-meta.xml"
+      ],
+      "preparedEvidence": [],
+      "procedure": "Demostración en la conexión de navegador existente",
+      "acceptance": "pending-platform"
+    }
+  ]
+}

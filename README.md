@@ -2,7 +2,7 @@
 
 Gestión de casos ficticios en Salesforce: creación, clasificación, encolado, toma, primera respuesta y ciclo de resolución con pausas, reanudaciones, reaperturas y cambio autorizado de prioridad, detección de vencimientos, escalado interno y supervisión.
 
-**Estado a 2026-12-05:** entregas 1, 2 y 3 implementadas como candidato; 39 comprobaciones locales aprobadas. main remoto conserva 7a905c2 (entrega 2); la entrega 3 sigue local. Compilación semántica, ejecución y aceptación en Salesforce pendientes por falta de un destino P11 propio. La arquitectura continúa provisional en los aspectos nativos sin contrastar. La V1 no está cerrada.
+**Estado a 2026-12-05:** entregas 1–3 publicadas hasta b5fcec7; siguen pendientes de aceptación en Salesforce. La entrega 4 corrige procedencia de evidencias y prepara la regresión integral con 53 comprobaciones locales. Sus cambios permanecen locales. Compilación semántica, ejecución y aceptación en Salesforce pendientes por falta de un destino P11 propio. La arquitectura continúa provisional en los aspectos nativos sin contrastar. La V1 no está cerrada.
 
 ## Recorrido implementado
 
@@ -27,19 +27,22 @@ npm test
 npm run verify
 npm run verify:metadata
 npm run convert
+npm run acceptance -- local
+npm run acceptance -- report
 ~~~
 
 Las pruebas locales analizan contratos, protecciones, configuración y sintaxis. Las pruebas Apex preparadas no se ejecutan localmente y no acreditan todavía el comportamiento de BusinessHours en P11.
 
 ## Documentación
 
+- [Matriz integral y procedimientos de aceptación](docs/ACCEPTANCE.md).
 - [Alcance y aceptación por entrega](docs/SCOPE.md).
 - [Ciclo de resolución y contrato](docs/RESOLUTION.md).
 - [Vencimientos, programación, recuperación y pruebas](docs/DEADLINES.md).
 - [Contrato API](docs/API.md).
 - [Arquitectura provisional](docs/ARCHITECTURE.md).
 - [Instalación](docs/INSTALLATION.md).
-- [Recursos existentes y propuesta de retirada](docs/DEV_HUB.md).
+- [Recursos existentes](docs/DEV_HUB.md) y [decisión concreta y respaldo delimitado](docs/CAPACITY_DECISION.md).
 - [Estado separado de las tres entregas](docs/STATUS.md).
 - [Evidencia fechada](docs/EVIDENCE.md).
 

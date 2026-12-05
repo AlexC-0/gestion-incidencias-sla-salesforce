@@ -17,7 +17,9 @@
     "sf:races": "node scripts/races.cjs",
     "verify:metadata": "node scripts/metadata-shape.cjs",
     "sf:processor": "node scripts/processor.cjs",
-    "sf:processor-races": "node scripts/processor-races.cjs"
+    "sf:processor-races": "node scripts/processor-races.cjs",
+    "sf:lifecycle": "node scripts/lifecycle.cjs",
+    "acceptance": "node scripts/acceptance.cjs"
   },
   "devDependencies": {
     "@apexdevtools/apex-parser": "5.3.0",

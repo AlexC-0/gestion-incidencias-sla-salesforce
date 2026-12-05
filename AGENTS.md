@@ -13,9 +13,9 @@
 - BusinessHours es el calculador candidato; confirmarlo tras la evaluación nativa. No activar dos calculadores sobre un compromiso.
 - Exigir resultados nativos completos del mismo destino y estado final Succeeded antes de registrar una instalación.
 - Verificar la identidad real de sesión y todos los campos consultados con perfiles de acceso mínimo.
-- Desarrollar localmente las entregas 2 y 3 aunque las anteriores sigan pendientes de validación en plataforma. Exigir pruebas reales para aceptar funcionalidades y cerrar la V1.
+- Desarrollar localmente las entregas 2, 3 y la preparación de aceptación aunque las anteriores sigan pendientes de validación en plataforma. Exigir pruebas reales para aceptar funcionalidades y cerrar la V1.
 - Utilizar solo la cuenta Developer y Dev Hub existentes. No solicitar nuevas cuentas, Dev Hub, servicios o licencias de pago.
-- No retirar, desactivar ni sobrescribir entornos anteriores; cualquier retirada requiere propuesta, respaldo verificado y autorización específica.
+- No retirar, desactivar ni sobrescribir entornos anteriores; cualquier retirada requiere propuesta, respaldo verificado con límites y autorización específica sobre el recurso exacto. La autorización del respaldo no autoriza la retirada.
 - Bloquear primero Case y después el ciclo. Mantener estado, ciclo y evidencia en la misma transacción; los ciclos resueltos no se reescriben.
 - No declarar verificados Entitlements, Milestones, Apex, carreras o interfaz sin ejecución real en P11.
 - Si Playwright está conectado, conservar su ventana y pestañas actuales. No lanzar Chrome desde CLI.
@@ -30,3 +30,8 @@
 - Distinguir origen Manual y Scheduled. No presentar test, encolado o petición manual como demostración autónoma. Observar estado asíncrono, fallos y continuidad real antes de aceptar.
 - Mantener la detección separada del scheduler y del calculador. QueryLocator sin límite global, revalidación Case → ciclo, recuperación por candidato y hechos inmutables.
 - Mantener supervisión con sharing, campos autorizados y ámbito operativo. Sin ejecución o con fallo no equivale a sistema al día.
+
+- Capturar procedencia por los IDs realmente referenciados por hechos, sin límites de últimas ejecuciones. Separar productor y barrido de confirmación; un Id de trigger no es por sí solo evidencia.
+- Vincular cada recibo de despliegue a project P11, orgId, huella de fuentes y ausencia de cambios durante la operación. Conservar recibos heredados sin aceptarlos para otras fuentes.
+- Mantener la matriz config/acceptance-plan.json y docs/ACCEPTANCE.md; diferenciar preparación de aceptación. El ejecutor local no despliega ni cierra V1.
+- La preparación autorizada de respaldo de p10-dev es exclusivamente de lectura y se almacena fuera de P11; no importar sus datos, identidades o configuración a este proyecto.

@@ -27,12 +27,21 @@ function main(){
   console.log('Cohorte ficticia creada. El objetivo real se conserva en evidencia privada; capturar tras su vencimiento y un barrido programado.');
  }else if(mode==='capture-volume'){
   const c=JSON.parse(fs.readFileSync('.local/processor/cohort.json','utf8'));need(c.orgId===b.orgId&&c.project==='P11'&&c.caseIds.every(x=>/^500[A-Za-z0-9]{15}$/.test(x)),'Cohorte de otro destino o incompleta.');
-  const where=" IN ('"+c.caseIds.join("','")+"')";
-  const cases=query(t,'SELECT Id,OwnerId,Priority,P11_Version__c,P11_ResponseDue__c FROM Case WHERE Id'+where),facts=query(t,"SELECT Id,Case__c,Key__c,Kind__c,Due__c,BreachEffective__c,Run__c,DetectedOriginal__c,EscalatedOriginal__c FROM P11_Escalation__c WHERE Kind__c='Response' AND Case__c"+where);
-  const runs=query(t,"SELECT Id,Status__c,Origin__c,TriggerId__c,Started__c,Completed__c,JobId__c,Scanned__c,Failures__c FROM P11_ProcessingRun__c WHERE Status__c='Succeeded' AND Origin__c='Scheduled' ORDER BY Started__c DESC LIMIT 1");
-  const run=runs[0],job=run?.JobId__c?one(t,"SELECT Id,Status,NumberOfErrors,TotalJobItems,JobItemsProcessed FROM AsyncApexJob WHERE Id='"+run.JobId__c+"'"):null;
-  save(stamp+'/volume.json',{cohort:c,cases,facts,run,job});const result=require('./lib/processing.cjs').assertBulkEvidence(c,cases,facts,run,job);save(stamp+'/result.json',result);console.log('Volumen, continuidad y ejecución programada comprobados para la cohorte; no constituye aceptación integral.');
+  const pages=[],read=url=>body(sf(['api','request','rest',url,'--target-org',t])),page=p=>pages.push(p),select=sql=>require('./lib/query-pages.cjs').queryPages(read,sql,page);
+  try {
+   const where=" IN ('"+c.caseIds.join("','")+"')";
+   const cases=select('SELECT Id,OwnerId,Priority,P11_Version__c,P11_ResponseDue__c FROM Case WHERE Id'+where),facts=select("SELECT Id,Case__c,Key__c,Kind__c,Due__c,BreachEffective__c,Run__c,DetectedOriginal__c,DetectedEffective__c,EscalatedOriginal__c,EscalatedEffective__c FROM P11_Escalation__c WHERE Kind__c='Response' AND Case__c"+where);
+   const latest=select("SELECT Id FROM P11_ProcessingRun__c WHERE Status__c='Succeeded' AND Origin__c='Scheduled' ORDER BY Started__c DESC LIMIT 1")[0];
+   need(latest,'No existe un barrido programado correcto para confirmar la cohorte.');
+   const scope={project:'P11',orgId:b.orgId,technicalUserId:b.technical.userId,verifiedAt:new Date().toISOString()};
+   const provenance=require('./lib/processing-provenance.cjs').collectProvenance(read,scope,facts,latest.Id,page);
+   verify();const run=provenance.runs.find(r=>r.Id===latest.Id),job=provenance.jobs.find(j=>j.Id===run?.JobId__c),cohort={...c,technicalUserId:b.technical.userId};
+   save(stamp+'/volume.json',{schemaVersion:2,cohort,cases,facts,run,job,provenance});
+   const result=require('./lib/processing.cjs').assertBulkEvidence(cohort,cases,facts,run,job,provenance);save(stamp+'/result.json',result);
+   console.log('Procedencia programada de todos los escalados y barrido de confirmación comprobados por separado; no constituye aceptación integral.');
+  } finally {save(stamp+'/provenance-pages.json',pages);}
  }
+
  const configs=query(t,"SELECT Id,State__c,TechnicalUser__c,Jobs__c,ActiveRun__c FROM P11_Processor__c WHERE Key__c='P11'");
  const runs=query(t,'SELECT Id,Status__c,Origin__c,TriggerId__c,Started__c,Completed__c,JobId__c,Scanned__c,Escalations__c,Failures__c,Detail__c FROM P11_ProcessingRun__c ORDER BY Started__c DESC LIMIT 20');save(stamp+'/state.json',{checkedAt:new Date().toISOString(),project:'P11',orgId:b.orgId,configs,runs});
  console.log('Estado técnico conservado en .local. Solo se gestionan programaciones P11 registradas.');
