@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ActiveRun__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Última ejecución</label>
+    <referenceTo>P11_ProcessingRun__c</referenceTo>
+    <relationshipLabel>Última ejecución</relationshipLabel>
+    <relationshipName>P11_Processor_ActiveRun</relationshipName>
+    <type>Lookup</type>
+</CustomField>

@@ -6,7 +6,7 @@ Fecha de revisión: 2026-12-05. Estado de decisión: provisional; sin organizaci
 
 Case conserva el caso comercial de atención. Group y GroupMember implementan colas y pertenencia directa. BusinessHours y Holiday definen jornada y exclusiones. Las listas y los Flows de pantalla son el acceso principal; las páginas de aplicación colocan los Flows en la navegación.
 
-Apex se limita a autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours y registro atómico de hechos. No hay LWC, integraciones ni trabajos programados por caso. P11_ResolutionCycle__c conserva los ciclos y P11_Evidence__c las transiciones inmutables.
+Apex implementa autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours, detección por lotes y registro atómico de hechos. No hay LWC, integraciones ni trabajos programados por caso. P11_ResolutionCycle__c conserva los ciclos y P11_Evidence__c las transiciones inmutables.
 
 La clasificación se realiza en el trigger before insert, común a Flow, REST operativo y creación nativa Case. No depende de activar assignmentRuleHeader ni de marcar una casilla de pantalla. Se sobrescribe el propietario entrante con la cola de la categoría; General es el respaldo explícito. No se crean reglas de asignación competidoras.
 
@@ -59,7 +59,7 @@ Los permisos administrativos técnicos de la plataforma permiten cambiar metadat
 
 La entrega 2 está implementada en el candidato local: resolución, pausas, reanudación, reapertura y cambio autorizado de prioridad. [RESOLUTION.md](RESOLUTION.md) define estado, consumo, frontera, conservación y transacción. Su compilación y aceptación siguen pendientes; la capacidad local de desarrollo no depende de haber aceptado la entrega 1. Los ciclos resueltos no se actualizan: cada reapertura crea otro registro y conserva primera respuesta e historial.
 
-El vencimiento se diseñará como revisión de conjunto cada cinco minutos, sujeto a capacidad real, sin prometer puntualidad exacta. También reconocerá actuaciones tardías ya ocurridas antes de la revisión. No existe todavía este procesamiento.
+El candidato de la entrega 3 incorpora P11DeadlineProcessor, P11DeadlineBatch y P11DeadlineSchedule. El barrido recorre ciclos P11 mediante QueryLocator sin límite global, revalida bajo Case → ciclo y registra P11_Escalation__c sin modificar el agregado operativo. La identidad única distingue primera respuesta original y resolución por ciclo. P11_ProcessingRun__c, P11_ProcessingAttempt__c y P11_Processor__c conservan ejecución, recuperación y procedencia de la programación. Doce trabajos horarios persiguen una cadencia conjunta de cinco minutos; la instalación es idempotente y se limita a IDs propios revalidados. [DEADLINES.md](DEADLINES.md) detalla transacciones, permisos, fallos, supervisión y límites. No hay demostración autónoma ni compilación real todavía.
 
 ## Recursos existentes
 

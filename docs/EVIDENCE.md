@@ -1,4 +1,16 @@
-# Evidencia de la entrega 1
+# Evidencia de las entregas
+
+## Entrega 3 · 2026-12-05
+
+main local y remoto contrastados en lectura: 7a905c298ae3d699f84c3e129a59be27bbc0d02a. La entrega 2 está en esa referencia; la entrega 3 permanece sin staging, commit ni push. No existe vínculo privado de organización P11. No se ha repetido el inventario ni ejecutado retirada, desactivación o reutilización de entornos anteriores.
+
+Se implementaron detector, hecho único de escalado, programación de conjunto, lotes y recuperación, permisos técnicos separados y supervisión con listas y Flow. Las tres comprobaciones iniciales de ausencia de recursos nuevos fallaron antes de implementar. Después se ampliaron los contratos de persistencia, permisos y evidencias.
+
+Resultados locales: 39 comprobaciones aprobadas; análisis gramatical de 17 archivos Apex y 183 XML; contraste parcial de 187 XML y conversión del manifiesto correctos. La llamada de estado técnico sin vínculo fue rechazada antes de acceder a Salesforce. No se registran estos resultados como lógica Apex ejecutada.
+
+P11DeadlineTest contiene 16 escenarios preparados. El test de locator con 200 casos no equivale a veinte transacciones Batch reales. scripts/processor.cjs prepara cohorte, instalación idempotente y captura que exige origen Scheduled, continuidad y escalados únicos; scripts/processor-races.cjs conserva intervalos y resultados sin afirmar solapamiento interno. Ninguno se ha ejecutado contra P11.
+
+Apex, API, carreras reales, interfaz, asociaciones nativas de festivos y demostración autónoma permanecen pendientes. El alcance editorial incluye todos los archivos propios publicables, instrucciones, plantillas, scripts y metadatos; se conservan licencias y referencias legítimas. [STATUS.md](STATUS.md) es el estado vigente; los apartados posteriores conservan observaciones históricas con sus cantidades originales.
 
 ## Ampliación local de entrega 2 · 2026-12-05
 

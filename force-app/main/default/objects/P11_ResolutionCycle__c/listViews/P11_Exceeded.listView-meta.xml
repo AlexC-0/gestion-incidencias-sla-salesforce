@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_Exceeded</fullName>
+    <columns>NAME</columns>
+    <columns>Case__c</columns>
+    <columns>State__c</columns>
+    <columns>Due__c</columns>
+    <columns>Exceeded__c</columns>
+    <filters>
+        <field>Exceeded__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filterScope>Everything</filterScope>
+    <label>Resoluciones: objetivo superado</label>
+</ListView>

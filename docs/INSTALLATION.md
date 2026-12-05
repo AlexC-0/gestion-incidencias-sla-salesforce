@@ -6,7 +6,7 @@ Abrir la raíz de este repositorio P11. No ejecutar estos pasos desde otro proye
 
 La definición de scratch org solicita edición Enterprise, ServiceCloud, Entitlements y versionado de procesos. Es una solicitud de configuración; la disponibilidad efectiva y las licencias deben inspeccionarse después de crear el entorno. Developer Edition solo permite dos licencias Salesforce y no cubre por sí sola el conjunto previsto de actores. Véase [usuarios de scratch org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-users.html).
 
-El único Dev Hub autenticado, comprobado de nuevo el 2026-12-05, tiene ActiveScratchOrgs con máximo 3 y restantes 0; DailyScratchOrgs tiene máximo 6 y restantes 6. No existe una organización P11 confirmada. No se borra ni se reutiliza ninguna organización anterior para liberar esa capacidad.
+El inventario histórico realizado durante la entrega 2 el 2026-12-05 registró que el único Dev Hub autenticado tenía ActiveScratchOrgs con máximo 3 y restantes 0; DailyScratchOrgs tiene máximo 6 y restantes 6. En la revisión de la entrega 3 sigue sin existir .local/environment.json; no se ha repetido el inventario por falta de un indicio nuevo de cambio. No se borra ni se reutiliza ninguna organización anterior para liberar esa capacidad.
 
 ## Comprobación local
 
@@ -97,6 +97,14 @@ npm run sf:races
 ~~~
 
 El runner verifica tres sesiones propias con licencias reales y lanza parejas independientes para TAKE, RESPOND, PAUSE frente a RESOLVE y dos REOPEN. Usa claves distintas y la misma versión observada por pareja. El cierre de preparación de reapertura, si hace falta, es secuencial y queda identificado aparte. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. No se ha ejecutado actualmente.
+
+## Procesamiento de la entrega 3
+
+Una vez cumplida la verificación de destino, evaluación nativa, arquitectura, instalación y licencias anteriores, usar `npm run sf:processor -- install`. Repetirlo y comparar los mismos doce IDs registrados. El script asigna únicamente P11_Configure y P11_Process a la cuenta técnica ya vinculada, sin crear actores; se comprueban cuota de franjas y límites asíncronos. `status` conserva estado privado; `run` solicita un barrido de origen Manual; `stop` detiene solo trabajos P11 registrados y revalidados. No retirar ni abortar otros trabajos.
+
+Abrir P11 · Supervisión, las listas de ciclos y los escalados; demostrar ámbito agente y responsable y el rechazo de edición directa. La salud técnica no afirma continuidad si no hay ejecución, si falla o si queda antigua.
+
+[DEADLINES.md](DEADLINES.md) contiene expresiones, permisos, recuperación, prueba de 200 casos, captura programada y carreras del procesador. El manifiesto incorpora P11DeadlineTest a las pruebas exigidas. No se ha instalado ni ejecutado actualmente el mecanismo en Salesforce. Para actualizar clases con trabajos existentes, detener previamente solo las franjas propias verificadas, conservar evidencias, desplegar y volver a instalar; no cambiar opciones globales para eludir controles.
 
 ## Publicación y evidencias
 

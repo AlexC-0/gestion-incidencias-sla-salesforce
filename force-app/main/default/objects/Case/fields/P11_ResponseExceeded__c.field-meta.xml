@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_ResponseExceeded__c</fullName>
+    <formula>AND(NOT(ISBLANK(P11_ResponseDue__c)), IF(ISBLANK(P11_ResponseEffective__c), NOW() &gt;= P11_ResponseDue__c + (1/1440), P11_ResponseEffective__c &gt; P11_ResponseDue__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Respuesta: objetivo superado</label>
+    <type>Checkbox</type>
+</CustomField>

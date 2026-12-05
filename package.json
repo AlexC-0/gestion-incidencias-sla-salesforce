@@ -15,7 +15,9 @@
     "sf:setup": "node scripts/setup.cjs",
     "sf:demo": "node scripts/demo.cjs",
     "sf:races": "node scripts/races.cjs",
-    "verify:metadata": "node scripts/metadata-shape.cjs"
+    "verify:metadata": "node scripts/metadata-shape.cjs",
+    "sf:processor": "node scripts/processor.cjs",
+    "sf:processor-races": "node scripts/processor-races.cjs"
   },
   "devDependencies": {
     "@apexdevtools/apex-parser": "5.3.0",

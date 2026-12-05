@@ -4,19 +4,35 @@
         <members>P11CaseService</members>
         <members>P11CaseApi</members>
         <members>P11CaseServiceTest</members>
-        <members>P11CalendarTest</members><members>P11ResolutionTest</members>
+        <members>P11CalendarTest</members>
+        <members>P11ResolutionTest</members>
+        <members>P11DeadlineProcessor</members>
+        <members>P11DeadlineBatch</members>
+        <members>P11DeadlineSchedule</members>
+        <members>P11Supervision</members>
+        <members>P11DeadlineTest</members>
         <name>ApexClass</name>
     </types>
     <types>
         <members>P11CaseTrigger</members>
-        <members>P11EvidenceTrigger</members><members>P11CycleTrigger</members>
+        <members>P11EvidenceTrigger</members>
+        <members>P11CycleTrigger</members>
+        <members>P11EscalationTrigger</members>
+        <members>P11ProcessingAttemptTrigger</members>
+        <members>P11ProcessingRunTrigger</members>
+        <members>P11ProcessorTrigger</members>
         <name>ApexTrigger</name>
     </types>
     <types>
         <members>Case</members>
-        <members>P11_Evidence__c</members><members>P11_ResolutionCycle__c</members>
+        <members>P11_Evidence__c</members>
+        <members>P11_ResolutionCycle__c</members>
         <members>P11_Policy__mdt</members>
         <members>P11_Settings__mdt</members>
+        <members>P11_Escalation__c</members>
+        <members>P11_ProcessingRun__c</members>
+        <members>P11_ProcessingAttempt__c</members>
+        <members>P11_Processor__c</members>
         <name>CustomObject</name>
     </types>
     <types>
@@ -30,12 +46,14 @@
         <members>P11_Agent</members>
         <members>P11_Supervisor</members>
         <members>P11_Configure</members>
+        <members>P11_Process</members>
         <name>CustomPermission</name>
     </types>
     <types>
         <members>P11_Agent</members>
         <members>P11_Supervisor</members>
         <members>P11_Configure</members>
+        <members>P11_Process</members>
         <name>PermissionSet</name>
     </types>
     <types>
@@ -52,16 +70,22 @@
     <types>
         <members>P11_CreateCase</members>
         <members>P11_WorkCase</members>
+        <members>P11_Supervision</members>
         <name>Flow</name>
     </types>
     <types>
         <members>P11_Create</members>
         <members>P11_Work</members>
+        <members>P11_Supervision</members>
         <name>FlexiPage</name>
     </types>
     <types>
         <members>P11_Create</members>
         <members>P11_Work</members>
+        <members>P11_Supervision</members>
+        <members>P11_ResolutionCycle__c</members>
+        <members>P11_Escalation__c</members>
+        <members>P11_ProcessingRun__c</members>
         <name>CustomTab</name>
     </types>
     <types>

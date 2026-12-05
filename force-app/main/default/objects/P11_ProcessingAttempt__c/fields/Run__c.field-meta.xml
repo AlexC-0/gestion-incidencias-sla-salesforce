@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Run__c</fullName>
+    <label>Ejecución</label>
+    <referenceTo>P11_ProcessingRun__c</referenceTo>
+    <relationshipLabel>Ejecución</relationshipLabel>
+    <relationshipName>P11_ProcessingAttempt_Run</relationshipName>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

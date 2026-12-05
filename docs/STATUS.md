@@ -1,39 +1,36 @@
-# Estado de las entregas
+﻿# Estado de las entregas
 
-Fecha de comprobación: 2026-12-05, Europe/Madrid. Rama main, remoto origin existente y referencia base 6e11b7d. Los cambios de esta fase permanecen locales, sin staging, commits ni push.
+Fecha: 2026-12-05, Europe/Madrid. main local y main remoto contrastados en lectura: 7a905c298ae3d699f84c3e129a59be27bbc0d02a, correspondiente a los ciclos de la entrega 2. La entrega 3 permanece en el árbol de trabajo, sin staging, commit ni push. La V1 sigue abierta.
 
 ## Estados separados
 
 | Área | Implementado | Comprobado localmente | Comprobado en Salesforce | Aceptación |
 | --- | --- | --- | --- | --- |
 | Entrega 1 | Candidato de creación, clasificación, toma y primera respuesta | Contratos, configuración, sintaxis y conversión | Sin destino P11; no compilado ni ejecutado | Pendiente |
-| Entrega 2 | Ciclos, resolución, pausas, reanudación, reapertura, prioridad e interfaz Flow | Contratos, protección declarada, sintaxis y conversión | Sin destino P11; pruebas Apex preparadas | Pendiente |
-| Recursos | Restricción privada a cuenta existente | Guarda que rechaza otro Dev Hub | Procedencia, cuotas y licencias actuales leídas | No se retiró ningún recurso |
+| Entrega 2 | Ciclos, resolución, pausas, reanudación, reapertura, prioridad e interfaz Flow | Contratos, protección declarada, sintaxis y conversión | Pruebas Apex preparadas, sin ejecución P11 | Pendiente |
+| Entrega 3 | Detector, escalados únicos, lotes, programación, recuperación y supervisión | 39 comprobaciones, gramática Apex, XML, estructura parcial y conversión | Apex, API, carreras, interfaz y scheduler autónomo pendientes | Pendiente |
+| Recursos | Se mantiene la cuenta y Dev Hub existentes | No existe .local/environment.json | No se ha repetido inventario de capacidad en esta entrega | Ningún entorno anterior modificado |
 
-## Capacidad y cuenta existente
+## Implementación de la entrega 3
 
-Una revisión de autenticaciones y registros concretos del Dev Hub confirma ActiveScratchOrgs 3/3 ocupadas; DailyScratchOrgs 6 disponibles. No hay organización P11. La cuenta Developer tiene 4/4 licencias Salesforce ocupadas; p09-validation 4/5, p10-dev 2/2 y p10-validation 2/2. No se presuponen usuarios adicionales ni se usa administración como prueba de permisos restringidos.
+Primera respuesta original y resolución por ciclo se revisan de manera independiente. Se usa el objetivo vigente de cada ciclo, se excluyen pausas del vencimiento por tiempo y se detectan actuaciones tardías ya registradas y ciclos antiguos. El escalado es un hecho inmutable separado con identidad única persistente y marcas de objetivo, incumplimiento, detección y escalado. Conserva las versiones, política, calendario y contexto observados, sin modificar propietario, prioridad ni ciclos históricos.
 
-Solo se utiliza esta cuenta y su Dev Hub. .local/resource-scope.json fija su identidad comprobada y los scripts rechazan otro. No se solicitan nuevas cuentas ni servicios de pago. La propuesta, sin ejecución, sobre p10-dev y el respaldo necesario está en [DEV_HUB.md](DEV_HUB.md).
+El procesamiento usa QueryLocator sin límite global y lotes de 10; relee bajo Case → ciclo, aísla fallos por candidato y reintenta en el siguiente barrido. Conserva incidencias y recuperaciones, estado de ejecución y errores asíncronos. La programación candidata son doce franjas horarias separadas cinco minutos, con IDs propios registrados e instalación idempotente. El coste del barrido de todo el historial y la cadencia efectiva requieren medición real.
 
-## Desarrollo de la entrega 2
-
-Se añade P11_ResolutionCycle__c con clave única, estado y snapshots. La creación del caso inicia el primer ciclo en el mismo agregado transaccional. Resolver exige primera respuesta y explicación, conserva ambas fechas y actor y registra resultado puntual o tardío. Pausar exige motivo cerrado, justificación y ausencia de incumplimiento; reanudar conserva consumo y excluye exclusivamente tiempo laborable. Resolver durante una pausa la finaliza atómicamente.
-
-Reabrir exige responsable y motivo, crea otro ciclo con política vigente y preserva primera respuesta y ciclos resueltos. El cambio autorizado de prioridad conserva la política abierta y afecta a la siguiente reapertura. Reasignar no recalcula objetivos. Los ciclos resueltos, sus datos y las evidencias quedan protegidos contra edición directa y borrado.
-
-Se mantiene bloqueo Case → ciclo, versión global observada e idempotencia. Flow muestra ciclo vigente, prioridad actual, objetivos e historial e incorpora las cinco actuaciones nuevas. No hay LWC, segundo motor ni programación por caso.
+La aplicación incorpora listas y un Flow de supervisión paginada, con contexto operativo y lectura de salud restringida al responsable. Los permisos técnicos se separan de los de atención. El origen Manual o Scheduled impide atribuir funcionamiento autónomo a una llamada directa.
 
 ## Comprobaciones ejecutadas
 
-npm test: 31 comprobaciones locales aprobadas. npm run verify: cinco clases y tres triggers analizados; 105 XML bien formados. El contraste parcial de Metadata se ha ejecutado y la conversión del manifiesto es correcta. Estos resultados no equivalen a compilación semántica ni pruebas Apex.
+npm test: 39 aprobadas, 0 fallidas. npm run verify: 17 archivos Apex y 183 XML analizados. npm run verify:metadata: 187 XML contrastados con el esquema parcial disponible. npm run convert: manifiesto convertido en una carpeta privada nueva, sin despliegue. Las cantidades describen el candidato local; no son resultados de compilación semántica ni ejecución Apex.
 
-P11ResolutionTest contiene escenarios de respuesta previa, explicación, permisos, frontera de minuto, resolución tardía, pausa duplicada y tardía, reanudación, fin de semana, festivo, horario estacional, reapertura sucesiva, cambio de prioridad, reasignación, versión obsoleta, modificación directa y reversión del agregado ante fallo de evidencia. Está preparado, no ejecutado.
+La invocación de estado técnico sin vínculo P11 se rechaza antes de consultar o mutar Salesforce. P11DeadlineTest prepara 16 escenarios; el contrato local de evidencias rechaza origen manual, ejecución incompleta, errores, falta de escalados, duplicados, cambios operativos y frontera temporal incoherente. No se ha ejecutado el ensayo de volumen.
 
-El runner HTTP queda ampliado a toma, respuesta, pausa frente a resolución y dos reaperturas concurrentes, con verificación de hechos persistidos y ciclo anterior. Los pasos de preparación y cierre secuencial se identifican aparte. No se han ejecutado esas carreras ni demostración de interfaz.
+## Recursos y bloqueos
 
-## Pendientes concretos
+No existe un destino P11 vinculado. El inventario de capacidad realizado durante la entrega 2 se conserva como evidencia histórica: tres scratch orgs activas de tres y licencias limitadas en las organizaciones existentes. No hay motivo nuevo para repetirlo en esta fase y no se presenta como consulta renovada. No se ha ejecutado la propuesta sobre p10-dev, ni se ha reutilizado el Playground. No se solicitan cuentas, Dev Hubs o servicios de pago.
 
-No se ha realizado compilación semántica, despliegue, evaluación nativa completa, pruebas Apex, publicación incremental v2, pruebas operativas API, interfaz ni concurrencia en P11. La arquitectura continúa provisional en los puntos no contrastados. El snapshot de calendario conserva información publicada y observada; la correspondencia real de todas las asociaciones debe validarse en plataforma.
+La ausencia de destino mantiene pendientes compilación, instalación del manifiesto, evaluación nativa completa, despliegue y pruebas Apex, publicación incremental v2, calendario y asociaciones reales de festivos, permisos efectivos, API, carreras, recorrido de pantalla, volumen entre lotes y demostración autónoma del scheduler. La arquitectura continúa provisional en los puntos sin contrastar. No se acepta una funcionalidad por sintaxis o conversión local.
 
-La entrega 2 puede seguir desarrollándose localmente mientras termina la validación de la primera. Para aceptar funcionalidades y cerrar la V1 se exige la validación real. Vencimientos programados y escalado completo siguen en la entrega 3. La V1 permanece abierta.
+## Próximo paso
+
+Cuando exista capacidad confirmada en el Dev Hub existente, preparar o verificar exclusivamente un destino propio P11 conforme a INSTALLATION. Ejecutar el contraste nativo y decidir la arquitectura antes del despliegue; después validar las tres entregas, actores con licencias reales, calendario versionado, continuidad y programación observada. El desarrollo local puede continuar mientras la aceptación de entregas anteriores permanece abierta. [DEADLINES.md](DEADLINES.md) contiene los procedimientos reproducibles y sus límites.

@@ -9,5 +9,9 @@
     <tabs>standard-Case</tabs>
     <tabs>P11_Create</tabs>
     <tabs>P11_Work</tabs>
+    <tabs>P11_Supervision</tabs>
+    <tabs>P11_ResolutionCycle__c</tabs>
+    <tabs>P11_Escalation__c</tabs>
+    <tabs>P11_ProcessingRun__c</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

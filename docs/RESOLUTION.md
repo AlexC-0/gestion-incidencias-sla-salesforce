@@ -29,7 +29,7 @@ Se admite pausar en la frontera exacta del objetivo si aún no hay incumplimient
 
 Resolver durante una pausa la finaliza dentro de la misma transacción: consolida el intervalo excluido, reanuda en el instante efectivo y resuelve sin añadir consumo por ese tramo de duración cero. La evidencia RESOLVE conserva el comienzo de la pausa y sus totales; no es una pausa abierta olvidada.
 
-La bandera Breached__c es persistente. Se reconoce un objetivo superado en una actuación válida y nunca se limpia por pausar, reasignar, cambiar prioridad o resolver. Intentar una pausa tardía se rechaza sin hechos parciales; el objetivo original permite reconocer después el incumplimiento. El procesamiento programado y escalado siguen reservados para la entrega 3.
+La bandera Breached__c es persistente. Se reconoce un objetivo superado en una actuación válida y nunca se limpia por pausar, reasignar, cambiar prioridad o resolver. Intentar una pausa tardía se rechaza sin hechos parciales; el objetivo original permite reconocer después el incumplimiento. El candidato de la entrega 3 registra el incumplimiento en un hecho independiente e inmutable; no necesita actualizar esa bandera ni reescribir ciclos cerrados. Véase [DEADLINES.md](DEADLINES.md).
 
 ## Transacción y protección
 

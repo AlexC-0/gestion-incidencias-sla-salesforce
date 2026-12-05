@@ -13,7 +13,7 @@
 - BusinessHours es el calculador candidato; confirmarlo tras la evaluación nativa. No activar dos calculadores sobre un compromiso.
 - Exigir resultados nativos completos del mismo destino y estado final Succeeded antes de registrar una instalación.
 - Verificar la identidad real de sesión y todos los campos consultados con perfiles de acceso mínimo.
-- Desarrollar localmente la entrega 2 aunque la primera siga pendiente de validación en plataforma. Exigir pruebas reales para aceptar funcionalidades y cerrar la V1.
+- Desarrollar localmente las entregas 2 y 3 aunque las anteriores sigan pendientes de validación en plataforma. Exigir pruebas reales para aceptar funcionalidades y cerrar la V1.
 - Utilizar solo la cuenta Developer y Dev Hub existentes. No solicitar nuevas cuentas, Dev Hub, servicios o licencias de pago.
 - No retirar, desactivar ni sobrescribir entornos anteriores; cualquier retirada requiere propuesta, respaldo verificado y autorización específica.
 - Bloquear primero Case y después el ciclo. Mantener estado, ciclo y evidencia en la misma transacción; los ciclos resueltos no se reescriben.
@@ -22,3 +22,11 @@
 - Verificación local: npm test, npm run verify y npm run convert. Apex solo en el destino P11 verificado.
 - Documentar verificaciones locales, conversión, despliegue, Apex e interfaz por separado en docs/STATUS.md.
 - Redacción técnica neutral, sin firmas, atribuciones de elaboración ni relatos internos.
+
+- No ejecutar la propuesta de retirada de p10-dev. Revisar capacidad solo ante un indicio nuevo de cambio; no repetir inventarios como sustitución del desarrollo.
+- Registrar escalados únicos separados por primera respuesta original y ciclo de resolución; nunca reescribir ciclos resueltos para detectar incumplimientos.
+- Conservar la precisión de minuto y frontera inclusiva. Comparar Due__c del ciclo; excluir pausas del vencimiento por tiempo.
+- El procesador técnico exige P11_Process y cuenta vinculada. Instalar, detener o lanzar manualmente requiere también P11_Configure; gestionar solo trabajos registrados P11.
+- Distinguir origen Manual y Scheduled. No presentar test, encolado o petición manual como demostración autónoma. Observar estado asíncrono, fallos y continuidad real antes de aceptar.
+- Mantener la detección separada del scheduler y del calculador. QueryLocator sin límite global, revalidación Case → ciclo, recuperación por candidato y hechos inmutables.
+- Mantener supervisión con sharing, campos autorizados y ámbito operativo. Sin ejecución o con fallo no equivale a sistema al día.

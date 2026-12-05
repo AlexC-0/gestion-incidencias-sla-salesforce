@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>P11DeadlineProcessor</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>P11DeadlineBatch</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>P11DeadlineSchedule</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>P11_Process</name>
+    </customPermissions>
+    <description>Procesador técnico acotado a registros P11. No concede operaciones de atención ni edición de hechos.</description>
+    <label>P11: procesamiento técnico</label>
+</PermissionSet>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_Registered</fullName>
+    <columns>NAME</columns>
+    <columns>Case__c</columns>
+    <columns>Cycle__c</columns>
+    <columns>Kind__c</columns>
+    <columns>CurrentPriority__c</columns>
+    <columns>PolicyVersion__c</columns>
+    <columns>Due__c</columns>
+    <columns>DetectedOriginal__c</columns>
+    <columns>EscalatedOriginal__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Escalados registrados</label>
+</ListView>

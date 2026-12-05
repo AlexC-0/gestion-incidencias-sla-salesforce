@@ -63,8 +63,19 @@ La implementación local no depende de disponer de un entorno Salesforce ni de h
 | Política y calendario versionados | Snapshots por ciclo y publicación inmutable | Fixtures de validación de configuración | Publicación incremental v2 y regresión real pendientes |
 | Ciclo vigente, pausas y resultados históricos visibles | Flow de atención | XML y referencias | Demostración de pantalla pendiente |
 
-## Entrega 3 y exclusiones
+## Entrega 3 implementada como candidato local
 
-El procesamiento programado y escalado completo permanecen pendientes. El diseño prevé revisión de conjunto cada cinco minutos, sujeta a capacidad real y sin garantía de puntualidad exacta. No hay programación por caso. Un resultado tardío ya se registra como tal al resolver aunque no se haya ejecutado ningún trabajo temporal.
+| Criterio | Implementación | Verificación real / aceptación |
+| --- | --- | --- |
+| Primera respuesta original y resolución por ciclo | Detector revalida objetivos y reconoce actuaciones tardías previas | Apex y API pendientes |
+| Pausas, reanudaciones y ciclos anteriores | Due__c vigente, pausas excluidas y hechos históricos separados | Calendario y escenario de reapertura pendientes |
+| Un escalado por compromiso | Clave persistente única, bloqueo de padre y registro inmutable | Reintentos y concurrencia real pendientes |
+| Lotes y recuperación | QueryLocator completo, scope 10, incidencias, recuperación y estado asíncrono | Volumen de 200 y continuidad API preparados, no ejecutados |
+| Programación idempotente | Doce franjas horarias propias, objetivo conjunto de cinco minutos | Cuotas, instalación repetida y cadencia autónoma pendientes |
+| Supervisión | Listas y Flow paginado, estado técnico y permisos separados | CRUD/FLS/sharing y recorrido de pantalla pendientes |
+
+No se aceptan estas funciones por la comprobación local. La arquitectura sigue provisional y no se programa por caso. [DEADLINES.md](DEADLINES.md) recoge contrato y procedimientos.
+
+## Exclusiones
 
 Quedan fuera de alcance uso productivo, comunicaciones reales, garantías, devoluciones, reparaciones, portales, IA, integraciones y facturación. No hay aceptación final de V1.

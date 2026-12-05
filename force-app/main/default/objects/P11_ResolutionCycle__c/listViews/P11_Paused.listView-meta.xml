@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_Paused</fullName>
+    <columns>NAME</columns>
+    <columns>Case__c</columns>
+    <columns>State__c</columns>
+    <columns>PauseOriginal__c</columns>
+    <columns>PauseReason__c</columns>
+    <columns>Due__c</columns>
+    <filters>
+        <field>State__c</field>
+        <operation>equals</operation>
+        <value>Paused</value>
+    </filters>
+    <filterScope>Everything</filterScope>
+    <label>Resoluciones en pausa</label>
+</ListView>
