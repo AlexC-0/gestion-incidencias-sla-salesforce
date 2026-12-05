@@ -10,4 +10,7 @@
     <columns>Failures__c</columns>
     <filterScope>Everything</filterScope>
     <label>Ejecuciones del procesamiento</label>
+    <sharedTo>
+        <role>P11_Supervisor</role>
+    </sharedTo>
 </ListView>

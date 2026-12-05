@@ -12,5 +12,14 @@
         <value>1</value>
     </filters>
     <filterScope>Everything</filterScope>
+    <filters>
+        <field>P11_Version__c</field>
+        <operation>notEqual</operation>
+        <value/>
+    </filters>
     <label>Primera respuesta: objetivo superado</label>
+    <sharedTo>
+        <role>P11_Agent</role>
+        <role>P11_Supervisor</role>
+    </sharedTo>
 </ListView>

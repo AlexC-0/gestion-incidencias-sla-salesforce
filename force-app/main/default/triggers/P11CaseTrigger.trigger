@@ -1,4 +1,4 @@
-﻿trigger P11CaseTrigger on Case (before insert, after insert, before update, before delete) {
+trigger P11CaseTrigger on Case (before insert, after insert, before update, before delete) {
     if (Trigger.isDelete) {
         for (Case row : Trigger.old) row.addError('Los casos P11 y sus evidencias se conservan.');
     } else if (Trigger.isBefore && Trigger.isInsert) {

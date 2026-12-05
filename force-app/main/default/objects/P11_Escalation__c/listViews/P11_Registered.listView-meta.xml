@@ -12,4 +12,8 @@
     <columns>EscalatedOriginal__c</columns>
     <filterScope>Everything</filterScope>
     <label>Escalados registrados</label>
+    <sharedTo>
+        <role>P11_Agent</role>
+        <role>P11_Supervisor</role>
+    </sharedTo>
 </ListView>

@@ -12,6 +12,8 @@ public without sharing class P11DeadlineBatch implements Database.Batchable<SObj
     }
     private static Database.QueryLocator candidateQuery(Set<Id> subset) {
         P11DeadlineProcessor.requireTechnical();if(Test.isRunningTest()&&subset!=null)return Database.getQueryLocator([SELECT Id FROM P11_ResolutionCycle__c WHERE Id IN :subset ORDER BY Case__c,Id]);
+        // SeeAllData is needed for native calendars; test jobs must not consume live operational cases.
+        if(Test.isRunningTest()){Id creator=UserInfo.getUserId();return Database.getQueryLocator([SELECT Id FROM P11_ResolutionCycle__c WHERE Case__r.P11_Version__c!=null AND Case__r.CreatedById=:creator ORDER BY Case__c,Id]);}
         return Database.getQueryLocator([SELECT Id FROM P11_ResolutionCycle__c WHERE Case__r.P11_Version__c!=null ORDER BY Case__c,Id]);
     }
     public void execute(Database.BatchableContext context,List<SObject> scope) {

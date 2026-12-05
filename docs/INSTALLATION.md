@@ -6,7 +6,7 @@ Abrir la raíz de este repositorio P11. No ejecutar estos pasos desde otro proye
 
 La definición de scratch org solicita edición Enterprise, ServiceCloud, Entitlements y versionado de procesos. Es una solicitud de configuración; la disponibilidad efectiva y las licencias deben inspeccionarse después de crear el entorno. La capacidad para actores se determina por UserLicense en el destino real; no se extrapola una cuota universal de otra edición ni del Dev Hub. Véase [usuarios de scratch org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-users.html).
 
-El inventario histórico realizado durante la entrega 2 el 2026-12-05 registró que el único Dev Hub autenticado tenía ActiveScratchOrgs con máximo 3 y restantes 0; DailyScratchOrgs tiene máximo 6 y restantes 6. En la revisión de la entrega 3 sigue sin existir .local/environment.json; no se ha repetido el inventario por falta de un indicio nuevo de cambio. No se borra ni se reutiliza ninguna organización anterior para liberar esa capacidad.
+El 2026-12-05 se revalidó la cuota agotada y se ejecutó la retirada específica autorizada de p10-dev, después de comprobar el respaldo y su segunda copia. Se conservaron p10-validation y p09-validation. La plaza liberada permitió crear la organización P11 propia y vincularla en .local/environment.json. El destino confirmó cinco licencias Salesforce totales y una usada antes de preparar actores. [CAPACITY_DECISION.md](CAPACITY_DECISION.md) conserva límites y resultado; no se autoriza otra retirada.
 
 ## Comprobación local
 
@@ -55,13 +55,13 @@ Registrar resultados persistidos y completar los contrastes de la [decisión té
 npm run sf:deploy
 ~~~
 
-La herramienta verifica destino y procedencia, comprueba la decisión técnica y las huellas de configuraciones publicadas, valida la correspondencia exacta de las publicaciones de calendario con metadatos y ejecuta project deploy start con manifest/package.xml, destino técnico explícito y RunSpecifiedTests para P11CaseServiceTest, P11CalendarTest y P11ResolutionTest.
+La herramienta verifica destino y procedencia, comprueba la decisión técnica y las huellas de configuraciones publicadas, valida la correspondencia exacta de las publicaciones de calendario con metadatos y ejecuta project deploy start con manifest/package.xml, destino técnico explícito y RunSpecifiedTests para P11CaseServiceTest, P11CalendarTest, P11ResolutionTest y P11DeadlineTest.
 
 Las pruebas Apex consultan el calendario y festivos reales de P11 con SeeAllData=true. Requieren las cuatro colas, las políticas, los permission sets y el perfil Minimum Access - Salesforce. Crean sus propios usuarios y datos transaccionales de prueba. Esto permite comprobar BusinessHours auténtico; no es una simulación local. Los usuarios de test no equivalen a sesiones operativas de demostración. La prueba minimumProfilesCanReadEverySelectedCaseField recorre exactamente los campos que consulta el servicio para agente y responsable; si falla, corregir la concesión del campo concreto sin conceder edición general ni sustituir el actor por administración.
 
 Si Salesforce no permite ejecutar las pruebas contra la configuración recién desplegada en una sola operación, comprobar y registrar la transacción de metadatos de configuración y realizar el despliegue con pruebas después, siempre usando el manifiesto definido y el mismo destino P11. No reducir el nivel de prueba para presentar una instalación como aceptada.
 
-No hay despliegue ejecutado actualmente. El resultado se conserva incluso si falla o sigue pendiente; solo Succeeded con done=true y success=true permite registrar configuraciones publicadas. Su estado se documenta separado de conversión y pruebas locales.
+El estado vigente de compilación y despliegue se conserva en [STATUS.md](STATUS.md). El resultado se conserva incluso si falla o sigue pendiente; solo Succeeded con done=true y success=true permite registrar configuraciones publicadas. Su estado se documenta separado de conversión y pruebas locales. Si la CLI devuelve ClientTimeoutError, conservar data.id y repetir sf:deploy con el mismo destino y fuentes: consulta ese job mediante report en vez de iniciar otro. El bloqueo privado impide invocaciones simultáneas. Si existe un job pendiente con otras fuentes, resolver primero su estado; no eliminar la evidencia ni iniciar otro para eludirlo. La validación local rechaza BOM en Apex porque el compilador real los interpreta como identificadores.
 
 ## Desarrollo local de la entrega 2
 
@@ -88,7 +88,7 @@ Abrir la aplicación P11 · Atención, la pestaña P11 · Crear caso y las lista
 
 El layout Case-P11 Case está suministrado para asignación a los perfiles P11 mediante Setup después de comprobarlo. No se sobrescriben perfiles compartidos automáticamente. La consulta de objetivos e historial también existe dentro del Flow y no depende de la colocación de acciones rápidas o del layout.
 
-Comprobar el recorrido como agente y responsable y el rechazo de una identidad sin operación; no usar la sesión técnica como única demostración. Si una scratch org exige contraseña para una demostración interactiva, gestionar el acceso únicamente mediante mecanismos privados y conservar la misma conexión de navegador. Ese acceso no está preparado ni comprobado actualmente.
+Comprobar el recorrido como agente y responsable y el rechazo de una identidad sin operación; no usar la sesión técnica como única demostración. Si una scratch org exige contraseña para una demostración interactiva, gestionar el acceso únicamente mediante mecanismos privados y conservar la misma conexión de navegador. El acceso se inicializó sin correos ni contraseñas en archivos de proyecto. El cambio de actor usa UI Bridge de un solo uso, verifica la identidad Lightning y conserva la pestaña existente.
 
 ## Carreras
 
@@ -96,19 +96,19 @@ Comprobar el recorrido como agente y responsable y el rechazo de una identidad s
 npm run sf:races
 ~~~
 
-El runner verifica tres sesiones propias con licencias reales y lanza parejas independientes para TAKE, RESPOND, PAUSE frente a RESOLVE y dos REOPEN. Usa claves distintas y la misma versión observada por pareja. El cierre de preparación de reapertura, si hace falta, es secuencial y queda identificado aparte. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. No se ha ejecutado actualmente.
+El runner verifica tres sesiones propias con licencias reales y lanza parejas independientes para TAKE, RESPOND, PAUSE frente a RESOLVE y dos REOPEN. Usa claves distintas y la misma versión observada por pareja. El cierre de preparación de reapertura, si hace falta, es secuencial y queda identificado aparte. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. Los pares de clientes se ejecutaron y sus estados persistidos se comprobaron; el solapamiento interno sigue pendiente.
 
 ## Procesamiento de la entrega 3
 
-Una vez cumplida la verificación de destino, evaluación nativa, arquitectura, instalación y licencias anteriores, usar `npm run sf:processor -- install`. Repetirlo y comparar los mismos doce IDs registrados. El script asigna únicamente P11_Configure y P11_Process a la cuenta técnica ya vinculada, sin crear actores; se comprueban cuota de franjas y límites asíncronos. `status` conserva estado privado; `run` solicita un barrido de origen Manual; `stop` detiene solo trabajos P11 registrados y revalidados. No retirar ni abortar otros trabajos.
+Una vez cumplida la verificación de destino, evaluación nativa, arquitectura, instalación y licencias anteriores, usar `npm run sf:processor -- install`. Repetirlo y comparar los mismos doce IDs registrados. El script asigna P11_Configure, P11_Process y P11_Inspect a la cuenta técnica ya vinculada, sin crear actores; se comprueban cuota de franjas y límites asíncronos. `status` conserva estado privado; `run` solicita un barrido de origen Manual; `stop` detiene solo trabajos P11 registrados y revalidados. No retirar ni abortar otros trabajos.
 
 Abrir P11 · Supervisión, las listas de ciclos y los escalados; demostrar ámbito agente y responsable y el rechazo de edición directa. La salud técnica no afirma continuidad si no hay ejecución, si falla o si queda antigua.
 
-[DEADLINES.md](DEADLINES.md) contiene expresiones, permisos, recuperación, prueba de 200 casos, captura programada y carreras del procesador. El manifiesto incorpora P11DeadlineTest a las pruebas exigidas. No se ha instalado ni ejecutado actualmente el mecanismo en Salesforce. Para actualizar clases con trabajos existentes, detener previamente solo las franjas propias verificadas, conservar evidencias, desplegar y volver a instalar; no cambiar opciones globales para eludir controles.
+[DEADLINES.md](DEADLINES.md) contiene expresiones, permisos, recuperación, prueba de 200 casos, captura programada y carreras del procesador. El manifiesto incorpora P11DeadlineTest a las pruebas exigidas. El mecanismo está instalado en P11 y ya registró barridos reales; STATUS separa observaciones manuales y programadas. Para actualizar clases con trabajos existentes, detener previamente solo las franjas propias verificadas, conservar evidencias, desplegar y volver a instalar; no cambiar opciones globales para eludir controles.
 
 ## Publicación y evidencias
 
-No cambiar políticas, jornadas o festivos publicados. Añadir componentes versionados, incorporarlos al manifiesto y mover P11_Settings.Active únicamente para casos nuevos. Comparar después las instantáneas y objetivos antiguos con los previos a la publicación. La prueba de publicación v2 está pendiente.
+No cambiar políticas, jornadas o festivos publicados. Añadir componentes versionados, incorporarlos al manifiesto y mover P11_Settings.Active únicamente para casos nuevos. Comparar después las instantáneas y objetivos antiguos con los previos a la publicación. La publicación v2 se comprobó en P11: calendarios independientes, v1 conservada y reapertura con v2.
 
 Los archivos .local, .sf, .sfdx, sesiones y salidas privadas están excluidos de Git. Las herramientas conservan una copia privada antes de sustituir un resultado anterior. No ejecutar staging, commits, push ni crear remotos desde estos scripts.
 
@@ -119,3 +119,11 @@ La entrega 3 está publicada en b5fcec7. Usar `npm run acceptance -- plan`, `npm
 El recorrido API adicional es `npm run sf:lifecycle`; el plan privado permite recuperar la misma clave tras interrupción y --new solo crea otro escenario explícito terminado el anterior. Un bloqueo local residual tras caída requiere comprobar que no haya proceso activo antes de resolverlo; no borrar planes o recibos para forzar repetición.
 
 [ACCEPTANCE.md](ACCEPTANCE.md) detalla evaluación nativa, instalación nueva, publicación v2, interfaz con actores restringidos, carreras y recuperación. La captura de escalado exige procedencia v2 por cada Run__c, trabajos y triggers compatibles de la misma organización, con todas las páginas. Un barrido posterior sin nuevos escalados puede confirmar existencia, pero no se informa como productor.
+
+## Permisos y presentación comprobados
+
+Los actores utilizan Minimum Access - Salesforce y reciben LightningExperienceUser y el permission set operativo de su función. Los roles nativos P11_Supervisor y P11_Agent permiten al responsable actuar sobre los registros del equipo manteniendo sharing. Las listas se comparten solo con esos roles; las técnicas, solo con P11_Supervisor. P11_Inspect concede lectura técnica de los objetos propios y sus campos, sin edición ni permisos operativos; Configure y Process conservan sus responsabilidades separadas.
+
+Flow usa un adaptador de referencias de texto: normaliza únicamente referencias vacías, rechaza identificadores inválidos y llama al mismo servicio transaccional. El API conserva sus Id tipados. Las páginas usan lightning-flow como alojamiento; los comandos y el cálculo siguen en el servicio existente. Las instantáneas completas permanecen protegidas y el Flow presenta política, calendario e historia legibles.
+
+Las peticiones REST que crean o actualizan casos deben incluir Sforce-Auto-Assign:FALSE para conservar el enrutado que decide P11. La cohorte proporciona solo campos de entrada; el servidor fija origen, estado y objetivos. Una petición incompatible se rechaza completa; recuperar las mismas claves privadas antes de reintentar. Véase [Assignment Rule Header](https://developer.salesforce.com/docs/platform/api-rest/guide/headers-autoassign.html).

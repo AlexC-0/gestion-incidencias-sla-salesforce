@@ -6,7 +6,7 @@ private class P11ResolutionTest {
     }
     private static void at(Integer year,Integer month,Integer day,Integer hour,Integer minute,Integer second) { P11CaseService.clock=new FixedClock(Datetime.newInstanceGmt(year,month,day,hour,minute,second)); }
     private static User actor(String tag,String permission) {
-        User row=new User(Alias=('p11'+tag).left(8),LastName='P11 DEMO '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='America/Los_Angeles',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);insert row;
+        User row=new User(Alias=('p11'+tag).left(8),LastName='P11 DEMO '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='America/Los_Angeles',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);row.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName=:permission].Id;insert row;
         insert new PermissionSetAssignment(AssigneeId=row.Id,PermissionSetId=[SELECT Id FROM PermissionSet WHERE Name=:permission].Id);
         List<GroupMember> groups=new List<GroupMember>();for(Group queue:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN ('P11_Acceso','P11_Tecnica','P11_Consulta','P11_General')])groups.add(new GroupMember(GroupId=queue.Id,UserOrGroupId=row.Id));insert groups;return row;
     }
@@ -85,7 +85,7 @@ private class P11ResolutionTest {
     }
     @IsTest static void reassignmentPreservesTargetsAndAppliedPolicy() {
         User manager=actor('transfer','P11_Supervisor'),agent=actor('target','P11_Agent');System.runAs(manager) {
-            at(2026,12,7,8,0,0);Id id=ready();P11_ResolutionCycle__c beforeCycle=cycle(id);P11CaseService.Command c=command('REASSIGN',id);c.newOwnerId=agent.Id;P11CaseService.execute(c);P11_ResolutionCycle__c afterCycle=cycle(id);System.assertEquals(beforeCycle.Due__c,afterCycle.Due__c);System.assertEquals(beforeCycle.InitialDue__c,afterCycle.InitialDue__c);System.assertEquals(beforeCycle.BudgetMs__c,afterCycle.BudgetMs__c);System.assertEquals(beforeCycle.PolicySnapshot__c,afterCycle.PolicySnapshot__c);System.assertEquals(beforeCycle.CalendarSnapshot__c,afterCycle.CalendarSnapshot__c);
+            at(2026,12,7,8,0,0);Id id=ready();P11_ResolutionCycle__c beforeCycle=cycle(id);P11CaseService.Command c=command('REASSIGN',id);c.newOwnerId=agent.Id;try{P11CaseService.execute(c);}catch(P11CaseService.P11Exception ex){System.assert(false,P11CaseService.lastDmlDiagnostic);}P11_ResolutionCycle__c afterCycle=cycle(id);System.assertEquals(beforeCycle.Due__c,afterCycle.Due__c);System.assertEquals(beforeCycle.InitialDue__c,afterCycle.InitialDue__c);System.assertEquals(beforeCycle.BudgetMs__c,afterCycle.BudgetMs__c);System.assertEquals(beforeCycle.PolicySnapshot__c,afterCycle.PolicySnapshot__c);System.assertEquals(beforeCycle.CalendarSnapshot__c,afterCycle.CalendarSnapshot__c);
         }
     }
 }

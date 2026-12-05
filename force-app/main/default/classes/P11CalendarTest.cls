@@ -1,4 +1,4 @@
-﻿@IsTest(SeeAllData=true)
+@IsTest(SeeAllData=true)
 private class P11CalendarTest {
     private static Id calendar() { return [SELECT Id FROM BusinessHours WHERE Name='P11_Madrid_v1' AND IsActive=true LIMIT 1].Id; }
     private static void expect(Datetime start,Datetime expected) { System.assertEquals(expected,BusinessHours.addGmt(calendar(),P11CaseService.minute(start),3600000L)); }
@@ -18,5 +18,12 @@ private class P11CalendarTest {
     }
     @IsTest static void holidayProbeUsesCalendarZoneInsteadOfUserZone() {
         System.assertEquals(Datetime.newInstanceGmt(2026,12,8,0,0,0),P11CaseService.holidayProbe(Date.newInstance(2026,12,8),'Pacific/Auckland','09:00','17:00'));
+    }
+    @IsTest static void publicationV2HasIndependentHolidayAssociations() {
+        Id first=calendar(),second=[SELECT Id FROM BusinessHours WHERE Name='P11_Madrid_v2' AND IsActive=true].Id;System.assertNotEquals(first,second);
+        Datetime start=Datetime.newInstanceGmt(2027,1,7,8,0,0);
+        System.assert(BusinessHours.isWithin(first,start.addHours(2)));System.assertEquals(false,BusinessHours.isWithin(second,start.addHours(2)));
+        System.assertEquals(Datetime.newInstanceGmt(2027,1,7,9,0,0),BusinessHours.addGmt(first,start,3600000));
+        System.assertEquals(Datetime.newInstanceGmt(2027,1,8,9,0,0),BusinessHours.addGmt(second,start,3600000));
     }
 }

@@ -14,4 +14,8 @@
     </filters>
     <filterScope>Everything</filterScope>
     <label>Resoluciones en pausa</label>
+    <sharedTo>
+        <role>P11_Agent</role>
+        <role>P11_Supervisor</role>
+    </sharedTo>
 </ListView>

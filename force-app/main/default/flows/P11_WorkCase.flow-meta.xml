@@ -253,7 +253,7 @@
         <locationX>80</locationX>
         <locationY>80</locationY>
         <allowBack>false</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Read</targetReference>
@@ -289,7 +289,7 @@
         <locationX>80</locationX>
         <locationY>80</locationY>
         <allowBack>false</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Execute</targetReference>
@@ -300,12 +300,12 @@
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>Policy</name>
+            <name>PolicyInformation</name>
             <fieldText>Política inicial aplicada: {!policy}</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>Calendar</name>
+            <name>CalendarInformation</name>
             <fieldText>Calendario inicial aplicado: {!calendar}</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
@@ -406,6 +406,7 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <scale>0</scale>
     </variables>
     <variables>
         <name>responseDue</name>

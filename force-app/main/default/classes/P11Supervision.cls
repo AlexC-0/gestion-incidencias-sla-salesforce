@@ -1,4 +1,6 @@
-﻿public with sharing class P11Supervision {
+public with sharing class P11Supervision {
+    // Restrict only test fixtures while retaining real sharing, USER_MODE and all scope predicates.
+    @TestVisible private static Set<Id> testCases;
     public class Request {
         @InvocableVariable(required=true) public String view;
         @InvocableVariable public Id cursorId;
@@ -27,6 +29,8 @@
         else if(request.view=='RUNS') { if(!supervisor)throw new P11CaseService.P11Exception('Consulta reservada al responsable.');sql='SELECT Id,Status__c,Origin__c,Started__c,Completed__c,Scanned__c,Escalations__c,Failures__c,Detail__c FROM P11_ProcessingRun__c WHERE Id!=null'+whereCursor; }
         else if(request.view=='FAILURES') { if(!supervisor)throw new P11CaseService.P11Exception('Consulta reservada al responsable.');sql='SELECT Id,Case__c,Case__r.CaseNumber,Cycle__c,Outcome__c,Code__c,OriginalAt__c,Detail__c,Previous__c FROM P11_ProcessingAttempt__c WHERE Id!=null'+whereCursor; }
         else throw new P11CaseService.P11Exception('Vista no válida.');
+        Set<Id> fixtureCases=testCases;
+        if(Test.isRunningTest()&&fixtureCases!=null&&request.view!='RUNS')sql+=(request.view=='RESPONSE'?' AND Id IN :fixtureCases':' AND Case__c IN :fixtureCases');
         List<SObject> rows=Database.query(sql+' WITH USER_MODE ORDER BY Id LIMIT 26');List<String> lines=new List<String>();
         for(Integer index=0;index<rows.size()&&index<25;index++) {
             SObject row=rows[index];String line;

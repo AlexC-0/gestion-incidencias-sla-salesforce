@@ -7,13 +7,13 @@ private class P11DeadlineTest {
     private static void at(Datetime instant) { P11CaseService.clock=new FixedClock(instant);P11DeadlineProcessor.clock=new FixedClock(instant); }
     private static Datetime monday() { return Datetime.newInstanceGmt(2026,12,7,8,0,0); }
     private static User actor(String tag,Boolean operational,Boolean processing) {
-        User row=new User(Alias=('p11'+tag).left(8),LastName='P11 DEMO '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='Europe/Madrid',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);insert row;
+        User row=new User(Alias=('p11'+tag).left(8),LastName='P11 DEMO '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='Europe/Madrid',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);if(operational){row.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName='P11_Supervisor'].Id;}insert row;
         Set<String> names=new Set<String>();if(operational)names.add('P11_Supervisor');if(processing)names.addAll(new Set<String>{'P11_Process','P11_Configure'});
         List<PermissionSetAssignment> assignments=new List<PermissionSetAssignment>();for(PermissionSet p:[SELECT Id FROM PermissionSet WHERE Name IN :names])assignments.add(new PermissionSetAssignment(AssigneeId=row.Id,PermissionSetId=p.Id));insert assignments;
         if(operational) { List<GroupMember> groups=new List<GroupMember>();for(Group queue:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN ('P11_Acceso','P11_Tecnica','P11_Consulta','P11_General')])groups.add(new GroupMember(GroupId=queue.Id,UserOrGroupId=row.Id));insert groups; }return row;
     }
     private static Id bind() {
-        P11_ProcessingRun__c run=new P11_ProcessingRun__c(OwnerId=UserInfo.getUserId(),Started__c=monday(),Status__c='Running',Origin__c='Test',Scanned__c=0,Escalations__c=0,Failures__c=0);P11DeadlineProcessor.writeRecord(run);
+        P11_ProcessingRun__c run=new P11_ProcessingRun__c(OwnerId=UserInfo.getUserId(),Started__c=P11DeadlineProcessor.clock.nowValue(),Status__c='Running',Origin__c='Test',Scanned__c=0,Escalations__c=0,Failures__c=0);P11DeadlineProcessor.writeRecord(run);
         P11_Processor__c config=new P11_Processor__c(OwnerId=UserInfo.getUserId(),Key__c=P11DeadlineProcessor.identityKey(),TechnicalUser__c=UserInfo.getUserId(),Jobs__c='{}',State__c='Stopped',ActiveRun__c=run.Id);P11DeadlineProcessor.writeRecord(config);return run.Id;
     }
     private static P11CaseService.Command command(String op,Id caseId) {
@@ -24,6 +24,7 @@ private class P11DeadlineTest {
         if(respond)P11CaseService.execute(command('RESPOND',id));return id;
     }
     private static P11_ResolutionCycle__c cycle(Id caseId) { Id id=[SELECT P11_ActiveCycle__c FROM Case WHERE Id=:caseId].P11_ActiveCycle__c;return [SELECT Id,Due__c,State__c,PolicySnapshot__c,CalendarSnapshot__c,Version__c,ResolvedOriginal__c,ResolvedEffective__c,OnTime__c,Breached__c FROM P11_ResolutionCycle__c WHERE Id=:id]; }
+    private static P11_ResolutionCycle__c storedCycle(Id cycleId) { return (P11_ResolutionCycle__c)Database.query('SELECT '+P11CaseService.CYCLE_COLUMNS+' FROM P11_ResolutionCycle__c WHERE Id=:cycleId'); }
     @IsTest static void responseBoundaryAndRetryPreserveOperationalVersions() {
         User actor=actor('boundary',true,true);System.runAs(actor) {
             at(monday());Id run=bind(),id=createCase(false);P11_ResolutionCycle__c c=cycle(id);Case before=[SELECT OwnerId,Priority,P11_Version__c,P11_ResponseDue__c FROM Case WHERE Id=:id];
@@ -59,8 +60,8 @@ private class P11DeadlineTest {
     }
     @IsTest static void lateClosedCycleAndReopenPreserveHistoryAndOriginalResponse() {
         User actor=actor('history',true,true);System.runAs(actor) {
-            at(monday());Id run=bind(),id=createCase(true);P11_ResolutionCycle__c first=cycle(id);at(first.Due__c.addMinutes(1));P11CaseService.execute(command('RESOLVE',id));String closed=JSON.serialize(cycle(id));Datetime response=[SELECT P11_ResponseEffective__c FROM Case WHERE Id=:id].P11_ResponseEffective__c;
-            Test.startTest();P11CaseService.execute(command('REOPEN',id));Id newCycle=cycle(id).Id;System.assertNotEquals(first.Id,newCycle);System.assertEquals(1,P11DeadlineProcessor.detect(run,first.Id));System.assertEquals(0,P11DeadlineProcessor.detect(run,newCycle));System.assertEquals(closed,JSON.serialize([SELECT Id,Due__c,State__c,PolicySnapshot__c,CalendarSnapshot__c,Version__c,ResolvedOriginal__c,ResolvedEffective__c,OnTime__c,Breached__c FROM P11_ResolutionCycle__c WHERE Id=:first.Id]));System.assertEquals(response,[SELECT P11_ResponseEffective__c FROM Case WHERE Id=:id].P11_ResponseEffective__c);System.assertEquals(0,[SELECT COUNT() FROM P11_Escalation__c WHERE Case__c=:id AND Kind__c='Response']);Test.stopTest();
+            at(monday());Id run=bind(),id=createCase(true);P11_ResolutionCycle__c first=cycle(id);at(first.Due__c.addMinutes(1));P11CaseService.execute(command('RESOLVE',id));P11_ResolutionCycle__c closed=storedCycle(first.Id);Datetime response=[SELECT P11_ResponseEffective__c FROM Case WHERE Id=:id].P11_ResponseEffective__c;
+            Test.startTest();P11CaseService.execute(command('REOPEN',id));Id newCycle=cycle(id).Id;System.assertNotEquals(first.Id,newCycle);System.assertEquals(1,P11DeadlineProcessor.detect(run,first.Id));System.assertEquals(0,P11DeadlineProcessor.detect(run,newCycle));P11_ResolutionCycle__c retained=storedCycle(first.Id);for(String field:P11CaseService.CYCLE_COLUMNS.split(','))System.assertEquals(closed.get(field),retained.get(field),'Historia conservada: '+field);System.assertEquals(response,[SELECT P11_ResponseEffective__c FROM Case WHERE Id=:id].P11_ResponseEffective__c);System.assertEquals(0,[SELECT COUNT() FROM P11_Escalation__c WHERE Case__c=:id AND Kind__c='Response']);Test.stopTest();
         }
     }
     @IsTest static void zeroRemainingResumeAndNextMinute() {
@@ -83,12 +84,15 @@ private class P11DeadlineTest {
         }
     }
     @IsTest static void technicalAndOperationalPermissionsAndImmutableFacts() {
-        User ops=actor('ops',true,false),tech=actor('tech',false,true);Id id;
-        System.runAs(ops) { at(monday());id=createCase(false);Boolean rejected=false;try { P11DeadlineProcessor.requestSweep(); } catch(P11DeadlineProcessor.ProcessingException ex) { rejected=true; }System.assert(rejected); }
+        User ops=actor('ops',true,false),tech=actor('tech',false,true);Id id,cycleId;P11CaseService.Command read;
+        System.runAs(ops) { at(monday());id=createCase(false);cycleId=cycle(id).Id;read=command('READ',id);Boolean rejected=false;try { P11DeadlineProcessor.requestSweep(); } catch(P11DeadlineProcessor.ProcessingException ex) { rejected=true; }System.assert(rejected); }
         System.runAs(tech) {
-            at(monday().addHours(2));Id run=bind();Boolean rejected=false;try { P11CaseService.execute(command('READ',id)); } catch(P11CaseService.P11Exception ex) { rejected=true; }System.assert(rejected);
-            Test.startTest();Id cycleId=[SELECT Id FROM P11_ResolutionCycle__c WHERE Case__c=:id].Id;P11DeadlineProcessor.detect(run,cycleId);P11_Escalation__c fact=[SELECT Id,Due__c FROM P11_Escalation__c WHERE Case__c=:id];fact.Due__c=System.now();System.assert(!Database.update(fact,false).isSuccess());System.assert(!Database.delete(fact,false).isSuccess());System.assert(!Database.insert(new P11_Escalation__c(Case__c=id,Key__c=id+':fake'),false).isSuccess());
-            rejected=false;try { P11DeadlineProcessor.processScope(run,null,new List<Id>{cycleId}); } catch(P11DeadlineProcessor.ProcessingException ex) { rejected=true; }System.assert(rejected,'La entrada Batch no permite llamada directa.');Test.stopTest();
+            at(monday().addHours(2));Id run=bind();Boolean rejected=false;try { P11CaseService.execute(read); } catch(P11CaseService.P11Exception ex) { rejected=true; }System.assert(rejected);
+            P11DeadlineProcessor.detect(run,cycleId);
+            rejected=false;try { P11DeadlineProcessor.processScope(run,null,new List<Id>{cycleId}); } catch(P11DeadlineProcessor.ProcessingException ex) { rejected=true; }System.assert(rejected,'La entrada Batch no permite llamada directa.');
+        }
+        System.runAs(ops) {
+            P11_Escalation__c fact=[SELECT Id,Due__c FROM P11_Escalation__c WHERE Case__c=:id];fact.Due__c=System.now();System.assert(!Database.update(fact,false).isSuccess());System.assert(!Database.delete(fact,false).isSuccess());System.assert(!Database.insert(new P11_Escalation__c(Case__c=id,Key__c=id+':fake'),false).isSuccess());
         }
     }
     @IsTest static void installerIsIdempotentAndOnlyOwnsItsRegisteredJobs() {
@@ -107,8 +111,8 @@ private class P11DeadlineTest {
     @IsTest static void realBatchTransactionCreatesEscalations() {
         User actor=actor('batch',true,true);System.runAs(actor) {
             at(System.now().addDays(-30));Id run=bind(),id=createCase(false);
-            P11DeadlineBatch.testFilter=new Set<Id>{cycle(id).Id};Test.startTest();P11DeadlineProcessor.requestSweep();Test.stopTest();
-            System.assertEquals(2,[SELECT COUNT() FROM P11_Escalation__c WHERE Case__c=:id]);Id active=P11DeadlineProcessor.registry(false).ActiveRun__c;P11_ProcessingRun__c result=[SELECT Status__c,Origin__c FROM P11_ProcessingRun__c WHERE Id=:active];System.assertEquals('Succeeded',result.Status__c);System.assertEquals('Manual',result.Origin__c);
+            P11DeadlineBatch.testFilter=new Set<Id>{cycle(id).Id};at(System.now());Test.startTest();P11DeadlineProcessor.requestSweep();Test.stopTest();
+            Id active=P11DeadlineProcessor.registry(false).ActiveRun__c;P11_ProcessingRun__c result=[SELECT Status__c,Origin__c,JobId__c,Scanned__c,Failures__c,Detail__c FROM P11_ProcessingRun__c WHERE Id=:active];System.assertEquals('Succeeded',result.Status__c,result.Detail__c);System.assertEquals(1,result.Scanned__c);System.assertEquals(0,result.Failures__c);System.assertEquals(2,[SELECT COUNT() FROM P11_Escalation__c WHERE Case__c=:id]);System.assertEquals('Manual',result.Origin__c);System.assertEquals(18,result.JobId__c.length());
         }
     }
     @IsTest static void supervisionReadDoesNotClaimUninstalledProcessorIsCurrent() {
@@ -125,7 +129,7 @@ private class P11DeadlineTest {
             Test.startTest();String jobName=P11DeadlineProcessor.jobName(0);Id job=System.schedule(jobName,'0 0 * * * ?',new P11DeadlineSchedule());
             config.Jobs__c=JSON.serialize(new Map<String,Object>{jobName=>String.valueOf(job)});config.State__c='Installed';P11DeadlineProcessor.writeRecord(config);Test.stopTest();
             Id runId=[SELECT ActiveRun__c FROM P11_Processor__c WHERE Id=:config.Id].ActiveRun__c;
-            P11_ProcessingRun__c result=[SELECT Origin__c,TriggerId__c FROM P11_ProcessingRun__c WHERE Id=:runId];System.assertEquals('Scheduled',result.Origin__c);System.assertEquals(String.valueOf(job),result.TriggerId__c);
+            P11_ProcessingRun__c result=[SELECT Origin__c,TriggerId__c,JobId__c FROM P11_ProcessingRun__c WHERE Id=:runId];System.assertEquals('Scheduled',result.Origin__c);System.assertEquals(18,result.JobId__c.length());System.assertEquals(String.valueOf(job),result.TriggerId__c);
             // Framework execution in a test does not demonstrate autonomous operation in a live org.
         }
     }
@@ -139,4 +143,37 @@ private class P11DeadlineTest {
         }
     }
 
+
+    private static P11Supervision.Report readView(String name,Id cursor) {
+        P11Supervision.Request r=new P11Supervision.Request();r.view=name;r.cursorId=cursor;return P11Supervision.read(new List<P11Supervision.Request>{r})[0];
+    }
+    @IsTest static void supervisionPaginatesResponseAndActiveCyclesWithoutOmissions() {
+        User manager=actor('pages',true,false);System.runAs(manager) {
+            at(monday());List<Case> rows=new List<Case>();for(Integer i=0;i<26;i++)rows.add(new Case(Subject='P11 DEMO página '+i,Description='Ficticio',Origin='Web',Priority='High',P11_Category__c='General',P11_CreateKey__c='e3_page_'+i));insert rows;
+            Test.startTest();P11Supervision.testCases=new Map<Id,Case>(rows).keySet();P11Supervision.Report first=readView('RESPONSE',null);System.assert(first.hasMore);System.assertNotEquals(null,first.nextCursor);System.assertEquals(25,first.content.countMatches('<p>'));
+            P11Supervision.Report second=readView('RESPONSE',Id.valueOf(first.nextCursor));System.assert(!second.hasMore);System.assertEquals(null,second.nextCursor);System.assertEquals(1,second.content.countMatches('<p>'));
+            first=readView('ACTIVE',null);System.assert(first.hasMore);second=readView('ACTIVE',Id.valueOf(first.nextCursor));System.assert(!second.hasMore);System.assertEquals(1,second.content.countMatches('<p>'));
+            System.assert(readView('PAUSED',null).content.contains('No hay registros'));System.assert(readView('ESCALATIONS',null).content.contains('No hay registros'));
+            Boolean invalid=false;try{readView('INVALID',null);}catch(P11CaseService.P11Exception ex){invalid=true;}System.assert(invalid);invalid=false;try{P11Supervision.read(null);}catch(P11CaseService.P11Exception ex){invalid=true;}System.assert(invalid);Test.stopTest();
+        }
+    }
+    @IsTest static void supervisionExplainsLateHistoryRecoveryAndPausedWork() {
+        User manager=actor('views',true,true);System.runAs(manager) {
+            Datetime original=System.now().addDays(-30);at(original);Id run=bind(),active=createCase(false),late=createCase(true);Datetime due=cycle(late).Due__c;
+            at(due.addMinutes(1));P11CaseService.execute(command('RESOLVE',late));at(original);Id paused=createCase(true);at(original.addMinutes(1));P11CaseService.execute(command('PAUSE',paused));Id cycleId=cycle(late).Id;P11Supervision.testCases=new Set<Id>{active,late,paused};
+            Test.startTest();at(due.addMinutes(2));P11DeadlineProcessor.failOnce.add(cycleId);P11DeadlineProcessor.processCandidates(run,new List<Id>{cycleId});P11DeadlineProcessor.processCandidates(run,new List<Id>{cycleId});
+            System.assert(readView('RESPONSE',null).content.contains('primera respuesta pendiente'));System.assert(readView('ACTIVE',null).content.contains('Primera respuesta: objetivo superado'));
+            System.assert(readView('PAUSED',null).content.contains('En pausa'));System.assert(readView('BREACHED',null).content.contains('Resuelto'));
+            System.assert(readView('ESCALATIONS',null).content.contains('Escalado registrado'));System.assert(readView('RUNS',null).content.unescapeHtml4().contains('Ejecución'));
+            System.assert(readView('FAILURES',null).content.unescapeHtml4().contains('Recuperación vinculada al fallo anterior.'));System.assertNotEquals(null,readView('PROCESSING',null).content);Test.stopTest();
+        }
+    }
+    @IsTest static void supervisionAgentScopeExcludesAnotherOwnersCase() {
+        User a=actor('scopea',false,false),b=actor('scopeb',false,false);Id permission=[SELECT Id FROM PermissionSet WHERE Name='P11_Agent'].Id;
+        insert new List<PermissionSetAssignment>{new PermissionSetAssignment(AssigneeId=a.Id,PermissionSetId=permission),new PermissionSetAssignment(AssigneeId=b.Id,PermissionSetId=permission)};
+        List<GroupMember> members=new List<GroupMember>();for(Group queue:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN ('P11_Acceso','P11_Tecnica','P11_Consulta','P11_General')])for(User u:new List<User>{a,b})members.add(new GroupMember(GroupId=queue.Id,UserOrGroupId=u.Id));insert members;
+        String own,other;Set<Id> fixtureIds=new Set<Id>();System.runAs(a){at(monday());Id id=createCase(false);P11CaseService.execute(command('TAKE',id));own=[SELECT CaseNumber FROM Case WHERE Id=:id].CaseNumber;fixtureIds.add(id);}
+        System.runAs(b){at(monday());Id id=createCase(false);P11CaseService.execute(command('TAKE',id));other=[SELECT CaseNumber FROM Case WHERE Id=:id].CaseNumber;fixtureIds.add(id);}
+        System.runAs(a){P11Supervision.testCases=fixtureIds;Test.startTest();for(String view:new List<String>{'RESPONSE','ACTIVE'}){String content=readView(view,null).content;System.assert(content.contains(own));System.assert(!content.contains(other));}for(String view:new List<String>{'RUNS','FAILURES'}){Boolean denied=false;try{readView(view,null);}catch(P11CaseService.P11Exception ex){denied=true;}System.assert(denied);}Test.stopTest();}
+    }
 }

@@ -6,6 +6,9 @@
         <editHeading>false</editHeading>
         <label>Caso P11</label>
         <layoutColumns>
+            <layoutItems><behavior>Readonly</behavior><field>SuppliedEmail</field></layoutItems>
+            <layoutItems><behavior>Readonly</behavior><field>ContactId</field></layoutItems>
+            <layoutItems><behavior>Readonly</behavior><field>AccountId</field></layoutItems>
             <layoutItems><behavior>Required</behavior><field>Status</field></layoutItems>
             <layoutItems><behavior>Required</behavior><field>Origin</field></layoutItems>
             <layoutItems>
@@ -29,7 +32,7 @@
                 <field>Priority</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Required</behavior>
+                <behavior>Readonly</behavior>
                 <field>OwnerId</field>
             </layoutItems>
             <layoutItems>

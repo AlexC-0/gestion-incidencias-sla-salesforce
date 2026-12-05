@@ -1,6 +1,28 @@
 # Evidencia de las entregas
 
-## Corrección de evidencias y preparación de entrega 4 · 2026-12-05
+## Capacidad y contraste real · 2026-12-05
+
+Referencia de partida: fec929ffac1546fde4ef33221234fd52c7e839d7. El respaldo delimitado de P10 se revalidó contra el destino vivo: identidad/procedencia, 562 filas, configuración y contenidos de metadatos coincidentes. Dos copias privadas verifican los 329 archivos y ZIP sin discrepancias; permanecen los límites de catálogo e historia nativa descritos en CAPACITY_DECISION.
+
+La retirada específica autorizada de p10-dev quedó confirmada por eliminación de su registro activo y estado Deleted de su procedencia. La cuota pasó de cero a una plaza libre y se conservaron p10-validation y p09-validation activos con sesiones comprobadas. No se modificaron repositorios, autenticaciones ni valores predeterminados. La plaza se utilizó para P11 propio; Organization, cuenta técnica, Dev Hub y creador quedaron vinculados y contrastados. Cinco licencias Salesforce totales y una usada antes de actores.
+
+El manifiesto nativo terminó Succeeded y produjo los dos hitos esperados. Los seis contrastes adicionales se ejecutaron en el mismo destino antes del despliegue operativo, con datos ficticios y marcas de servidor. Se preservaron inicio al minuto, frontera inclusiva, hitos históricos al reabrir/cambiar versión y rollback de terminaciones. IsStopped desplazó el objetivo abierto 41 segundos, frente a los 60 entre sus marcas efectivas de minuto; la respuesta completada quedó idéntica. La decisión mantiene BusinessHours como única autoridad operativa. [NATIVE_EVALUATION.md](NATIVE_EVALUATION.md) contiene el procedimiento y sus límites.
+
+La lectura real de BusinessHoursSettings confirmó la jornada Madrid lunes–viernes 09:00–17:00 y la asociación exclusiva de los dos festivos P11 v1. Default mantiene su semana y zona anteriores. Regresión local: 53 pruebas, 17 Apex, 183 XML, contraste parcial de 187 XML y conversión correctos. Esta comprobación local no ejecuta la lógica Apex. La evidencia de compilación y aceptación vigente se registra en STATUS y ACCEPTANCE, separada de estos ensayos nativos.
+
+## Validación operativa real · 2026-12-05
+
+El manifiesto final quedó Succeeded con 54 pruebas Apex de las cuatro clases y huella igual a las fuentes verificadas. Regresión local final: 64 comprobaciones; 17 Apex, 190 XML, contraste parcial de 194 XML y conversión. Los fallos previos permanecen privados y no se confunden con recibos correctos.
+
+Se prepararon tres actores Minimum Access - Salesforce sin duplicar identidades, asignaciones ni colas al repetir. Cuatro de cinco licencias utilizadas. Se comprobaron cuatro categorías API, reintentos, diez operaciones con dos ciclos, doce rechazos directos sin cambios y pares de clientes paralelos con resultados compatibles. El solapamiento interno y la recuperación operativa siguen pendientes.
+
+La publicación v2 conservó todos los componentes v1 y Default. Metadata API recuperó ambas jornadas y sus asociaciones exclusivas; v2 incorpora el festivo ficticio 2027-01-07. Casos y ciclos anteriores conservan sus instantáneas, objetivos y primera respuesta; la reapertura usa v2.
+
+En la pestaña original de proyectos, tres identidades mínimas completaron creación, toma, respuesta, pausa/reanudación, resolución, prioridad, reapertura y reasignación. Se observó el rechazo de reapertura por agente, la paginación real de supervisión y la salud técnica del responsable. La comparación final confirmó diez versiones, dos ciclos resueltos y todos los campos persistidos y hechos anteriores intactos; las fórmulas de contexto se identifican aparte.
+
+Dos franjas finales autónomas a las 19:40 y 19:45 UTC completaron 22 lotes cada una sin errores sobre más de 200 ciclos; la cohorte de 200 conserva sus objetivos. La generación de sus escalados requiere el vencimiento real del 2026-12-07 10:00 Madrid y un barrido programado posterior de confirmación. STATUS y ACCEPTANCE conservan esa espera y los demás pendientes; V1 sigue abierta.
+
+## Registro histórico: corrección de evidencias y preparación de entrega 4 · 2026-12-05
 
 main local y remoto se contrastaron en b5fcec76acecc3349f4b4eb418557a0388082855. Las entregas 1–3 están publicadas; los cambios de esta fase no se han enviado ni preparado en staging. La matriz vigente está en [ACCEPTANCE.md](ACCEPTANCE.md) y el estado en [STATUS.md](STATUS.md).
 

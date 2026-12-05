@@ -1,4 +1,4 @@
-﻿@RestResource(urlMapping='/p11/v1/cases/*')
+@RestResource(urlMapping='/p11/v1/cases/*')
 global with sharing class P11CaseApi {
     @HttpPost global static void post() {
         RestContext.response.addHeader('Content-Type','application/json');

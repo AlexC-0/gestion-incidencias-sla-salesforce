@@ -382,11 +382,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>P11_Escalation__c.Case__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
         <field>P11_Escalation__c.Context__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -564,5 +559,9 @@
     <userPermissions>
         <enabled>true</enabled>
         <name>ApiEnabled</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>LightningExperienceUser</name>
     </userPermissions>
 </PermissionSet>

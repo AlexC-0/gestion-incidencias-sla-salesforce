@@ -4,22 +4,24 @@
     <active>true</active>
     <businessHours>P11_Madrid_v1</businessHours>
     <description>Prueba técnica aislada. No se aplica a los casos operativos.</description>
-    <entryStartDateField>SlaStartDate</entryStartDateField>
+    <entryStartDateField>Case.CreatedDate</entryStartDateField>
     <exitCriteriaFormula>IsClosed</exitCriteriaFormula>
+    <isRecordTypeApplied>false</isRecordTypeApplied>
     <isVersionDefault>true</isVersionDefault>
     <milestones>
         <businessHours>P11_Madrid_v1</businessHours>
+        <milestoneCriteriaFormula>true</milestoneCriteriaFormula>
         <milestoneName>P11_Probe_Response</milestoneName>
         <minutesToComplete>60</minutesToComplete>
         <useCriteriaStartTime>false</useCriteriaStartTime>
     </milestones>
     <milestones>
         <businessHours>P11_Madrid_v1</businessHours>
+        <milestoneCriteriaFormula>true</milestoneCriteriaFormula>
         <milestoneName>P11_Probe_Resolution</milestoneName>
         <minutesToComplete>480</minutesToComplete>
         <useCriteriaStartTime>false</useCriteriaStartTime>
     </milestones>
-    <name>P11 Probe v1</name>
-    <versionMaster>P11Probe</versionMaster>
+    <name>P11_Probe</name>
     <versionNumber>1</versionNumber>
 </EntitlementProcess>

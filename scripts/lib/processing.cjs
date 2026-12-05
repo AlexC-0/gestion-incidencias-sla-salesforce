@@ -1,6 +1,7 @@
 ﻿'use strict';
 const {isDeepStrictEqual}=require('node:util');
 const {need}=require('./guard.cjs');
+const {canonicalId}=require('./salesforce-id.cjs');
 const fullId=(value,prefix='')=>typeof value==='string'&&new RegExp('^'+prefix+'[A-Za-z0-9]{'+(18-prefix.length)+'}$').test(value);
 function instant(value,label){const n=typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(value)?Date.parse(value):NaN;need(Number.isFinite(n),'Fecha ausente o inválida: '+label);return n;}
 const minute=n=>Math.floor(n/60000)*60000,second=n=>Math.floor(n/1000);
@@ -20,7 +21,7 @@ function assertBulkEvidence(cohort,cases,escalations,confirmationRun,confirmatio
   const run=runs.get(id);need(run&&run.Status__c==='Succeeded'&&run.Origin__c==='Scheduled'&&run.Failures__c===0&&run.OwnerId===user&&run.CreatedById===user,'Ejecución productora desconocida, manual, fallida o de otra identidad.');
   need(Number.isInteger(run.Scanned__c)&&run.Scanned__c>=1&&Number.isInteger(run.Escalations__c)&&run.Escalations__c>=0,'Contadores de ejecución incoherentes.');
   const start=instant(run.Started__c,'inicio del barrido'),end=instant(run.Completed__c,'fin del barrido');need(start<=end,'Intervalo de ejecución incoherente.');
-  const job=jobs.get(run.JobId__c);need(job&&fullId(job.Id,'707')&&job.JobType==='BatchApex'&&job.ApexClassId===batchClass&&job.CreatedById===user&&job.Status==='Completed'&&job.NumberOfErrors===0&&Number.isInteger(job.TotalJobItems)&&job.TotalJobItems===Math.ceil(run.Scanned__c/10)&&job.JobItemsProcessed===job.TotalJobItems,'Trabajo Batch incompatible, incompleto o fallido.');
+  const job=jobs.get(canonicalId(run.JobId__c));need(job&&fullId(job.Id,'707')&&job.JobType==='BatchApex'&&job.ApexClassId===batchClass&&job.CreatedById===user&&job.Status==='Completed'&&job.NumberOfErrors===0&&Number.isInteger(job.TotalJobItems)&&job.TotalJobItems===Math.ceil(run.Scanned__c/10)&&job.JobItemsProcessed===job.TotalJobItems,'Trabajo Batch incompatible, incompleto o fallido.');
   const created=instant(job.CreatedDate,'creación Batch'),completed=instant(job.CompletedDate,'fin Batch');need(second(created)>=second(start)&&second(created)<=second(end)&&second(completed)>=second(end),'Fechas Batch incompatibles con la ejecución.');
   const trigger=triggers.get(run.TriggerId__c);need(trigger&&fullId(trigger.Id,'08e')&&trigger.OwnerId===user&&trigger.CronJobDetail?.JobType==='7'&&Number.isInteger(trigger.TimesTriggered)&&trigger.TimesTriggered>=1,'Falta evidencia nativa del trigger utilizado.');
   new Intl.DateTimeFormat('en',{timeZone:trigger.TimeZoneSidKey});

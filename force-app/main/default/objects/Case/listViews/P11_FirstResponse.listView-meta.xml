@@ -3,7 +3,7 @@
     <fullName>P11_FirstResponse</fullName>
     <columns>CASES.CASE_NUMBER</columns>
     <columns>CASES.SUBJECT</columns>
-    <columns>CASES.OWNER_NAME</columns>
+    <columns>CORE.USERS.ALIAS</columns>
     <columns>P11_Category__c</columns>
     <columns>CASES.PRIORITY</columns>
     <columns>P11_ResponseDue__c</columns>
@@ -14,5 +14,14 @@
         <operation>equals</operation>
         <value/>
     </filters>
+    <filters>
+        <field>P11_Version__c</field>
+        <operation>notEqual</operation>
+        <value/>
+    </filters>
     <label>P11 · Pendientes de primera respuesta</label>
+    <sharedTo>
+        <role>P11_Agent</role>
+        <role>P11_Supervisor</role>
+    </sharedTo>
 </ListView>

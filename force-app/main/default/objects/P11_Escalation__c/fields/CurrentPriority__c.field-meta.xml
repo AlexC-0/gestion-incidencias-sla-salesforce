@@ -4,6 +4,5 @@
     <formula>TEXT(Case__r.Priority)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Prioridad actual</label>
-    <length>80</length>
     <type>Text</type>
 </CustomField>

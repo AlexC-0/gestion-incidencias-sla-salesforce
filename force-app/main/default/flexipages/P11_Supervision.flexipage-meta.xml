@@ -7,7 +7,7 @@
                     <name>flowName</name>
                     <value>P11_Supervision</value>
                 </componentInstanceProperties>
-                <componentName>flowruntime:interview</componentName>
+                <componentName>c:p11Flow</componentName>
                 <identifier>P11_Supervision_Flow</identifier>
             </componentInstance>
         </itemInstances>
@@ -16,7 +16,7 @@
     </flexiPageRegions>
     <masterLabel>P11 · Supervisión</masterLabel>
     <template>
-        <name>flexipage:appHomeTemplate</name>
+        <name>flexipage:defaultAppHomeTemplate</name>
     </template>
     <type>AppPage</type>
 </FlexiPage>

@@ -16,6 +16,42 @@
         <wednesdayEndTime>17:00:00.000Z</wednesdayEndTime>
         <wednesdayStartTime>09:00:00.000Z</wednesdayStartTime>
     </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>true</default>
+        <fridayEndTime>00:00:00.000Z</fridayEndTime>
+        <fridayStartTime>00:00:00.000Z</fridayStartTime>
+        <mondayEndTime>00:00:00.000Z</mondayEndTime>
+        <mondayStartTime>00:00:00.000Z</mondayStartTime>
+        <name>Default</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>00:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>00:00:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
+        <tuesdayEndTime>00:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>00:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>00:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>00:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>17:00:00.000Z</fridayEndTime>
+        <fridayStartTime>09:00:00.000Z</fridayStartTime>
+        <mondayEndTime>17:00:00.000Z</mondayEndTime>
+        <mondayStartTime>09:00:00.000Z</mondayStartTime>
+        <name>P11_Madrid_v2</name>
+        <thursdayEndTime>17:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>09:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Europe/Madrid</timeZoneId>
+        <tuesdayEndTime>17:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>09:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>17:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>09:00:00.000Z</wednesdayStartTime>
+    </businessHours>
     <holidays>
         <activityDate>2026-12-08</activityDate>
         <businessHours>P11_Madrid_v1</businessHours>
@@ -27,5 +63,23 @@
         <businessHours>P11_Madrid_v1</businessHours>
         <description>Festivo ficticio de demostración P11 v1.</description>
         <name>P11 DEMO 2027-01-06</name>
+    </holidays>
+    <holidays>
+        <activityDate>2026-12-08</activityDate>
+        <businessHours>P11_Madrid_v2</businessHours>
+        <description>Festivo ficticio de demostración P11 v2.</description>
+        <name>P11 DEMO v2 2026-12-08</name>
+    </holidays>
+    <holidays>
+        <activityDate>2027-01-06</activityDate>
+        <businessHours>P11_Madrid_v2</businessHours>
+        <description>Festivo ficticio de demostración P11 v2.</description>
+        <name>P11 DEMO v2 2027-01-06</name>
+    </holidays>
+    <holidays>
+        <activityDate>2027-01-07</activityDate>
+        <businessHours>P11_Madrid_v2</businessHours>
+        <description>Festivo ficticio de demostración P11 v2.</description>
+        <name>P11 DEMO v2 2027-01-07</name>
     </holidays>
 </BusinessHoursSettings>

@@ -76,7 +76,7 @@ public without sharing class P11DeadlineProcessor {
     }
     public static void stop() {
         requireTechnical();check(FeatureManagement.checkPermission('P11_Configure'),'Detener exige configuración técnica P11.');P11_Processor__c config=registry(true);
-        Map<String,Object> stored=(Map<String,Object>)JSON.deserializeUntyped(config.Jobs__c);Set<Id> ids=new Set<Id>();for(Object id:stored.values())ids.add(Id.valueOf(String.valueOf(id)));
+        Map<String,Object> stored=(Map<String,Object>)JSON.deserializeUntyped(config.Jobs__c);Set<Id> ids=new Set<Id>();for(Object jobValue:stored.values())ids.add(Id.valueOf(String.valueOf(jobValue)));
         for(CronTrigger job:[SELECT Id,OwnerId,CronExpression,State,CronJobDetail.Name,CronJobDetail.JobType FROM CronTrigger WHERE Id IN :ids]) {
             verifyJob(job,stored,job.CronJobDetail.Name);if(!new Set<String>{'DELETED','COMPLETE','ERROR'}.contains(job.State))System.abortJob(job.Id);
         }
@@ -96,13 +96,13 @@ public without sharing class P11DeadlineProcessor {
             if(!jobs.isEmpty()&&new Set<String>{'Holding','Queued','Preparing','Processing'}.contains(jobs[0].Status))return previous.Id;
             if(previous.Status__c=='Queued'||previous.Status__c=='Running') { previous.Status__c='Failed';previous.Completed__c=clock.nowValue();previous.Detail__c='Terminación sin cierre confirmado; el siguiente barrido recupera candidatos.';writeRecord(previous); }
         }
-        Datetime nowValue=clock.nowValue();P11_ProcessingRun__c current=new P11_ProcessingRun__c(OwnerId=UserInfo.getUserId(),Started__c=nowValue,Status__c='Queued',Origin__c=origin,TriggerId__c=triggerId,Scanned__c=0,Escalations__c=0,Failures__c=0);
+        Datetime nowValue=clock.nowValue();P11_ProcessingRun__c current=new P11_ProcessingRun__c(OwnerId=UserInfo.getUserId(),Started__c=nowValue,Status__c='Queued',Origin__c=origin,TriggerId__c=triggerId==null?null:String.valueOf(triggerId),Scanned__c=0,Escalations__c=0,Failures__c=0);
         writeRecord(current);
         if([SELECT COUNT() FROM AsyncApexJob WHERE JobType='BatchApex' AND Status IN ('Queued','Preparing','Processing') ]>=5) {
             current.Status__c='Deferred';current.Completed__c=nowValue;current.Detail__c='Capacidad Batch Apex ocupada; reintento en la siguiente franja.';writeRecord(current);
         }
         else {
-            try { current.JobId__c=Database.executeBatch(new P11DeadlineBatch(current.Id),SCOPE); }
+            try { Id nativeJob=Database.executeBatch(new P11DeadlineBatch(current.Id),SCOPE);current.JobId__c=String.valueOf(nativeJob); }
             catch(AsyncException unavailable) { current.Status__c='Deferred';current.Completed__c=clock.nowValue();current.Failures__c=1;current.Detail__c='No se pudo encolar el lote; reintento en la siguiente franja. Revisar capacidad asíncrona.'; }
             writeRecord(current);
         }
@@ -114,7 +114,7 @@ public without sharing class P11DeadlineProcessor {
     }
     public static void verifyBatch(Id runId,Id jobId) {
         requireTechnical();check(System.isBatch(),'Entrada exclusiva de Batch Apex.');P11_Processor__c config=registry(false);P11_ProcessingRun__c current=run(runId);
-        check(config.ActiveRun__c==runId&&current.JobId__c==String.valueOf(jobId)&&new Set<String>{'Queued','Running'}.contains(current.Status__c),'Trabajo o ejecución P11 no vigente.');
+        check(config.ActiveRun__c==runId,'La ejecución no es la activa del registro P11.');check(String.isNotBlank(current.JobId__c)&&Id.valueOf(current.JobId__c)==jobId,'El lote no corresponde al trabajo registrado.');check(new Set<String>{'Queued','Running'}.contains(current.Status__c),'Estado de ejecución no procesable: '+current.Status__c);
         AsyncApexJob job=[SELECT CreatedById,ApexClass.Name FROM AsyncApexJob WHERE Id=:jobId];check(job.CreatedById==UserInfo.getUserId()&&job.ApexClass.Name=='P11DeadlineBatch','Procedencia del lote no verificada.');
     }
     public static void processScope(Id runId,Id jobId,List<Id> cycleIds) {
@@ -129,15 +129,15 @@ public without sharing class P11DeadlineProcessor {
             catch(Exception ex) {
                 Database.rollback(sp);failed++;
                 String code=ex instanceof ProcessingException?'CONFIGURATION':'UNEXPECTED';Boolean retryable=false;
-                if(ex instanceof DmlException) { DmlException dx=(DmlException)ex;code=String.valueOf(dx.getDmlStatusCode(0));retryable=dx.getDmlStatusCode(0)==StatusCode.UNABLE_TO_LOCK_ROW||dx.getDmlStatusCode(0)==StatusCode.DUPLICATE_VALUE; }
+                if(ex instanceof DmlException) { DmlException dx=(DmlException)ex;code=String.valueOf(dx.getDmlStatusCode(0));retryable=dx.getDmlStatusCode(0)=='UNABLE_TO_LOCK_ROW'||dx.getDmlStatusCode(0)=='DUPLICATE_VALUE'; }
                 else if(ex instanceof QueryException) { code='QUERY_OR_LOCK';retryable=true; }
-                if(ex instanceof TransientFailure) { code='TRANSIENT_TEST';retryable=true; }
+                if(ex instanceof TransientFailureException) { code='TRANSIENT_TEST';retryable=true; }
                 try { recordAttempt(runId,cycleId,retryable?'Retryable':'Configuration',code,null); } catch(Exception logFailure) { unlogged.add(String.valueOf(cycleId)); }
             } finally { Database.releaseSavepoint(sp); }
         }
         P11_ProcessingRun__c current=run(runId);current.Status__c='Running';current.Scanned__c+=cycleIds.size();current.Escalations__c+=added;current.Failures__c+=failed;if(!unlogged.isEmpty())current.Detail__c=('No se pudo registrar el detalle de candidatos: '+String.join(unlogged,',')).left(255);writeRecord(current);
     }
-    private class TransientFailure extends Exception {}
+    private class TransientFailureException extends Exception {}
     @TestVisible private static Integer detect(Id runId,Id cycleId) {
         requireTechnical();registry(false);
         P11_ResolutionCycle__c selected=[SELECT Case__c FROM P11_ResolutionCycle__c WHERE Id=:cycleId];Id caseId=selected.Case__c;
@@ -146,7 +146,7 @@ public without sharing class P11DeadlineProcessor {
         check(parent.P11_Version__c!=null&&cycle.Case__c==parent.Id,'Agregado P11 no válido.');
         check(cycle.Due__c!=null&&parent.P11_ResponseDue__c!=null&&new Set<String>{'Active','Paused','Resolved'}.contains(cycle.State__c),'Objetivo o estado de ciclo no válido.');
         if(Test.isRunningTest()&&configFailureForTest.contains(cycleId))throw new ProcessingException('Configuración incompleta de prueba.');
-        if(Test.isRunningTest()&&failOnce.remove(cycleId))throw new TransientFailure('Fallo transitorio de prueba.');
+        if(Test.isRunningTest()&&failOnce.remove(cycleId))throw new TransientFailureException('Fallo transitorio de prueba.');
         Datetime original=clock.nowValue(),effective=minute(original);Integer added=0;
         if(cycle.Sequence__c==1) {
             Boolean late=parent.P11_ResponseEffective__c!=null?parent.P11_ResponseEffective__c>parent.P11_ResponseDue__c:effective>parent.P11_ResponseDue__c;
@@ -182,7 +182,7 @@ public without sharing class P11DeadlineProcessor {
         check(FeatureManagement.checkPermission('P11_Supervisor')||FeatureManagement.checkPermission('P11_Process'),'La salud del procesamiento exige supervisión o permiso técnico.');
         String key=identityKey();List<P11_Processor__c> configs=[SELECT Id,State__c,Jobs__c,ActiveRun__c,TechnicalUser__c FROM P11_Processor__c WHERE Key__c=:key];
         if(configs.isEmpty())return 'No instalado. Sin ejecución autónoma acreditada.';
-        P11_Processor__c config=configs[0];Map<String,Object> stored=(Map<String,Object>)JSON.deserializeUntyped(config.Jobs__c);Set<Id> ids=new Set<Id>();for(Object id:stored.values())ids.add(Id.valueOf(String.valueOf(id)));
+        P11_Processor__c config=configs[0];Map<String,Object> stored=(Map<String,Object>)JSON.deserializeUntyped(config.Jobs__c);Set<Id> ids=new Set<Id>();for(Object jobValue:stored.values())ids.add(Id.valueOf(String.valueOf(jobValue)));
         Integer valid=0;for(CronTrigger job:[SELECT Id,OwnerId,State FROM CronTrigger WHERE Id IN :ids])if(job.OwnerId==config.TechnicalUser__c&&new Set<String>{'WAITING','ACQUIRED','EXECUTING'}.contains(job.State))valid++;
         String result='Programación: '+config.State__c+'; franjas activas '+valid+'/12. ';
         if(config.ActiveRun__c==null)return result+'Nunca ejecutado. No hay un barrido correcto acreditado.';

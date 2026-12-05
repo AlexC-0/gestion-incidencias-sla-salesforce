@@ -1,12 +1,12 @@
 # Arquitectura y capacidades
 
-Fecha de revisión: 2026-12-05. Estado de decisión: provisional; sin organización P11 disponible para contrastar capacidades.
+Fecha de revisión: 2026-12-05. Estado de decisión: contraste nativo ejecutado en el destino P11 propio; BusinessHours elegido como fuente única de objetivos por la diferencia de precisión observada en la pausa nativa. La aceptación del recorrido operativo se registra separadamente.
 
 ## Base nativa y complemento
 
 Case conserva el caso comercial de atención. Group y GroupMember implementan colas y pertenencia directa. BusinessHours y Holiday definen jornada y exclusiones. Las listas y los Flows de pantalla son el acceso principal; las páginas de aplicación colocan los Flows en la navegación.
 
-Apex implementa autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours, detección por lotes y registro atómico de hechos. No hay LWC, integraciones ni trabajos programados por caso. P11_ResolutionCycle__c conserva los ciclos y P11_Evidence__c las transiciones inmutables.
+Apex implementa autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours, detección por lotes y registro atómico de hechos. Un LWC mínimo aloja lightning-flow y limita la selección a los tres recorridos P11. No calcula objetivos, no llama a otro servicio de escritura y no añade integraciones ni trabajos por caso. P11_ResolutionCycle__c conserva los ciclos y P11_Evidence__c las transiciones inmutables.
 
 La clasificación se realiza en el trigger before insert, común a Flow, REST operativo y creación nativa Case. No depende de activar assignmentRuleHeader ni de marcar una casilla de pantalla. Se sobrescribe el propietario entrante con la cola de la categoría; General es el respaldo explícito. No se crean reglas de asignación competidoras.
 
@@ -16,22 +16,26 @@ La documentación confirma APIs de procesos, hitos y horas laborables. Esto no a
 
 La carpeta native-probe contiene un proceso mínimo con dos hitos y un manifiesto propio. scripts/native-probe.cjs lo copia a .local/native-probe y lo despliega únicamente después de verificar la procedencia P11. Crea o recupera un Account, Entitlement y Case ficticios, y consulta los dos CaseMilestone producidos. Debe ejecutarse antes de instalar los triggers operativos. Su repetición no elimina los recursos de prueba.
 
-Brechas por comprobar, sin declarar que la plataforma las incumpla:
+Contraste real del 2026-12-05 en la organización P11 vinculada, antes de instalar los triggers operativos:
 
-| Regla | Contraste pendiente |
+| Regla | Resultado observado |
 | --- | --- |
-| Inicio truncado al minuto | Comparar SlaStartDate, StartDate y TargetDate persistidos. |
-| Cumplimiento inclusivo | Contrastar actuación efectiva en el objetivo y 59 segundos después con el estado nativo. |
-| Pausa exclusiva de resolución | Comprobar criterios por hito y evitar detener primera respuesta. |
-| Reapertura y ciclos | Preservar el hito original de respuesta y los ciclos anteriores. |
-| Versionado y calendario | Comprobar selección, permanencia de objetivos y asociaciones históricas. |
-| Evidencia transaccional | Comprobar terminación del hito y evento propio en una misma transacción. |
+| Inicio truncado al minuto | Soportado mediante campo DateTime propio, escrito con el minuto del servidor: diez hitos iniciales conservan ese inicio. |
+| Frontera inclusiva | CompletionDate efectiva igual al objetivo durante su minuto real conserva IsViolated=false. Una respuesta con fecha original posterior sin normalización aparece tardía; exige normalización en servidor. |
+| Pausa exclusiva de resolución | La respuesta ya completada permanece igual. El objetivo abierto se desplaza 41 segundos originales frente a los 60 segundos entre marcas efectivas de minuto. Es la brecha observada de precisión de IsStopped. |
+| Reapertura histórica | La recurrencia independiente conserva respuesta y hitos completados. Actualizar StartDate del hito abierto con el nuevo minuto del servidor recalcula su objetivo sin alterar hitos cerrados; actualizar solo el campo de Case no reinicia SlaStartDate. |
+| Versionado y calendario | Cambiar a un Entitlement de versión 2 con calendario Madrid conserva los hitos completados del calendario anterior y genera el nuevo objetivo laborable del lunes. |
+| Terminación transaccional | Tras completar hitos y cerrar Case, un fallo DML forzado y rollback revierten ambas escrituras. Aserciones reales confirman estado inicial y cero terminaciones persistidas. |
 
-El despliegue exige también .local/native-compatibility.json ligado al mismo orgId: seis resultados supported o gap, cada uno con detalle verificable. Un estado pending impide confirmar la arquitectura y el candidato BusinessHours requiere al menos una brecha constatada. La prueba preparada cubre asociación y comportamiento inicial. Las demás filas requieren ensayos adicionales antes de confirmar o cambiar la decisión. Si las capacidades nativas cubren las reglas, debe adaptarse el candidato local para emplearlas antes de activar el recorrido; no se justificaría mantener un calculador alternativo por mera falta de inspección.
+La prueba de pausa usa un proceso aislado con jornada nativa 24 horas, para medir tiempo laborable real sin adelantar el reloj. StopStartDate y TargetDate no admiten actualización según describe del propio destino; StartDate y CompletionDate sí. La diferencia se refiere al mecanismo IsStopped probado, no a una imposibilidad general de Salesforce ni a ausencia de extensibilidad. Los errores iniciales de despliegue no se utilizan como brechas funcionales.
 
-## Fuente autoritativa del candidato
+La decisión mantiene BusinessHours como única fuente de objetivos operativos para conservar el contrato de minuto en todas las pausas, reanudaciones y resultados. No se asignan Entitlements a casos operativos; los hitos nativos quedan en los casos ficticios del ensayo. Los restantes soportes nativos requieren los complementos indicados y no se presentan como fallos de plataforma.
 
-En el candidato local, el objetivo de primera respuesta es Case.P11_ResponseDue__c y el de resolución vigente es P11_ResolutionCycle__c.Due__c. Case.P11_ResolutionDue__c conserva la referencia inicial del primer ciclo. Todos proceden de BusinessHours; las pausas consolidan diff y reanudan con el presupuesto restante mediante addGmt o nextStartDate para presupuesto cero. Ningún Case operativo admite EntitlementId ni edición de campos SLA nativos, por lo que un mismo caso no ejecuta dos motores. El proceso de prueba queda limitado a su caso ficticio previo a la instalación.
+.local/native-compatibility.json conserva los seis resultados del mismo orgId, artefactos y hashes; .local/architecture-decision.json registra la razón. El despliegue sigue exigiendo ambas guardas y estado final Succeeded. Los ensayos y errores previos permanecen privados. La prueba básica separa configuración/hitos de la creación del proceso: el primer proceso omite VersionMaster y las repeticiones usan el ID de 15 caracteres de su versión inicial, recuperado en vivo. El calendario Default incluido en BusinessHoursSettings conserva exactamente la jornada y zona observadas, sin cambiar cuál es el predeterminado.
+
+## Fuente autoritativa operativa
+
+En el diseño elegido, el objetivo de primera respuesta es Case.P11_ResponseDue__c y el de resolución vigente es P11_ResolutionCycle__c.Due__c. Case.P11_ResolutionDue__c conserva la referencia inicial del primer ciclo. Todos proceden de BusinessHours; las pausas consolidan diff y reanudan con el presupuesto restante mediante addGmt o nextStartDate para presupuesto cero. Ningún Case operativo admite EntitlementId ni edición de campos SLA nativos, por lo que un mismo caso no ejecuta dos motores. El proceso de prueba queda limitado a su caso ficticio previo a la instalación.
 
 El inicio original se toma de System.now durante la creación válida en servidor, después de validar configuración. CreatedDate permanece como marca independiente de la plataforma. El inicio efectivo y las actuaciones se truncan mediante epoch a múltiplos de 60000 ms. El actor no puede aportar fechas por API. El reloj sustituible es privado y solo accesible a las pruebas Apex.
 
@@ -51,7 +55,7 @@ Los triggers de caso, ciclo y evidencia comparan las filas exactas autorizadas e
 
 P11_Settings.Active elige la versión para casos nuevos. Las tres políticas de una versión deben usar el mismo calendario. El caso guarda la política serializada, el calendario publicado, los campos observados de BusinessHours y la colección de Holidays observada, además de ambos objetivos. Un cambio de cola o propietario no recalcula nada.
 
-El despliegue conserva huellas de componentes publicados, rechaza cambiar o retirar los anteriores y permite añadir nuevas versiones. Las instantáneas de casos no se reconstruyen en las acciones. Madrid y 09:00–17:00 permanecen en la configuración v1, no como restricciones fijas del código: otra versión puede definir otros días, intervalo y zona conservando la precisión de un minuto. El despliegue solo fija las huellas después de un estado final Succeeded confirmado; las operaciones fallidas o pendientes conservan su diagnóstico privado. La asociación completa Holiday–BusinessHours y la ausencia de cambios administrativos externos requieren contraste de Metadata API en P11: la colección de Holidays observada no sustituye por sí sola la prueba de esa asociación. Antes del despliegue, la publicación se contrasta con las jornadas y asociaciones exactas de BusinessHoursSettings. En ejecución, se compara la jornada con los días, horas y zona de la instantánea, y los festivos declarados se sondean con BusinessHours.isWithin dentro del tramo de trabajo en la zona del calendario. La lectura posterior de las asociaciones desplegadas sigue pendiente en P11.
+El despliegue conserva huellas de componentes publicados, rechaza cambiar o retirar los anteriores y permite añadir nuevas versiones. Las instantáneas de casos no se reconstruyen en las acciones. Madrid y 09:00–17:00 permanecen en la configuración v1, no como restricciones fijas del código: otra versión puede definir otros días, intervalo y zona conservando la precisión de un minuto. El despliegue solo fija las huellas después de un estado final Succeeded confirmado; las operaciones fallidas o pendientes conservan su diagnóstico privado. La lectura real de BusinessHoursSettings confirmó la asociación exclusiva de los festivos v1 a P11_Madrid_v1; se conserva en .local/calendar-native-before-operational.json. La colección global de Holiday por sí sola no acredita esa asociación, y la ausencia de cambios administrativos externos requiere controles posteriores. Antes del despliegue, la publicación se contrasta con las jornadas y asociaciones exactas de BusinessHoursSettings. En ejecución, se compara la jornada con los días, horas y zona de la instantánea, y los festivos declarados se sondean con BusinessHours.isWithin dentro del tramo de trabajo en la zona del calendario. La lectura tras el ensayo nativo confirm? las asociaciones; debe repetirse despu?s de publicaciones posteriores.
 
 Los permisos administrativos técnicos de la plataforma permiten cambiar metadatos fuera de este recorrido. No se afirma protección frente a la sustitución administrativa del propio código o de sus controles. La configuración operativa publicada debe gestionarse mediante versiones y el despliegue comprobado.
 
@@ -78,3 +82,11 @@ Se utiliza exclusivamente la cuenta Developer y Dev Hub existentes. El ámbito d
 La captura v2 valida procedencia de cada escalado, no solo el origen del barrido seleccionado. Recupera ejecuciones por referencias exactas y todas las páginas, incluidos productores anteriores. Vincula organización y cuenta técnica, Run, Batch terminado sin errores, clases nativas y ScheduledApex.CronTriggerId con el CronTrigger real, su propietario, expresión y disparos. Contrasta marcas del hecho dentro de su ejecución. Productores y confirmación posterior quedan separados; los artefactos antiguos sin ese grafo no se aceptan como demostración autónoma. Los trabajos nativos históricos pueden desaparecer por retención: la falta de procedencia deja el criterio pendiente, no se sustituye por formato de ID.
 
 Los recibos nuevos de despliegue incluyen orgId, project y huella de fuentes anterior a la operación. Si las fuentes cambian, se conserva el resultado pero no se publica como correspondencia acreditada. El reporte distingue comprobación local, conversión, compilación registrada y pruebas reales pendientes. [ACCEPTANCE.md](ACCEPTANCE.md) y config/acceptance-plan.json son la matriz integral; la herramienta local no acepta V1.
+
+## Contraste de instalación y presentación
+
+La instalación real corrigió dependencias y restricciones de Metadata API sin retirar guardas ni clases de prueba. Los perfiles mínimos requieren LightningExperienceUser. La jerarquía nativa P11 permite la actuación del responsable con sharing; no se añadió un escritor sin sharing. P11_Inspect separa lectura técnica de Configure y Process.
+
+La entrada Flow adapta referencias vacías y conserva el servicio transaccional único; las instantáneas completas siguen almacenadas y el API mantiene su contrato. El alojamiento directo anterior no renderizó contenido en estas páginas; se comprobó el componente público lightning-flow integrado en la aplicación. Esta observación del destino no se presenta como una limitación general de Salesforce.
+
+Los campos de fórmula CurrentPriority y Exceeded muestran contexto de consulta; no son hechos históricos persistidos. Las comparaciones de integridad conservan todos los campos almacenados del ciclo cerrado y las evidencias, y verifican aparte las fórmulas contra su definición.

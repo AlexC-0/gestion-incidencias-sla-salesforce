@@ -1,4 +1,4 @@
-﻿@IsTest(SeeAllData=true)
+@IsTest(SeeAllData=true)
 private class P11CaseServiceTest {
     private class FixedClock implements P11CaseService.Clock {
         private Datetime instant;
@@ -10,6 +10,7 @@ private class P11CaseServiceTest {
         User u=new User(Alias=('p11'+tag).left(8),Email='p11-'+tag+'@example.invalid',EmailEncodingKey='UTF-8',LastName='P11 DEMO '+tag,
             LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='America/Los_Angeles',ProfileId=profile.Id,
             Username='p11-'+tag+'-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid');
+        if(permissionSetName=='P11_Agent'||permissionSetName=='P11_Supervisor')u.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName=:permissionSetName].Id;
         insert u;
         if(permissionSetName!=null) insert new PermissionSetAssignment(AssigneeId=u.Id,PermissionSetId=[SELECT Id FROM PermissionSet WHERE Name=:permissionSetName LIMIT 1].Id);
         if(inQueues) { List<GroupMember> members=new List<GroupMember>(); for(Group g:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN ('P11_Acceso','P11_Tecnica','P11_Consulta','P11_General')]) members.add(new GroupMember(GroupId=g.Id,UserOrGroupId=u.Id)); insert members; }
@@ -98,7 +99,7 @@ private class P11CaseServiceTest {
     @IsTest static void reassignmentPreservesTargetsAndOriginalResponse() {
         User a=actor('agent','P11_Agent',true),s=actor('super','P11_Supervisor',true);Id caseId;String snapshot;Datetime target;
         System.runAs(a){P11CaseService.Result r=P11CaseService.execute(createCommand('move_create_01'));caseId=r.caseId;snapshot=r.policy;target=r.responseDue;P11CaseService.execute(action('TAKE',caseId,1,'move_take_01'));P11CaseService.Command c=action('RESPOND',caseId,2,'move_reply_01');c.content='Respuesta ficticia.';P11CaseService.execute(c);}
-        System.runAs(s){P11CaseService.Command c=action('REASSIGN',caseId,3,'move_owner_01');c.newOwnerId=s.Id;c.content='Distribución ficticia.';P11CaseService.Result r=P11CaseService.execute(c);System.assertEquals(snapshot,r.policy);System.assertEquals(target,r.responseDue);Case stored=[SELECT OwnerId,P11_ResponseActor__c,P11_Version__c FROM Case WHERE Id=:caseId];System.assertEquals(s.Id,stored.OwnerId);System.assertEquals(a.Id,stored.P11_ResponseActor__c);System.assertEquals(4,stored.P11_Version__c);}
+        System.runAs(s){P11CaseService.Command c=action('REASSIGN',caseId,3,'move_owner_01');c.newOwnerId=s.Id;c.content='Distribución ficticia.';P11CaseService.Result r;try{r=P11CaseService.execute(c);}catch(P11CaseService.P11Exception ex){System.assert(false,P11CaseService.lastDmlDiagnostic);}System.assertEquals(snapshot,r.policy);System.assertEquals(target,r.responseDue);Case stored=[SELECT OwnerId,P11_ResponseActor__c,P11_Version__c FROM Case WHERE Id=:caseId];System.assertEquals(s.Id,stored.OwnerId);System.assertEquals(a.Id,stored.P11_ResponseActor__c);System.assertEquals(4,stored.P11_Version__c);}
     }
     @IsTest static void apiRejectsClientClockAndFlowSharesTheService() {
         User a=actor('api','P11_Agent',true);
@@ -106,7 +107,7 @@ private class P11CaseServiceTest {
             RestRequest req=new RestRequest();req.requestURI='/services/apexrest/p11/v1/cases/';req.httpMethod='POST';req.requestBody=Blob.valueOf('{"operation":"CREATE","now":"2026-12-07T08:00:00Z"}');RestContext.request=req;RestContext.response=new RestResponse();P11CaseApi.post();System.assertEquals(400,RestContext.response.statusCode);
             req.requestBody=Blob.valueOf(JSON.serialize(createCommand('rest_create_01')));RestContext.response=new RestResponse();P11CaseApi.post();System.assertEquals(200,RestContext.response.statusCode);
             Map<String,Object> output=(Map<String,Object>)JSON.deserializeUntyped(RestContext.response.responseBody.toString());System.assertNotEquals(null,output.get('caseId'));
-            List<P11CaseService.Result> r=P11CaseService.invoke(new List<P11CaseService.Command>{createCommand('flow_create_01')});System.assertEquals(1,r.size());System.assertNotEquals(null,r[0].caseId);
+            List<P11CaseService.Result> r=P11CaseService.invoke(new List<P11CaseService.FlowCommand>{(P11CaseService.FlowCommand)JSON.deserialize(JSON.serialize(createCommand('flow_create_01')),P11CaseService.FlowCommand.class)});System.assertEquals(1,r.size());System.assertNotEquals(null,r[0].caseId);
         }
     }
     @IsTest static void accountContactMustBeConsistent() {
@@ -126,6 +127,29 @@ private class P11CaseServiceTest {
             P11CaseService.Result created=P11CaseService.execute(createCommand('fields_create_01'));System.assertNotEquals(null,created.caseId);
         } }
     }
+
+    @IsTest static void apiReturnsConflictAndDomainRejectionWithoutPartialFacts() {
+        User a=actor('apierrors','P11_Agent',true);
+        System.runAs(a) {
+            P11CaseService.Result created=P11CaseService.execute(createCommand('api_errors_create'));
+            RestRequest req=new RestRequest();req.requestURI='/services/apexrest/p11/v1/cases/';req.httpMethod='POST';RestContext.request=req;
+            P11CaseService.Command c=action('RESPOND',created.caseId,99,'api_stale_reply');c.content='Respuesta ficticia.';
+            req.requestBody=Blob.valueOf(JSON.serialize(c));RestContext.response=new RestResponse();P11CaseApi.post();System.assertEquals(409,RestContext.response.statusCode);
+            c=action('RESOLVE',created.caseId,1,'api_no_response');c.content='Resolución ficticia.';
+            req.requestBody=Blob.valueOf(JSON.serialize(c));RestContext.response=new RestResponse();P11CaseApi.post();System.assertEquals(422,RestContext.response.statusCode);
+            System.assertEquals(1,[SELECT P11_Version__c FROM Case WHERE Id=:created.caseId].P11_Version__c);
+            System.assertEquals(1,[SELECT COUNT() FROM P11_Evidence__c WHERE Case__c=:created.caseId]);
+        }
+    }
+    @IsTest static void flowNormalizesEmptyReferencesWithoutRelaxingIdentifierValidation() {
+        User a=actor('flowblank','P11_Agent',true);System.runAs(a){
+            P11CaseService.FlowCommand flow=(P11CaseService.FlowCommand)JSON.deserialize(JSON.serialize(createCommand('flow_blank_create')),P11CaseService.FlowCommand.class);
+            flow.accountId='';flow.contactId=' ';flow.caseId='';flow.newOwnerId='';
+            P11CaseService.Result result=P11CaseService.invoke(new List<P11CaseService.FlowCommand>{flow})[0];System.assertNotEquals(null,result.caseId);System.assert(result.policy.contains('min laborables'));System.assert(result.calendar.contains('Europe/Madrid'));System.assert(!result.policy.contains('attributes'));System.assert(!result.history.contains('PayloadHash'));
+            Case stored=[SELECT AccountId,ContactId,P11_Version__c FROM Case WHERE Id=:result.caseId];System.assertEquals(null,stored.AccountId);System.assertEquals(null,stored.ContactId);System.assertEquals(1,stored.P11_Version__c);
+            P11CaseService.FlowCommand take=new P11CaseService.FlowCommand();take.operation='TAKE';take.caseId=String.valueOf(result.caseId);take.expectedVersion=1;take.requestKey='flow_empty_take';take.content='';
+            P11CaseService.Result taken=P11CaseService.invoke(new List<P11CaseService.FlowCommand>{take})[0];System.assertEquals(2,taken.version);System.assertEquals(null,[SELECT Content__c FROM P11_Evidence__c WHERE Case__c=:result.caseId AND Kind__c='TAKE'].Content__c);
+            flow.requestKey='flow_invalid_reference';flow.accountId='invalid';Boolean rejected=false;try{P11CaseService.invoke(new List<P11CaseService.FlowCommand>{flow});}catch(P11CaseService.P11Exception ex){rejected=true;}System.assert(rejected);System.assertEquals(2,[SELECT COUNT() FROM P11_Evidence__c WHERE Case__c=:result.caseId]);
+        }
+    }
 }
-
-

@@ -40,6 +40,9 @@
         <members>P11_Policy.v1_High</members>
         <members>P11_Policy.v1_Medium</members>
         <members>P11_Policy.v1_Low</members>
+        <members>P11_Policy.v2_High</members>
+        <members>P11_Policy.v2_Medium</members>
+        <members>P11_Policy.v2_Low</members>
         <name>CustomMetadata</name>
     </types>
     <types>
@@ -54,6 +57,7 @@
         <members>P11_Supervisor</members>
         <members>P11_Configure</members>
         <members>P11_Process</members>
+        <members>P11_Inspect</members>
         <name>PermissionSet</name>
     </types>
     <types>
@@ -95,6 +99,15 @@
     <types>
         <members>Case-P11 Case</members>
         <name>Layout</name>
+    </types>
+    <types>
+        <members>P11_Supervisor</members>
+        <members>P11_Agent</members>
+        <name>Role</name>
+    </types>
+    <types>
+        <members>p11Flow</members>
+        <name>LightningComponentBundle</name>
     </types>
     <version>66.0</version>
 </Package>

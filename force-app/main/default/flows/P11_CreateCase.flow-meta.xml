@@ -142,7 +142,7 @@
         <locationX>80</locationX>
         <locationY>80</locationY>
         <allowBack>false</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Create</targetReference>

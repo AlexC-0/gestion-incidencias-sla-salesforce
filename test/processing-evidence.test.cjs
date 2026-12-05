@@ -24,3 +24,6 @@ test('rechaza productores fallidos y procedencias ausentes aunque exista confirm
 
 test('la evidencia de disparos debe cubrir todas las ejecuciones distintas atribuidas al trigger',()=>{const f=addConfirmation(fixture());f[5].triggers[0].TimesTriggered=1;a.throws(()=>assertBulkEvidence(...f));});
 test('un ScheduledApex terminado antes de la ejecución no acredita su origen',()=>{const f=fixture();f[5].jobs[1].Status='Completed';f[5].jobs[1].CompletedDate='2026-12-06T09:00:00Z';a.throws(()=>assertBulkEvidence(...f));});
+
+test('una referencia histórica nativa de 15 caracteres enlaza con su trabajo real sin reescribir el recibo',()=>{const {canonicalId}=require('../scripts/lib/salesforce-id.cjs');a.equal(canonicalId('707AB00000cd6EF'),'707AB00000cd6EFYAY');const f=fixture(),raw='707000000000001';f[3].JobId__c=raw;f[4].Id=canonicalId(raw);a.equal(assertBulkEvidence(...f).cases,200);a.equal(f[3].JobId__c,raw);f[4].Id=canonicalId('707000000000002');a.throws(()=>assertBulkEvidence(...f));});
+test('la canonicalización conserva mayúsculas y rechaza referencias malformadas',()=>{const {canonicalId}=require('../scripts/lib/salesforce-id.cjs');a.notEqual(canonicalId('707AB00000cd6EF'),canonicalId('707ab00000cd6EF'));for(const bad of ['',null,'70700000000000',"707000000000001'"])a.throws(()=>canonicalId(bad));});

@@ -6,7 +6,7 @@ P11_ResolutionCycle__c depende de Case mediante master-detail. Case.P11_ActiveCy
 
 Los estados son Active, Paused y Resolved. Cada ciclo conserva política y calendario completos, ID de BusinessHours, presupuesto en milisegundos laborables, consumo consolidado, tiempo de pausa excluido, objetivo inicial y objetivo vigente, fechas originales y efectivas y resultado. Case.P11_ResolutionDue__c conserva el objetivo inicial del primer ciclo; currentResolutionDue devuelve el del ciclo vigente.
 
-BusinessHours.addGmt, diff y nextStartDate son las únicas operaciones de calendario. No existe un calculador paralelo en JavaScript. Los instantes efectivos se truncan al minuto y las marcas originales proceden del servidor. Una actuación cumple si su instante efectivo es menor o igual al objetivo. Esta convención está implementada en el candidato y requiere validación real de plataforma.
+BusinessHours.addGmt, diff y nextStartDate son las únicas operaciones de calendario. No existe un calculador paralelo en JavaScript. Los instantes efectivos se truncan al minuto y las marcas originales proceden del servidor. Una actuación cumple si su instante efectivo es menor o igual al objetivo. Esta convención se comprobó en las pruebas Apex del mismo destino P11. Las pausas reales de esta sesión ocurrieron fuera de jornada; las exclusiones positivas de tiempo laborable están cubiertas por Apex y su demostración operativa temporal sigue separada.
 
 ## Actuaciones
 

@@ -7,6 +7,15 @@
     <columns>P11_ResponseDue__c</columns>
     <columns>P11_Version__c</columns>
     <filterScope>Queue</filterScope>
+    <filters>
+        <field>P11_Version__c</field>
+        <operation>notEqual</operation>
+        <value/>
+    </filters>
     <label>P11 · Cola Consulta</label>
     <queue>P11_Consulta</queue>
+    <sharedTo>
+        <role>P11_Agent</role>
+        <role>P11_Supervisor</role>
+    </sharedTo>
 </ListView>

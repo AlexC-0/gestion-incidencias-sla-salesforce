@@ -1,9 +1,10 @@
 ﻿'use strict';
 const {need}=require('./guard.cjs');
 const {queryPages}=require('./query-pages.cjs');
+const {canonicalId}=require('./salesforce-id.cjs');
 const RUN_FIELDS='Id,OwnerId,CreatedById,Status__c,Origin__c,TriggerId__c,Started__c,Completed__c,JobId__c,Scanned__c,Escalations__c,Failures__c';
 const JOB_FIELDS='Id,JobType,ApexClassId,CreatedById,CreatedDate,CompletedDate,Status,NumberOfErrors,TotalJobItems,JobItemsProcessed,ParentJobId,CronTriggerId';
-function clauses(ids){const unique=[...new Set(ids)];need(unique.every(id=>/^[A-Za-z0-9]{18}$/.test(id)),'Referencia Salesforce inválida.');return Array.from({length:Math.ceil(unique.length/100)},(_,i)=>"('"+unique.slice(i*100,i*100+100).join("','")+"')");}
+function clauses(ids){const unique=[...new Set(ids.map(canonicalId))];need(unique.every(id=>/^[A-Za-z0-9]{18}$/.test(id)),'Referencia Salesforce inválida.');return Array.from({length:Math.ceil(unique.length/100)},(_,i)=>"('"+unique.slice(i*100,i*100+100).join("','")+"')");}
 function collectProvenance(read,scope,facts,confirmationId,onPage=()=>{}){
  const select=sql=>queryPages(read,sql,onPage),byIds=(object,fields,ids,key='Id')=>clauses(ids).flatMap(values=>select('SELECT '+fields+' FROM '+object+' WHERE '+key+' IN '+values));
  const runs=byIds('P11_ProcessingRun__c',RUN_FIELDS,[confirmationId,...facts.map(f=>f.Run__c)]);

@@ -1,31 +1,33 @@
 # Preparación de aceptación integral V1
 
-Fecha: 2026-12-05. Las entregas 1–3 están publicadas en main hasta b5fcec76acecc3349f4b4eb418557a0388082855. Esta preparación de entrega 4 no equivale a aceptación. No hay organización P11 vinculada; la compilación, ejecución y aceptación funcional siguen pendientes.
+Fecha: 2026-12-05. Referencia de partida fec929ffac1546fde4ef33221234fd52c7e839d7. P11 dispone de organización propia verificada tras la preservación de P10 y retirada específica autorizada de p10-dev. La evaluación nativa está ejecutada; la aceptación operativa se conserva separada y V1 sigue abierta.
 
 ## Matriz de aceptación
 
 La versión estructurada y comprobable por herramienta es config/acceptance-plan.json. «Local» significa contrato, formato o herramienta; no comportamiento Apex ejecutado.
 
-| Criterio | Implementación | Evidencia disponible o preparada | Resultado real | Pendiente |
-| --- | --- | --- | --- | --- |
-| Creación, clasificación y asignación | P11CaseService, trigger Case y cuatro colas | Contratos locales; P11CaseServiceTest; sf:demo | Contratos locales correctos | DML/API y Flow reales |
-| Primera respuesta autorizada y única | Servicio y API estricta | Apex preparado, demo API y evidencia de servidor | Sin ejecución P11 | Actor mínimo, fechas y repetición reales |
-| Jornada, festivos, zona y minuto inclusivo | BusinessHours, snapshots y políticas v1 | Contratos de publicación; P11CalendarTest | Configuración local coherente | Asociaciones reales Holiday–BusinessHours y ejecución nativa |
-| Resolución con respuesta previa y explicación | Servicio y ciclo persistente | P11ResolutionTest; sf:lifecycle | Preparado, no ejecutado | Puntualidad, actor y transacción en plataforma |
-| Pausas y presupuesto cero | Consumo consolidado, diff y addGmt/nextStartDate | Apex de festivo, fin de semana, horario estacional y cero | Sintaxis y contrato locales | Ejecución y calendario aplicado reales |
-| Reapertura y ciclos anteriores | Nuevo ciclo con política vigente | Apex y comparación de ciclos en sf:lifecycle | Preparado | Preservación persistida y permisos reales |
-| Prioridad y reasignación | Prioridad para siguiente ciclo; sin reinicio | P11ResolutionTest y sf:lifecycle | Preparado | Comparación de objetivos antes/después |
-| Políticas y calendarios versionados | Componentes inmutables y publicación incremental | Fixtures locales y procedimiento inferior | Fixtures correctos | Publicación v2 y regresión de casos v1 |
-| Historia, fechas y escritura protegidas | Guardas exactas y savepoints | Apex de modificación directa y rollback | Contratos locales correctos | CRUD/FLS/sharing, rechazo directo y atomicidad reales |
-| Vencimientos y unicidad | Objetivos originales/vigentes, clave persistente por compromiso | P11DeadlineTest y contrato de captura corregido | Validador local correcto | Detección tardía, pausas, historia y reintentos reales |
-| Permisos efectivos | Agente, responsable y técnico separados | Apex preparado y recorridos con tres sesiones | Declaración y contrato locales | Acceso directo e interfaz con perfiles mínimos |
-| Concurrencia y recuperación | Bloqueos, versión, recibos y aislamiento por candidato | sf:races, sf:processor-races y Apex | Herramientas preparadas | Solapamiento real del servidor y recuperación observada |
-| Supervisión y estado técnico | Listas y Flow de lectura paginada | P11Supervision y Apex preparado | XML y referencias correctos | Ámbitos reales, paginación y estados fallido/inexistente |
-| Evaluación nativa | Proceso mínimo y seis criterios de compatibilidad | sf:probe y procedimientos siguientes | Sin evaluación P11 | Contraste completo antes de decidir arquitectura |
-| Instalación reproducible y licencias | Procedencia privada, manifiesto, setup idempotente | Guardas y recibos vinculados a destino/fuentes | Herramientas locales correctas | Instalación nueva, cuota y actores disponibles |
-| Volumen y continuidad | QueryLocator, scope 10 y cohorte de 200 | Locator Apex preparado y captura por referencias | Sin lote real | Al menos veinte transacciones Batch completas |
-| Programación y escalado autónomo | Doce franjas, Run y trigger protegidos | Captura v2 con Run/Batch/ScheduledApex/CronTrigger | Regresiones del validador correctas | Varias franjas reales, procedencia y retrasos observados |
-| Recorrido de pantalla | Crear, atender y supervisar mediante Flow | Páginas y navegación preparadas | Metadatos locales correctos | Navegador como agente, responsable y rechazo técnico |
+| Criterio | Ejecución y evidencia privada | Resultado real | Pendiente de aceptación |
+| --- | --- | --- | --- |
+| Creación, clasificación y asignación | Apex; demo-result; UI y cohorte | Cuatro colas por API, creación Flow, 200 casos válidos | Revisión integral |
+| Primera respuesta autorizada y única | Apex; API; ui-result; rechazos directos | Fechas de servidor, actor mínimo, una respuesta original, reintento sin duplicado | Actuaciones tardías reales y revisión |
+| Jornada, festivos, zona y minuto inclusivo | P11CalendarTest; seis ensayos nativos; calendars-v2-native | Calendarios nativos, horario estacional, fronteras y asociaciones comprobados | Demostración operativa temporal adicional |
+| Resolución con respuesta previa y explicación | P11ResolutionTest; lifecycle y UI | Dos ciclos resueltos en API y pantalla; actor, resultado e historia | Resolución operativa tardía observada |
+| Pausas y presupuesto cero | Apex; UI y versiones | Calendario nativo y cero en Apex; pausa real fuera de jornada excluye cero | Exclusión positiva de pausa laborable en operación |
+| Reapertura y ciclos anteriores | Apex; versions-result; ui-result | Responsable abre nuevo ciclo y conserva campos persistidos, hechos y respuesta | Revisión integral |
+| Prioridad y reasignación | Apex; lifecycle; UI de tres actores | Objetivo vigente conservado; nueva prioridad en ciclo siguiente | Revisión integral |
+| Políticas y calendarios versionados | Publicación real v2, recuperación Metadata y comparación v1 | V1 y Default intactos; v2 independiente con festivo adicional; reapertura v2 | Revisión de resultados |
+| Historia, fechas y escritura protegidas | Apex de rollback; permissions-result y ui-result | Doce rechazos directos; versiones e historia íntegras; guardas activas | Revisión integral |
+| Vencimientos y unicidad | P11DeadlineTest; cohorte pendiente | Fronteras, resolución histórica, pausas y repetición comprobadas en Apex | Hechos operativos tras vencimiento y unicidad en sucesivos barridos |
+| Permisos efectivos | Tres sesiones mínimas; Apex; API y UI | Agentes y responsable diferenciados; operación técnica denegada por API | Revisión integral; administración no equivale a perfil mínimo |
+| Concurrencia y recuperación | races y processor-races; Apex | Estados compatibles y hechos únicos tras clientes paralelos; recuperación controlada en Apex | Solapamiento interno y recuperación de incidencia real |
+| Supervisión y estado técnico | Apex; dos páginas de agente y salud de responsable | Paginación de 25, ámbito y 12/12 franjas observados | Incidencia/recuperación operativa y revisión |
+| Evaluación nativa | native-compatibility; NATIVE_EVALUATION | Seis reglas reales antes de instalar: cinco soportes y diferencia de pausa | Revisión de la decisión y aceptación integral |
+| Instalación reproducible y licencias | deploy-result; preparaciones repetidas; binding y cuotas | Manifiesto Succeeded; 54 Apex; tres actores mínimos; cuatro de cinco licencias usadas | Revisión de reproducción completa en otro destino disponible |
+| Volumen y continuidad | cohort; scheduler-observation y scheduler-scan-result | 200 casos; dos barridos finales con 22/22 lotes, cero errores, cohorte íntegra | 200 escalados producidos y confirmados tras objetivo real |
+| Programación y escalado autónomo | Run/Batch/ScheduledApex/CronTrigger y propietario/clase reales | Dos franjas finales autónomas, 19:40 y 19:45 UTC, completas | Productores de escalados y barrido posterior; retrasos y recuperación |
+| Recorrido de pantalla | ui-result y capturas por actor | Diez versiones, dos ciclos, tres actores mínimos y rechazo de agente en la misma pestaña | Revisión integral y escenarios temporales restantes |
+
+Los 18 criterios del plan estructurado conservan el estado conservador de aceptación pendiente. La tabla anterior registra comprobaciones ya ejecutadas; esa etiqueta del plan no significa que el destino siga ausente ni que no haya compilación. Ningún recibo ni runner local cierra V1 automáticamente.
 
 ## Regresión local reproducible
 
@@ -44,7 +46,7 @@ La compilación registrada exige resultado final Succeeded, project P11, mismo o
 
 ## Secuencia de instalación y demostración
 
-1. Disponer de capacidad confirmada en el Dev Hub existente. No reutilizar P09, P10 o el Playground. No retirar recursos con la autorización del respaldo. Si no hay cambio de capacidad, continuar localmente.
+1. Disponer de capacidad confirmada en el Dev Hub existente. No reutilizar P09, P10 o el Playground. La retirada específica de p10-dev ya quedó completada bajo autorización posterior; no se repite ni autoriza retirar otros recursos. Si no hay cambio de capacidad, continuar localmente.
 2. Preparar o verificar exclusivamente el destino propio P11 conforme a INSTALLATION. Ejecutar sf:verify y sf:inspect; contrastar identidad, procedencia, licencias y permisos. Las inspecciones se conservan en .local.
 3. Antes de instalar controles operativos, ejecutar sf:probe. Su resultado solo acredita asociación inicial y dos hitos; completar los seis contrastes de la tabla siguiente. Mantener pending hasta tener evidencia real. La arquitectura continúa provisional.
 4. Registrar la decisión del mismo destino. Si las capacidades nativas cubren las reglas, adaptar el candidato a ellas; no inventar una brecha para pasar la guarda ni activar dos calculadores.
@@ -72,7 +74,7 @@ npm run sf:processor -- prepare-volume
 npm run sf:processor -- capture-volume
 ~~~
 
-## Contraste nativo pendiente
+## Procedimiento de contraste nativo ejecutado
 
 | Regla | Ensayo y evidencia exigidos |
 | --- | --- |
@@ -89,9 +91,9 @@ Los seis resultados requieren supported o gap respaldado por capturas del mismo 
 
 Conservar v1 íntegra y capturar, mediante el destino explícito verificado, Case, todos sus ciclos, objetivos, versiones, políticas, calendarios y primera respuesta de un caso activo y otro resuelto. Guardar JSON y hashes privados antes de cambiar configuración.
 
-Crear tres P11_Policy.v2_High/Medium/Low con Version__c v2. Como ensayo de calendario, definir P11_Madrid_v2, Europe/Madrid, lunes a viernes 10:00–18:00; conservar 60/480, 240/960 y 480/1920 minutos de respuesta/resolución. Cada CalendarSnapshot debe nombrar ese calendario, su jornada, precisión minute-floor y frontera effective <= due. Crear festivos con nombres nuevos P11 DEMO v2, incluso si coinciden sus fechas; asociarlos exclusivamente al nuevo calendario. No añadir asociaciones a un Holiday v1 publicado, porque eso cambiaría su componente histórico. No convertir v2 en calendario predeterminado global.
+Crear tres P11_Policy.v2_High/Medium/Low con Version__c v2. El ensayo publicado define P11_Madrid_v2, Europe/Madrid, lunes a viernes 09:00–17:00 y añade el festivo ficticio 2027-01-07; conservar 60/480, 240/960 y 480/1920 minutos de respuesta/resolución. Cada CalendarSnapshot debe nombrar ese calendario, su jornada, precisión minute-floor y frontera effective <= due. Crear festivos con nombres nuevos P11 DEMO v2, incluso si coinciden sus fechas; asociarlos exclusivamente al nuevo calendario. No añadir asociaciones a un Holiday v1 publicado, porque eso cambiaría su componente histórico. No convertir v2 en calendario predeterminado global.
 
-Añadir los tres registros al manifiesto y conservar todos los componentes anteriores. Incluir la nueva jornada y festivos en BusinessHoursSettings. Cambiar únicamente P11_Settings.Active a v2 para la selección futura. Ejecutar validación de políticas, regresión local y conversión antes del despliegue del mismo manifiesto. El control de huellas debe seguir aceptando v1 intacta. Esta configuración es un procedimiento de ensayo, no una publicación realizada.
+Añadir los tres registros al manifiesto y conservar todos los componentes anteriores. Incluir la nueva jornada y festivos en BusinessHoursSettings. Cambiar únicamente P11_Settings.Active a v2 para la selección futura. Ejecutar validación de políticas, regresión local y conversión antes del despliegue del mismo manifiesto. El control de huellas debe seguir aceptando v1 intacta. La publicación se realizó con el manifiesto y sus cuatro clases Apex. Los componentes v1 conservan sus huellas; ambas jornadas y asociaciones se recuperaron de Metadata API.
 
 Después del despliegue, recuperar Metadata y verificar jornada, zona y asociaciones de ambas versiones. Crear otro caso: debe tomar v2. Atender el caso v1 activo: conserva política, calendario y objetivos del ciclo. Reabrir el resuelto: conserva respuesta original y ciclo cerrado y abre otro con v2/prioridad vigente. Comparar los JSON históricos y sus hashes. Cambiar prioridad o reasignar no recalcula el ciclo existente. Ejecutar también pausa/reanudación sobre el calendario original y el nuevo. No declarar resuelta la brecha de festivos por las pruebas de fixtures.
 
@@ -115,6 +117,8 @@ Un barrido posterior puede confirmar los 200 hechos sin producir ninguno. produc
 
 Fuentes de los contratos de trabajos: [AsyncApexJob](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-asyncapexjob.html), [CronTrigger](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-crontrigger.html) y [estado Queued en trabajos recurrentes](https://help.salesforce.com/s/articleView?id=000383866&language=en_US&type=1).
 
-## Decisión pendiente
+## Conclusión de aceptación
 
-No hay pruebas reales P11 de compilación, Apex, API, interfaz, concurrencia ni scheduler. El respaldo delimitado del candidato de capacidad no autoriza su retirada y tiene límites documentados en CAPACITY_DECISION. Preparación y aceptación permanecen separadas; V1 no se cierra.
+La capacidad está resuelta, la decisión nativa está fundamentada y el producto está compilado e instalado en P11 propio. Hay 64 comprobaciones locales, 54 pruebas Apex sin fallos, recorridos API y pantalla con perfiles mínimos, publicación v2 y dos franjas autónomas completas con 22 lotes cada una.
+
+La V1 permanece abierta: faltan los escalados de volumen tras el objetivo del 2026-12-07 10:00 Madrid y un barrido programado posterior, la recuperación de una incidencia operativa, la prueba de solapamiento interno en servidor y ensayos temporales operativos adicionales. Conservar las fechas y programación preparadas; no falsificar vencimientos ni reutilizar resultados de otro destino.

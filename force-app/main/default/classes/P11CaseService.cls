@@ -1,13 +1,14 @@
-﻿public with sharing class P11CaseService {
+public with sharing class P11CaseService {
     public class P11Exception extends Exception {}
     public interface Clock { Datetime nowValue(); }
     private class ServerClock implements Clock { public Datetime nowValue() { return System.now(); } }
     @TestVisible private static Clock clock = new ServerClock();
     @TestVisible private static Boolean rejectEvidenceForTest=false;
+    @TestVisible private static String lastDmlDiagnostic;
     // These maps authorize exact rows only within the current transaction.
     private static Map<Id,Case> proposed = new Map<Id,Case>();
     private static Map<String,P11_Evidence__c> evidence = new Map<String,P11_Evidence__c>();
-    private static final Set<String> QUEUES = new Set<String>{'P11_Acceso','P11_Tecnica','P11_Consulta','P11_General'};
+    private static final Set<String> P11_QUEUE_NAMES = new Set<String>{'P11_Acceso','P11_Tecnica','P11_Consulta','P11_General'};
     private static final List<String> GUARDED = new List<String>{'OwnerId','Status','Priority','Subject','Description','AccountId','ContactId','EntitlementId','BusinessHoursId','SlaStartDate','SlaExitDate','IsStopped','StopStartDate','P11_Category__c','P11_Version__c','P11_CreateKey__c','P11_IntakeHash__c','P11_PolicySnapshot__c','P11_CalendarSnapshot__c','P11_StartOriginal__c','P11_StartEffective__c','P11_ResponseDue__c','P11_ResolutionDue__c','P11_RespondedAt__c','P11_ResponseEffective__c','P11_ResponseActor__c','P11_ResponseOnTime__c','P11_ActiveCycle__c'};
     @TestVisible private static final String CASE_COLUMNS='Id,OwnerId,Status,IsClosed,Priority,Subject,Description,AccountId,ContactId,EntitlementId,BusinessHoursId,SlaStartDate,SlaExitDate,IsStopped,StopStartDate,P11_Category__c,P11_Version__c,P11_CreateKey__c,P11_IntakeHash__c,P11_PolicySnapshot__c,P11_CalendarSnapshot__c,P11_StartOriginal__c,P11_StartEffective__c,P11_ResponseDue__c,P11_ResolutionDue__c,P11_RespondedAt__c,P11_ResponseEffective__c,P11_ResponseActor__c,P11_ResponseOnTime__c,P11_ActiveCycle__c';
     private static Map<String,P11_ResolutionCycle__c> stagedCycles=new Map<String,P11_ResolutionCycle__c>();
@@ -28,6 +29,22 @@
         @InvocableVariable public String pauseReason;
         @InvocableVariable public String newPriority;
     }
+    public class FlowCommand {
+        @InvocableVariable(required=true) public String operation;
+        @InvocableVariable public String caseId;
+        @InvocableVariable public Decimal expectedVersion;
+        @InvocableVariable public String requestKey;
+        @InvocableVariable public String subject;
+        @InvocableVariable public String description;
+        @InvocableVariable public String category;
+        @InvocableVariable public String priority;
+        @InvocableVariable public String accountId;
+        @InvocableVariable public String contactId;
+        @InvocableVariable public String content;
+        @InvocableVariable public String newOwnerId;
+        @InvocableVariable public String pauseReason;
+        @InvocableVariable public String newPriority;
+    }
     public class Result {
         @InvocableVariable public Id caseId;
         @InvocableVariable public Decimal version;
@@ -43,12 +60,30 @@
         @InvocableVariable public Datetime currentResolutionDue;
     }
     @InvocableMethod(label='P11: gestionar caso' description='Operaciones autorizadas; primera respuesta simulada sin envío.')
-    public static List<Result> invoke(List<Command> commands) {
+    public static List<Result> invoke(List<FlowCommand> commands) {
         require(commands != null && commands.size()==1,'Use una operación interactiva por transacción. Para lotes de creación use la API Case.');
-        return new List<Result>{execute(commands[0])};
+        // Flow screen text boxes emit empty strings for optional references; the API keeps its typed contract.
+        require(commands[0]!=null,'Operación obligatoria.');
+        Map<String,Object> input=(Map<String,Object>)JSON.deserializeUntyped(JSON.serialize(commands[0]));
+        for(String name:new List<String>{'caseId','accountId','contactId','newOwnerId'})if(String.isBlank((String)input.get(name)))input.put(name,null);
+        Command normalized;
+        try { normalized=(Command)JSON.deserializeStrict(JSON.serialize(input),Command.class); }
+        catch(Exception ex) { throw new P11Exception('Referencia de registro no válida.'); }
+        Result result=execute(normalized);
+        Map<String,Object> policy=(Map<String,Object>)JSON.deserializeUntyped(result.policy);
+        Map<String,Object> storedCalendar=(Map<String,Object>)JSON.deserializeUntyped(result.calendar);
+        Map<String,Object> calendar=(Map<String,Object>)JSON.deserializeUntyped((String)storedCalendar.get('published'));
+        result.policy=('Versión '+policy.get('Version__c')+' / '+policy.get('Priority__c')+' · Primera respuesta '+policy.get('ResponseMinutes__c')+' min laborables · Resolución '+policy.get('ResolutionMinutes__c')+' min laborables').escapeHtml4();
+        List<String> holidays=new List<String>();for(Object item:(List<Object>)calendar.get('holidays'))holidays.add((String)((Map<String,Object>)item).get('date'));
+        result.calendar=(calendar.get('version')+' · '+calendar.get('timeZone')+' · Jornada '+calendar.get('start')+'–'+calendar.get('end')+' · Festivos '+String.join(holidays,', ')+' · Precisión de minuto y frontera inclusiva').escapeHtml4();
+        List<String> events=new List<String>();Id caseId=result.caseId;
+        for(P11_Evidence__c fact:[SELECT Kind__c,OriginalAt__c,EffectiveAt__c,Actor__c,Content__c,VersionAfter__c FROM P11_Evidence__c WHERE Case__c=:caseId ORDER BY CreatedDate,Id])events.add((fact.Kind__c+' · '+fact.OriginalAt__c+' UTC · actor '+fact.Actor__c+' · fecha efectiva '+fact.EffectiveAt__c+' UTC · versión '+fact.VersionAfter__c+' · '+(fact.Content__c==null?'':fact.Content__c)).escapeHtml4());
+        result.history=String.join(events,'<br/>');
+        return new List<Result>{result};
     }
     public static Result execute(Command cmd) {
-        require(cmd!=null && String.isNotBlank(cmd.operation),'Operación obligatoria.');require(cmd.content==null||cmd.content.length()<=32768,'Contenido demasiado extenso.');operational();
+        lastDmlDiagnostic=null;
+        require(cmd!=null && String.isNotBlank(cmd.operation),'Operación obligatoria.');if(String.isEmpty(cmd.content))cmd.content=null;require(cmd.content==null||cmd.content.length()<=32768,'Contenido demasiado extenso.');operational();
         Savepoint sp=Database.setSavepoint();
         try {
             Case row;
@@ -79,7 +114,7 @@
                         mayAttend(row);require(row.P11_RespondedAt__c==null,'La primera respuesta ya está registrada.');contentRequired(cmd.content);
                         next.P11_RespondedAt__c=original;next.P11_ResponseEffective__c=effective;next.P11_ResponseActor__c=UserInfo.getUserId();next.P11_ResponseOnTime__c=effective<=row.P11_ResponseDue__c;
                     } else if(cmd.operation=='REASSIGN') { require(supervisor(),'La reasignación exige permiso de responsable.');contentRequired(cmd.content);require(cmd.newOwnerId!=null&&cmd.newOwnerId!=row.OwnerId,'Seleccione otro destinatario autorizado.');authorizeOwner(cmd.newOwnerId);next.OwnerId=cmd.newOwnerId; }
-                    else if(cmd.operation=='CHANGE_PRIORITY') { require(supervisor(),'Cambiar prioridad exige permiso de responsable.');contentRequired(cmd.content);require(new Set<String>{'High','Medium','Low'}.contains(cmd.newPriority)&&cmd.newPriority!=row.Priority,'Seleccione otra prioridad válida.');require(Schema.sObjectType.Case.fields.Priority.getDescribe().isUpdateable(),'Falta permiso sobre la prioridad.');next.Priority=cmd.newPriority; }
+                    else if(cmd.operation=='CHANGE_PRIORITY') { require(supervisor(),'Cambiar prioridad exige permiso de responsable.');contentRequired(cmd.content);require(new Set<String>{'High','Medium','Low'}.contains(cmd.newPriority)&&cmd.newPriority!=row.Priority,'Seleccione otra prioridad válida.');require(Schema.sObjectType.Case.fields.Priority.isUpdateable(),'Falta permiso sobre la prioridad.');next.Priority=cmd.newPriority; }
                     else if(cmd.operation=='REOPEN') {
                         require(supervisor(),'Reabrir exige permiso de responsable.');contentRequired(cmd.content);require(row.IsClosed&&cycle.State__c=='Resolved','Solo se puede reabrir un caso resuelto.');
                         cycle=newCycle(row,cycle.Sequence__c+1,original,effective);cycle.Version__c=row.P11_Version__c+1;saveCycle(cycle);next.P11_ActiveCycle__c=cycle.Id;next.Status=statusValue(false);
@@ -109,7 +144,7 @@
         } catch(Exception ex) {
             Database.rollback(sp);proposed.clear();evidence.clear();stagedCycles.clear();
             if(ex instanceof QueryException)throw new P11Exception('Caso o ciclo no disponible o bloqueado. Actualice y compruebe su acceso.');
-            if(ex instanceof DmlException)throw new P11Exception('No se pudo completar la operación. Compruebe los datos y actualice; si otra operación está en curso, reintente con la misma clave.');
+            if(ex instanceof DmlException){DmlException d=(DmlException)ex;lastDmlDiagnostic=d.getDmlStatusCode(0)+': '+d.getDmlMessage(0);throw new P11Exception('No se pudo completar la operación. Compruebe los datos y actualice; si otra operación está en curso, reintente con la misma clave.');}
             throw ex;
         }
     }
@@ -122,7 +157,7 @@
     public static void initialize(List<Case> rows) {
         operational(); require(Schema.sObjectType.Case.isCreateable(),'Falta permiso de creación sobre Case.');
         for(String name:new List<String>{'Subject','Description','Priority','AccountId','ContactId','P11_Category__c','P11_CreateKey__c'}) require(Schema.sObjectType.Case.fields.getMap().get(name).getDescribe().isCreateable(),'Falta permiso de creación de un campo requerido.');
-        Map<String,Group> queues=new Map<String,Group>(); for(Group g:[SELECT Id,DeveloperName FROM Group WHERE Type='Queue' AND DeveloperName IN :QUEUES]) queues.put(g.DeveloperName,g); require(queues.size()==4,'Faltan colas P11.');
+        Map<String,Group> queues=new Map<String,Group>(); for(Group g:[SELECT Id,DeveloperName FROM Group WHERE Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]) queues.put(g.DeveloperName,g); require(queues.size()==4,'Faltan colas P11.');
         String policyVersion=P11_Settings__mdt.getInstance('Active').PolicyVersion__c;
         Map<String,P11_Policy__mdt> policies=new Map<String,P11_Policy__mdt>(); for(P11_Policy__mdt p:[SELECT DeveloperName,Priority__c,Version__c,ResponseMinutes__c,ResolutionMinutes__c,CalendarName__c,CalendarSnapshot__c FROM P11_Policy__mdt WHERE Version__c=:policyVersion]) policies.put(p.Priority__c,p); require(policies.size()==3,'Falta una política publicada completa.');
         Set<String> calendarNames=new Set<String>(); String publishedCalendar;
@@ -155,13 +190,13 @@
         Map<String,Object> data=(Map<String,Object>)JSON.deserializeUntyped(published);
         require((String)data.get('version')==bh.Name && (String)data.get('timeZone')==bh.TimeZoneSidKey,'La instantánea de calendario no corresponde al recurso nativo.');
         require((String)data.get('precision')=='minute-floor' && (String)data.get('boundary')=='effective <= due','La precisión y frontera publicadas no son compatibles.');
-        Time begin=parseMinuteTime((String)data.get('start')),finish=parseMinuteTime((String)data.get('end'));
-        require(begin<finish,'Jornada publicada no válida.');
+        Time startTimeValue=parseMinuteTime((String)data.get('start')),finish=parseMinuteTime((String)data.get('end'));
+        require(startTimeValue<finish,'Jornada publicada no válida.');
         require(data.get('weekdays')!=null && data.get('holidays')!=null,'Faltan días o festivos publicados.');
         Set<Integer> days=new Set<Integer>(); for(Object value:(List<Object>)data.get('weekdays')) { Decimal numericDay=Decimal.valueOf(String.valueOf(value));Integer day=numericDay.intValue();require(numericDay==day&&day>=0&&day<=6&&!days.contains(day),'Días publicados no válidos.');days.add(day); }
         require(!days.isEmpty(),'La jornada no contiene días abiertos.');
         List<String> names=new List<String>{'Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'};
-        for(Integer i=0;i<names.size();i++) { Time actualBegin=(Time)bh.get(names[i]+'StartTime'),actualFinish=(Time)bh.get(names[i]+'EndTime');if(days.contains(i)) require(actualBegin==begin&&actualFinish==finish,'Jornada distinta del calendario publicado: '+names[i]);else require(actualBegin==null&&actualFinish==null,'Día cerrado con jornada: '+names[i]); }
+        for(Integer i=0;i<names.size();i++) { Time actualBegin=(Time)bh.get(names[i]+'StartTime'),actualFinish=(Time)bh.get(names[i]+'EndTime');if(days.contains(i)) require(actualBegin==startTimeValue&&actualFinish==finish,'Jornada distinta del calendario publicado: '+names[i]);else require(actualBegin==null&&actualFinish==null,'Día cerrado con jornada: '+names[i]); }
         return data;
     }
     private static Time parseMinuteTime(String text) {
@@ -169,8 +204,8 @@
         List<String> parts=text.split(':');return Time.newInstance(Integer.valueOf(parts[0]),Integer.valueOf(parts[1]),0,0);
     }
     @TestVisible private static Datetime holidayProbe(Date day,String zone,String start,String finish) {
-        Time begin=parseMinuteTime(start),endValue=parseMinuteTime(finish);
-        Integer midpoint=(begin.hour()*60+begin.minute()+endValue.hour()*60+endValue.minute())/2;
+        Time startTimeValue=parseMinuteTime(start),endValue=parseMinuteTime(finish);
+        Integer midpoint=(startTimeValue.hour()*60+startTimeValue.minute()+endValue.hour()*60+endValue.minute())/2;
         Datetime localValue=Datetime.newInstanceGmt(day,Time.newInstance(midpoint/60,Math.mod(midpoint,60),0,0));
         TimeZone tz=TimeZone.getTimeZone(zone);Datetime result=localValue.addSeconds(-tz.getOffset(localValue)/1000);
         return localValue.addSeconds(-tz.getOffset(result)/1000);
@@ -196,10 +231,10 @@
     private static void append(Id caseId,String kind,String key,String hash,String content,Datetime original,Datetime effective,Decimal version,Id previousOwner,Id newOwner,Id cycleId,String data) { if(Test.isRunningTest()&&rejectEvidenceForTest)throw new P11Exception('Fallo de evidencia simulado en prueba.');P11_Evidence__c f=makeFact(caseId,kind,key,hash,content,original,effective,version,previousOwner,newOwner,cycleId,data); evidence.put(key,f.clone(false,true,false,false)); try { insert f; } finally { evidence.remove(key); } }
     private static P11_Evidence__c makeFact(Id caseId,String kind,String key,String hash,String content,Datetime original,Datetime effective,Decimal version,Id previousOwner,Id newOwner,Id cycleId,String data) { return new P11_Evidence__c(Case__c=caseId,Kind__c=kind,OperationKey__c=key,PayloadHash__c=hash,Content__c=content,Actor__c=UserInfo.getUserId(),OriginalAt__c=original,EffectiveAt__c=effective,VersionAfter__c=version,PreviousOwner__c=previousOwner,NewOwner__c=newOwner,Cycle__c=cycleId,Data__c=data); }
     private static void authorizeRead(Case row) { require(supervisor() || row.OwnerId==UserInfo.getUserId() || (row.OwnerId.getSObjectType()==Group.SObjectType && member(row.OwnerId,UserInfo.getUserId())),'Caso fuera del ámbito operativo autorizado.'); }
-    private static Boolean member(Id groupId,Id userId) { return [SELECT COUNT() FROM Group WHERE Id=:groupId AND Type='Queue' AND DeveloperName IN :QUEUES]==1 && [SELECT COUNT() FROM GroupMember WHERE GroupId=:groupId AND UserOrGroupId=:userId]==1; }
+    private static Boolean member(Id groupId,Id userId) { return [SELECT COUNT() FROM Group WHERE Id=:groupId AND Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]==1 && [SELECT COUNT() FROM GroupMember WHERE GroupId=:groupId AND UserOrGroupId=:userId]==1; }
     private static void authorizeOwner(Id ownerId) {
-        if(ownerId.getSObjectType()==Group.SObjectType) require([SELECT COUNT() FROM Group WHERE Id=:ownerId AND Type='Queue' AND DeveloperName IN :QUEUES]==1,'Cola no autorizada.');
-        else { require(ownerId.getSObjectType()==User.SObjectType && [SELECT COUNT() FROM User WHERE Id=:ownerId AND IsActive=true]==1,'Agente no disponible.'); require([SELECT COUNT() FROM PermissionSetAssignment WHERE AssigneeId=:ownerId AND PermissionSet.Name IN ('P11_Agent','P11_Supervisor')]>0,'Destinatario sin permiso operativo P11.'); Set<Id> ids=new Set<Id>(); for(Group g:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN :QUEUES]) ids.add(g.Id); require([SELECT COUNT() FROM GroupMember WHERE GroupId IN :ids AND UserOrGroupId=:ownerId]>0,'Destinatario sin cola P11 autorizada.'); }
+        if(ownerId.getSObjectType()==Group.SObjectType) require([SELECT COUNT() FROM Group WHERE Id=:ownerId AND Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]==1,'Cola no autorizada.');
+        else { require(ownerId.getSObjectType()==User.SObjectType && [SELECT COUNT() FROM User WHERE Id=:ownerId AND IsActive=true]==1,'Agente no disponible.'); require([SELECT COUNT() FROM PermissionSetAssignment WHERE AssigneeId=:ownerId AND PermissionSet.Name IN ('P11_Agent','P11_Supervisor')]>0,'Destinatario sin permiso operativo P11.'); Set<Id> ids=new Set<Id>(); for(Group g:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]) ids.add(g.Id); require([SELECT COUNT() FROM GroupMember WHERE GroupId IN :ids AND UserOrGroupId=:ownerId]>0,'Destinatario sin cola P11 autorizada.'); }
     }
     private static void operational() { require(FeatureManagement.checkPermission('P11_Agent') || supervisor(),'Se requiere permiso operativo P11.'); }
     private static Boolean supervisor() { return FeatureManagement.checkPermission('P11_Supervisor'); }

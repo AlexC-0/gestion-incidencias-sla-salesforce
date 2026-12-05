@@ -1,6 +1,6 @@
 # Vencimientos, escalado y supervisión
 
-Estado: implementación de la entrega 3 publicada en b5fcec7, pendiente de compilación y aceptación en Salesforce. La entrega 4 corrige la captura de procedencias. Se conserva el modelo y los avances de las entregas 1 y 2.
+Estado: implementación de entrega 3 compilada y probada en P11; aceptación parcial, con escalados de volumen pendientes del vencimiento. La entrega 4 corrige la captura de procedencias. Se conserva el modelo y los avances de las entregas 1 y 2.
 
 ## Identidad y tiempo
 
@@ -80,6 +80,14 @@ npm run sf:processor-races -- launch <otro-CaseId> RESOLVE
 
 El runner guarda intervalos cliente, respuestas, objetivos, versiones, escalados y ejecuciones. El lanzamiento técnico solo encola; puede no solaparse con la actuación. Se exige observar el procesamiento efectivo y acreditar el solapamiento antes de aceptar carreras reales. La mera simultaneidad de clientes no lo demuestra. Una pausa tardía debe rechazarse; una pausa válida obtenida antes del bloqueo debe excluir ese ciclo del vencimiento. Si una resolución puntual gana el bloqueo, no se registra incumplimiento; si es tardía, permanece un único escalado.
 
-P11DeadlineTest prepara 16 escenarios, con reloj privado para fronteras, respuesta puntual/tardía antes y después de detectar, ciclos activos, pausas, reanudación, calendario conservado, presupuesto cero, ciclos antiguos/reapertura, repetición, reversión y recuperación, aislamiento de configuración fallida, permisos, protección, instalador y entrada Scheduled. El locator se contrasta con 200 casos. Un test distinto ejercita una transacción Batch con un subconjunto aislado privado; no simula que 200 casos atravesaron realmente veinte transacciones. El ensayo API anterior cubre esa continuidad pendiente. Los tests usan un registro y nombres de trabajos aislados por el usuario ficticio de prueba, sin gestionar las franjas operativas existentes. Dependen del calendario nativo P11 y aún no se han ejecutado. La prueba Scheduled en test tampoco es demostración autónoma.
+P11DeadlineTest prepara 16 escenarios, con reloj privado para fronteras, respuesta puntual/tardía antes y después de detectar, ciclos activos, pausas, reanudación, calendario conservado, presupuesto cero, ciclos antiguos/reapertura, repetición, reversión y recuperación, aislamiento de configuración fallida, permisos, protección, instalador y entrada Scheduled. El locator se contrasta con 200 casos. Un test distinto ejercita una transacción Batch con un subconjunto aislado privado; no simula que 200 casos atravesaron realmente veinte transacciones. El ensayo API anterior cubre esa continuidad pendiente. Los tests usan un registro y nombres de trabajos aislados por el usuario ficticio de prueba, sin gestionar las franjas operativas existentes. Dependen del calendario nativo P11 y se ejecutaron correctamente dentro de las cuatro clases exigidas. La prueba Scheduled en test tampoco es demostración autónoma.
 
-Permanecen pendientes el contraste completo de asociaciones reales Holiday–BusinessHours, la publicación de otra versión de calendario, la compilación, ejecución Apex, acceso mínimo efectivo, API, carreras e interfaz y observación autónoma de varias franjas con retrasos y recuperación. El detector no modifica ni sustituye el calculador BusinessHours candidato.
+Se comprobaron asociaciones reales de ambas versiones, publicación v2, compilación, Apex, acceso mínimo, API, interfaz y dos franjas autónomas con 22 lotes cada una. Siguen pendientes los 200 escalados tras su objetivo real, el solapamiento interno en carreras y la incidencia/recuperación operativa. El detector no modifica ni sustituye el calculador BusinessHours.
+
+## Observación real y captura pendiente
+
+La cohorte mantiene 200 casos High con objetivo de respuesta 2026-12-07 10:00 Europe/Madrid. Dos barridos finales programados, a las 19:40 y 19:45 UTC del 2026-12-05, completaron 22 transacciones cada uno sin errores. La cohorte conserva propietario, prioridad, versión y objetivo. Los barridos manuales anteriores están identificados como Manual y no acreditan autonomía.
+
+Los IDs Batch se persisten en formato de 18 caracteres. La lectura admite también referencias históricas de 15 mediante su representación canónica y conserva el dato original; exige el trabajo nativo exacto, su clase, propietario, estado, fechas y trigger. Una programación retirada cuya procedencia ya no pueda recuperarse no sustituye a otra válida.
+
+Después del minuto inclusivo del objetivo, observar una ejecución productora y otro barrido programado completo. Ejecutar capture-volume sin modificar fechas ni crear otra cohorte. La captura completa debe identificar todos los productores y separar la confirmación posterior. Hasta entonces, el escaneo autónomo y la continuidad están comprobados, la generación de 200 escalados no.
