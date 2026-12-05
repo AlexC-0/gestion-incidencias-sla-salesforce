@@ -119,6 +119,13 @@ private class P11CaseServiceTest {
         System.runAs(b){P11CaseService.Command c=action('RESPOND',caseId,2,'private_reply_01');c.content='Respuesta ajena ficticia.';Boolean rejected=false;try{P11CaseService.execute(c);}catch(P11CaseService.P11Exception ex){rejected=true;}System.assert(rejected);}
         System.runAs(a){System.assertEquals(null,[SELECT P11_RespondedAt__c FROM Case WHERE Id=:caseId].P11_RespondedAt__c);System.assertEquals(0,[SELECT COUNT() FROM P11_Evidence__c WHERE Case__c=:caseId AND Kind__c='RESPOND']);}
     }
+    @IsTest static void minimumProfilesCanReadEverySelectedCaseField() {
+        User agent=actor('fields','P11_Agent',true),manager=actor('fieldsup','P11_Supervisor',true);
+        for(User identity:new List<User>{agent,manager}) { System.runAs(identity) {
+            for(String name:P11CaseService.CASE_COLUMNS.split(',')) System.assert(Schema.sObjectType.Case.fields.getMap().get(name).getDescribe().isAccessible(),'Falta lectura de Case.'+name);
+            P11CaseService.Result created=P11CaseService.execute(createCommand('fields_create_01'));System.assertNotEquals(null,created.caseId);
+        } }
+    }
 }
 
 

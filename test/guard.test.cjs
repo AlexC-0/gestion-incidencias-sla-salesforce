@@ -25,3 +25,6 @@ test('identidades, organización y procedencia se comparan en vivo',()=>{
 
 
 test('la ejecución exige la raíz P11 y rechaza cualquier carpeta vecina',()=>{let root;try{root=require('../scripts/lib/root.cjs')}catch{}a.ok(root,'Falta la protección de raíz');a.doesNotThrow(()=>root.assertRoot(process.cwd()));a.throws(()=>root.assertRoot(require('node:path').dirname(process.cwd())));a.throws(()=>root.assertRoot(require('node:path').join(process.cwd(),'test')));});
+
+test('la identidad de sesión se contrasta aunque otro usuario de la misma organización sea consultable',()=>{a.equal(typeof guard.assertSession,'function','Falta comprobar la sesión real');const actor={userId:'005000000000001AAA',username:'service@example.invalid'};const session={orgId:'00D000000000001AAA',userId:actor.userId,username:actor.username,active:true};a.doesNotThrow(()=>guard.assertSession(session,session.orgId,actor));for(const delta of [{userId:'005000000000002AAA'},{orgId:'00D000000000002AAA'},{username:'other@example.invalid'},{active:false}])a.throws(()=>guard.assertSession({...session,...delta},session.orgId,actor));});
+test('una sesión incompleta no autoriza operaciones',()=>{a.equal(typeof guard.assertSession,'function','Falta comprobar la sesión real');a.throws(()=>guard.assertSession({},'00D000000000001AAA',{userId:'005000000000001AAA',username:'service@example.invalid'}));});

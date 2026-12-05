@@ -30,6 +30,7 @@ Son minutos laborables de lunes a viernes de 09:00 a 17:00, Europe/Madrid. Los d
 | Creación válida e inválida; coherencia cuenta/contacto | Servicio, trigger, Flow y pruebas Apex | Pendiente |
 | Clasificación, tres colas y respaldo | Metadatos, trigger y prueba de 200 casos | Pendiente |
 | Encolado por interfaz y API | Mismo trigger; Flow y endpoint REST | Pendiente; invocar un Flow en Apex no acredita uso de pantalla |
+| Lectura efectiva de campos estándar con acceso mínimo | Concesiones explícitas y prueba Apex del contrato completo | Pendiente de despliegue y ejecución con ambos roles |
 | Toma autorizada y rechazo ajeno | Sharing, membresía, permiso, bloqueo y pruebas | Pendiente |
 | Versión obsoleta y reintento exacto | Servicio y pruebas Apex | Pendiente |
 | Primera respuesta con contenido, actor y fecha | Servicio y evidencia transaccional | Pendiente |
@@ -39,10 +40,12 @@ Son minutos laborables de lunes a viernes de 09:00 a 17:00, Europe/Madrid. Los d
 | Objetivos y evidencia visibles | Flows y layout suministrado | Pendiente |
 | Dentro/fuera de jornada, cierre, fin de semana, festivo | Pruebas contra BusinessHours preparadas | Pendiente |
 | Otra zona horaria, verano/invierno, minuto y frontera | Pruebas Apex preparadas | Pendiente |
-| Versión nueva sin alterar instantáneas anteriores | Puntero de selección y huellas de publicación | Pendiente de publicación real v2 y comparación persistida |
+| Versión nueva sin alterar instantáneas anteriores | Puntero de selección, jornada versionada, asociaciones y huellas de publicación | Pendiente de publicación real v2 y comparación persistida |
 | Fallos sin hechos parciales | Savepoint, all-or-none y pruebas de rechazo | Pendiente |
 | Carreras de toma y respuesta | Runner con solicitudes paralelas | No ejecutado; las pruebas secuenciales no acreditan simultaneidad |
 | Entitlements y Milestones reales | Proceso mínimo y runner separado | No ejecutado |
+
+La entrega 2 solo empieza tras superar y documentar esta matriz en P11. Mientras falte el entorno o la evidencia real, permanece pendiente aunque haya preparación local adicional.
 
 ## V1 posterior
 
@@ -51,4 +54,3 @@ No se consideran implementadas la acción de resolución, las pausas, la reanuda
 Las reasignaciones no alterarán los plazos; cambiar prioridad no sustituirá la política del ciclo. Solo el responsable podrá reabrir, con motivo, creando otro ciclo con política vigente y conservando los hechos anteriores. La publicación requerirá nuevas versiones. Los casos existentes conservarán la configuración aplicada.
 
 Quedan fuera de alcance uso productivo, comunicaciones reales, garantías, devoluciones, reparaciones, portales, IA, integraciones y facturación. No hay aceptación final de V1.
-

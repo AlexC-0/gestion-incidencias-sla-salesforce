@@ -1,6 +1,6 @@
 # Arquitectura y capacidades
 
-Fecha de revisión: 2026-12-04. Estado de decisión: provisional; sin organización P11 disponible para contrastar capacidades.
+Fecha de revisión: 2026-12-05. Estado de decisión: provisional; sin organización P11 disponible para contrastar capacidades.
 
 ## Base nativa y complemento
 
@@ -27,7 +27,7 @@ Brechas por comprobar, sin declarar que la plataforma las incumpla:
 | Versionado y calendario | Comprobar selección, permanencia de objetivos y asociaciones históricas. |
 | Evidencia transaccional | Comprobar terminación del hito y evento propio en una misma transacción. |
 
-La prueba preparada cubre asociación y comportamiento inicial. Las demás filas requieren ensayos adicionales antes de confirmar o cambiar la decisión. Si las capacidades nativas cubren las reglas, debe adaptarse el candidato local para emplearlas antes de activar el recorrido; no se justificaría mantener un calculador alternativo por mera falta de inspección.
+El despliegue exige también .local/native-compatibility.json ligado al mismo orgId: seis resultados supported o gap, cada uno con detalle verificable. Un estado pending impide confirmar la arquitectura y el candidato BusinessHours requiere al menos una brecha constatada. La prueba preparada cubre asociación y comportamiento inicial. Las demás filas requieren ensayos adicionales antes de confirmar o cambiar la decisión. Si las capacidades nativas cubren las reglas, debe adaptarse el candidato local para emplearlas antes de activar el recorrido; no se justificaría mantener un calculador alternativo por mera falta de inspección.
 
 ## Fuente autoritativa del candidato
 
@@ -41,7 +41,7 @@ El hecho de primera respuesta conserva fecha original, fecha efectiva, actor, co
 
 P11_Agent permite crear, consultar el ámbito autorizado, tomar desde una cola propia y responder casos propios. P11_Supervisor permite además consultar el equipo y reasignar, con motivo, a colas P11 o agentes activos con permiso y pertenencia P11. P11_Configure concede identificación funcional de configuración y lectura de Setup; la publicación de metadatos utiliza el proceso técnico de despliegue. Este permiso no concede operaciones ni edición general.
 
-El acceso efectivo depende también de CRUD, FLS y sharing. Case tiene modelo privado. La consulta del servicio ejecuta with sharing y comprueba los campos pertinentes. Solo se admite pertenencia directa a las colas; los grupos anidados no se interpretan como membresía operativa.
+El acceso efectivo depende también de CRUD, FLS y sharing. Los campos estándar consultados tienen concesiones explícitas en los permission sets y una prueba Apex recorre el contrato de consulta desde los perfiles mínimos. La validación local de XML no demuestra que esas concesiones sean desplegables o efectivas en P11. Case tiene modelo privado. La consulta del servicio ejecuta with sharing y comprueba los campos pertinentes. Solo se admite pertenencia directa a las colas; los grupos anidados no se interpretan como membresía operativa.
 
 Cada comando de cambio bloquea Case con FOR UPDATE, revalida ámbito y estado y compara la versión observada. Una versión obsoleta produce un conflicto con indicación de actualizar. Las solicitudes se identifican con la combinación de actor y clave y una huella del contenido. Una clave reutilizada con otra intención se rechaza; una repetición exacta devuelve el estado actual sin repetir el hecho.
 
@@ -51,7 +51,7 @@ Los triggers comparan las filas exactas autorizadas en memoria; no existe un int
 
 P11_Settings.Active elige la versión para casos nuevos. Las tres políticas de una versión deben usar el mismo calendario. El caso guarda la política serializada, el calendario publicado, los campos observados de BusinessHours y la colección de Holidays observada, además de ambos objetivos. Un cambio de cola o propietario no recalcula nada.
 
-El despliegue conserva huellas de componentes publicados, rechaza cambiar o retirar los anteriores y permite añadir nuevas versiones. Las instantáneas de casos no se reconstruyen en las acciones. La asociación completa Holiday–BusinessHours y la ausencia de cambios administrativos externos requieren contraste de Metadata API en P11: la colección de Holidays observada no sustituye por sí sola la prueba de esa asociación. La implementación valida los festivos declarados con BusinessHours.isWithin.
+El despliegue conserva huellas de componentes publicados, rechaza cambiar o retirar los anteriores y permite añadir nuevas versiones. Las instantáneas de casos no se reconstruyen en las acciones. Madrid y 09:00–17:00 permanecen en la configuración v1, no como restricciones fijas del código: otra versión puede definir otros días, intervalo y zona conservando la precisión de un minuto. El despliegue solo fija las huellas después de un estado final Succeeded confirmado; las operaciones fallidas o pendientes conservan su diagnóstico privado. La asociación completa Holiday–BusinessHours y la ausencia de cambios administrativos externos requieren contraste de Metadata API en P11: la colección de Holidays observada no sustituye por sí sola la prueba de esa asociación. Antes del despliegue, la publicación se contrasta con las jornadas y asociaciones exactas de BusinessHoursSettings. En ejecución, se compara la jornada con los días, horas y zona de la instantánea, y los festivos declarados se sondean con BusinessHours.isWithin dentro del tramo de trabajo en la zona del calendario. La lectura posterior de las asociaciones desplegadas sigue pendiente en P11.
 
 Los permisos administrativos técnicos de la plataforma permiten cambiar metadatos fuera de este recorrido. No se afirma protección frente a la sustitución administrativa del propio código o de sus controles. La configuración operativa publicada debe gestionarse mediante versiones y el despliegue comprobado.
 
@@ -68,4 +68,3 @@ El vencimiento se diseñará como revisión de conjunto cada cinco minutos, suje
 - [BusinessHoursSettings](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-businesshourssettings.html).
 - [Comportamiento de parada y reanudación de hitos](https://help.salesforce.com/s/articleView?id=sf.entitlements_milestones_timer_behavior.htm&language=en_US&type=5).
 - [Estructura de FlexiPage desde API 49](https://developer.salesforce.com/blogs/2020/06/learn-moar-sample-gallery-updates-for-summer-20).
-

@@ -12,5 +12,6 @@ function validateBinding(b){
 }
 function assertQuota(limits){for(const name of ['ActiveScratchOrgs','DailyScratchOrgs']){const l=limits.find(x=>x.name===name);need(l&&Number.isInteger(l.remaining)&&l.remaining>0,'Sin cuota disponible: '+name+'. No se elimina ni reutiliza ningún entorno.')}}
 function assertIdentity(b,l){validateBinding(b);need(l.org?.Id===b.orgId&&l.org.Name==='P11 Incidencias SLA','La organización en vivo no corresponde a P11.');need(l.user?.Id===b.technical.userId&&l.user.Username===b.technical.username&&l.user.IsActive===true,'Cuenta técnica distinta o inactiva.');need(l.hubOrg?.Id===b.hub.orgId&&l.hubUser?.Id===b.hub.userId&&l.hubUser.Username===b.hub.username&&l.hubUser.IsActive===true,'Dev Hub o actor de aprovisionamiento distinto.');need(l.scratch?.Id===b.scratchOrgInfoId&&l.scratch.ScratchOrg?.slice(0,15)===b.orgId.slice(0,15)&&l.scratch.Status==='Active'&&l.scratch.CreatedById===b.hub.userId&&l.scratch.OrgName==='P11 Incidencias SLA','Procedencia de scratch org no acreditada.');return b;}
-module.exports={validateBinding,assertQuota,assertIdentity,need};
+function assertSession(session,orgId,actor){need(session&&validId(session.orgId,'00D')&&validId(session.userId,'005')&&session.orgId===orgId&&session.userId===actor.userId&&typeof session.username==='string'&&session.username.toLowerCase()===actor.username.toLowerCase()&&session.active===true,'La sesión autenticada no corresponde al actor y organización vinculados.');return session;}
+module.exports={validateBinding,assertQuota,assertIdentity,assertSession,need};
 

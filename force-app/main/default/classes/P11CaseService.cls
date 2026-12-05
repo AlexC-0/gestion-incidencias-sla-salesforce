@@ -8,6 +8,7 @@
     private static Map<String,P11_Evidence__c> evidence = new Map<String,P11_Evidence__c>();
     private static final Set<String> QUEUES = new Set<String>{'P11_Acceso','P11_Tecnica','P11_Consulta','P11_General'};
     private static final List<String> GUARDED = new List<String>{'OwnerId','Status','Priority','Subject','Description','AccountId','ContactId','EntitlementId','BusinessHoursId','SlaStartDate','SlaExitDate','IsStopped','StopStartDate','P11_Category__c','P11_Version__c','P11_CreateKey__c','P11_IntakeHash__c','P11_PolicySnapshot__c','P11_CalendarSnapshot__c','P11_StartOriginal__c','P11_StartEffective__c','P11_ResponseDue__c','P11_ResolutionDue__c','P11_RespondedAt__c','P11_ResponseEffective__c','P11_ResponseActor__c','P11_ResponseOnTime__c'};
+    @TestVisible private static final String CASE_COLUMNS='Id,OwnerId,Status,IsClosed,Priority,Subject,Description,AccountId,ContactId,EntitlementId,BusinessHoursId,SlaStartDate,SlaExitDate,IsStopped,StopStartDate,P11_Category__c,P11_Version__c,P11_CreateKey__c,P11_IntakeHash__c,P11_PolicySnapshot__c,P11_CalendarSnapshot__c,P11_StartOriginal__c,P11_StartEffective__c,P11_ResponseDue__c,P11_ResolutionDue__c,P11_RespondedAt__c,P11_ResponseEffective__c,P11_ResponseActor__c,P11_ResponseOnTime__c';
     public class Command {
         @InvocableVariable(required=true) public String operation;
         @InvocableVariable public Id caseId;
@@ -79,8 +80,8 @@
     }
     private static Case load(Id caseId,Boolean locked) {
         require(Schema.sObjectType.Case.isAccessible() && Schema.sObjectType.P11_Evidence__c.isAccessible(),'Falta acceso de lectura.');
-        String columns='Id,OwnerId,Status,IsClosed,Priority,Subject,Description,AccountId,ContactId,EntitlementId,BusinessHoursId,SlaStartDate,SlaExitDate,IsStopped,StopStartDate,P11_Category__c,P11_Version__c,P11_CreateKey__c,P11_IntakeHash__c,P11_PolicySnapshot__c,P11_CalendarSnapshot__c,P11_StartOriginal__c,P11_StartEffective__c,P11_ResponseDue__c,P11_ResolutionDue__c,P11_RespondedAt__c,P11_ResponseEffective__c,P11_ResponseActor__c,P11_ResponseOnTime__c';
-        Map<String,Schema.SObjectField> fields=Schema.sObjectType.Case.fields.getMap(); for(String name:columns.split(',')) require(fields.get(name).getDescribe().isAccessible(),'Falta acceso a campos del caso.');
+        String columns=CASE_COLUMNS;
+        Map<String,Schema.SObjectField> fields=Schema.sObjectType.Case.fields.getMap(); for(String name:columns.split(',')) require(fields.get(name).getDescribe().isAccessible(),'Falta lectura del campo Case.'+name);
         List<Case> rows=Database.query('SELECT '+columns+' FROM Case WHERE Id = :caseId'+(locked?' FOR UPDATE':'')); require(rows.size()==1 && rows[0].P11_Version__c!=null,'Caso P11 no disponible.'); return rows[0];
     }
     public static void initialize(List<Case> rows) {
@@ -93,14 +94,10 @@
         for(P11_Policy__mdt policy:policies.values()) { calendarNames.add(policy.CalendarName__c); if(publishedCalendar==null) publishedCalendar=policy.CalendarSnapshot__c; require(publishedCalendar==policy.CalendarSnapshot__c,'Las prioridades deben usar el mismo calendario publicado.'); }
         require(calendarNames.size()==1,'El calendario publicado no es único.');
         List<BusinessHours> hours=[SELECT Id,Name,TimeZoneSidKey,MondayStartTime,MondayEndTime,TuesdayStartTime,TuesdayEndTime,WednesdayStartTime,WednesdayEndTime,ThursdayStartTime,ThursdayEndTime,FridayStartTime,FridayEndTime,SaturdayStartTime,SaturdayEndTime,SundayStartTime,SundayEndTime FROM BusinessHours WHERE Name IN :calendarNames AND IsActive=true]; require(hours.size()==1,'Falta el calendario publicado P11.'); BusinessHours bh=hours[0];
-        require(bh.TimeZoneSidKey=='Europe/Madrid','Zona horaria de calendario incorrecta.');
-        for(String day:new List<String>{'Monday','Tuesday','Wednesday','Thursday','Friday'}) require((Time)bh.get(day+'StartTime')==Time.newInstance(9,0,0,0) && (Time)bh.get(day+'EndTime')==Time.newInstance(17,0,0,0),'Jornada de calendario incorrecta.');
-        require(bh.SaturdayStartTime==null && bh.SundayStartTime==null,'El calendario debe excluir fines de semana.');
+        Map<String,Object> calendarData=validateHours(bh,publishedCalendar);
         List<Holiday> holidays=[SELECT Name,ActivityDate,IsAllDay,StartTimeInMinutes,EndTimeInMinutes,IsRecurrence FROM Holiday]; Set<Date> dates=new Set<Date>(); for(Holiday h:holidays) if(h.IsAllDay && !h.IsRecurrence) dates.add(h.ActivityDate);
-        Map<String,Object> calendarData=(Map<String,Object>)JSON.deserializeUntyped(publishedCalendar);
-        require((String)calendarData.get('version')==bh.Name && (String)calendarData.get('timeZone')==bh.TimeZoneSidKey,'La instantánea de calendario no corresponde al recurso nativo.');
         List<Date> publishedDates=new List<Date>(); for(Object h:(List<Object>)calendarData.get('holidays')) publishedDates.add(Date.valueOf((String)((Map<String,Object>)h).get('date')));
-        for(Date d:publishedDates) require(dates.contains(d) && !BusinessHours.isWithin(bh.Id,Datetime.newInstanceGmt(d,Time.newInstance(12,0,0,0))),'Festivo de demostración no asociado al calendario.');
+        for(Date d:publishedDates) require(dates.contains(d) && !BusinessHours.isWithin(bh.Id,holidayProbe(d,bh.TimeZoneSidKey,(String)calendarData.get('start'),(String)calendarData.get('end'))),'Festivo de demostración no asociado al calendario.');
         String liveCalendar=JSON.serialize(new Map<String,Object>{'businessHours'=>bh,'demonstrationHolidays'=>holidays});
         Set<Id> contactIds=new Set<Id>(),accountIds=new Set<Id>(); for(Case c:rows) { if(c.ContactId!=null) contactIds.add(c.ContactId); if(c.AccountId!=null) accountIds.add(c.AccountId); }
         Map<Id,Contact> contacts=new Map<Id,Contact>([SELECT Id,AccountId FROM Contact WHERE Id IN :contactIds WITH USER_MODE]); Map<Id,Account> accounts=new Map<Id,Account>([SELECT Id FROM Account WHERE Id IN :accountIds WITH USER_MODE]);
@@ -117,6 +114,31 @@
             String queueName=new Map<String,String>{'Acceso'=>'P11_Acceso','Tecnica'=>'P11_Tecnica','Consulta'=>'P11_Consulta'}.get(c.P11_Category__c); c.OwnerId=queues.get(queueName==null?'P11_General':queueName).Id;
             c.Status='New'; c.P11_Version__c=1; c.BusinessHoursId=bh.Id; c.P11_StartOriginal__c=nowValue; c.P11_StartEffective__c=start; c.P11_ResponseDue__c=responseDates.get(c.Priority); c.P11_ResolutionDue__c=resolutionDates.get(c.Priority); c.P11_PolicySnapshot__c=JSON.serialize(policies.get(c.Priority)); c.P11_CalendarSnapshot__c=JSON.serialize(new Map<String,Object>{'published'=>policies.get(c.Priority).CalendarSnapshot__c,'observed'=>liveCalendar});
         }
+    }
+    @TestVisible private static Map<String,Object> validateHours(BusinessHours bh,String published) {
+        require(String.isNotBlank(published),'Falta la instantánea del calendario.');
+        Map<String,Object> data=(Map<String,Object>)JSON.deserializeUntyped(published);
+        require((String)data.get('version')==bh.Name && (String)data.get('timeZone')==bh.TimeZoneSidKey,'La instantánea de calendario no corresponde al recurso nativo.');
+        require((String)data.get('precision')=='minute-floor' && (String)data.get('boundary')=='effective <= due','La precisión y frontera publicadas no son compatibles.');
+        Time begin=parseMinuteTime((String)data.get('start')),finish=parseMinuteTime((String)data.get('end'));
+        require(begin<finish,'Jornada publicada no válida.');
+        require(data.get('weekdays')!=null && data.get('holidays')!=null,'Faltan días o festivos publicados.');
+        Set<Integer> days=new Set<Integer>(); for(Object value:(List<Object>)data.get('weekdays')) { Decimal numericDay=Decimal.valueOf(String.valueOf(value));Integer day=numericDay.intValue();require(numericDay==day&&day>=0&&day<=6&&!days.contains(day),'Días publicados no válidos.');days.add(day); }
+        require(!days.isEmpty(),'La jornada no contiene días abiertos.');
+        List<String> names=new List<String>{'Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'};
+        for(Integer i=0;i<names.size();i++) { Time actualBegin=(Time)bh.get(names[i]+'StartTime'),actualFinish=(Time)bh.get(names[i]+'EndTime');if(days.contains(i)) require(actualBegin==begin&&actualFinish==finish,'Jornada distinta del calendario publicado: '+names[i]);else require(actualBegin==null&&actualFinish==null,'Día cerrado con jornada: '+names[i]); }
+        return data;
+    }
+    private static Time parseMinuteTime(String text) {
+        require(text!=null && Pattern.matches('(?:[01][0-9]|2[0-3]):[0-5][0-9]',text),'Hora publicada no válida.');
+        List<String> parts=text.split(':');return Time.newInstance(Integer.valueOf(parts[0]),Integer.valueOf(parts[1]),0,0);
+    }
+    @TestVisible private static Datetime holidayProbe(Date day,String zone,String start,String finish) {
+        Time begin=parseMinuteTime(start),endValue=parseMinuteTime(finish);
+        Integer midpoint=(begin.hour()*60+begin.minute()+endValue.hour()*60+endValue.minute())/2;
+        Datetime localValue=Datetime.newInstanceGmt(day,Time.newInstance(midpoint/60,Math.mod(midpoint,60),0,0));
+        TimeZone tz=TimeZone.getTimeZone(zone);Datetime result=localValue.addSeconds(-tz.getOffset(localValue)/1000);
+        return localValue.addSeconds(-tz.getOffset(result)/1000);
     }
     public static void created() {
         require(Trigger.isExecuting && Trigger.isAfter && Trigger.isInsert && Trigger.new[0].getSObjectType()==Case.SObjectType,'La evidencia de creación exige el contexto de inserción Case.');
@@ -152,6 +174,3 @@
         r.history=String.join(lines,'; '); return r; }
     private static void require(Boolean condition,String message) { if(!condition) throw new P11Exception(message); }
 }
-
-
-

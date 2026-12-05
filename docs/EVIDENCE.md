@@ -1,8 +1,39 @@
 # Evidencia de la entrega 1
 
+## Revisión de 2026-12-05
+
+Repositorio local en main, remoto origin existente y commit base 8b21b268f27bed4c684ed9204d048fb2222e6bdf. Se conserva el cambio previo de .forceignore. No se ejecutan staging, commits ni push en esta revisión.
+
+La consulta actual de autenticaciones, Organization, límites y ScratchOrgInfo confirma un Dev Hub autenticado, tres scratch orgs activas, ninguna P11 y cero plazas simultáneas. La cuota diaria conserva seis disponibles. La evidencia nueva está separada en .local/runs/2026-12-05-1796473485900.
+
+Playwright se conectó a la pestaña existente de Salesforce. Se comprobó visualmente que Dev Hub ya estaba activado; no se modificaron opciones. Esta lectura de configuración corresponde al Dev Hub existente y no acredita una instalación P11 ni demostración funcional de sus actores.
+
+El endpoint UserInfo respondió correctamente con la autenticación inspeccionada. Se utiliza para contrastar la identidad real de cada sesión antes de mutar; no se confunde consultar un registro User con ser ese usuario. Los identificadores y datos personales de la respuesta no se incluyen en materiales publicables.
+
+| Comando o comprobación | Resultado observado | Límite |
+| --- | --- | --- |
+| npm test | 26 aprobadas, 0 fallidas | Herramientas, contratos y sintaxis locales. |
+| npm run verify | 6 archivos Apex y 73 XML correctos | No compila semánticamente en Salesforce. |
+| npm run verify:metadata | Aprobado en el subconjunto contrastado | No sustituye Metadata API real. |
+| npm run convert | Conversión correcta a una carpeta nueva | No hay despliegue. |
+| Publicación de calendario | Metadatos v1 coherentes; fixtures v2 con otro horario y zona aceptados | No se publicó v2 ni se compararon casos persistidos. |
+| Permisos estándar | Concesiones explícitas en ambos permission sets; prueba Apex preparada | Acceso efectivo y validez de despliegue pendientes. |
+| Evaluación nativa | Se rechazan evidencias incompletas y decisiones de otro orgId | No hay evaluación P11 ejecutada. |
+| Resultado de despliegue | Pruebas rechazan Failed, InProgress y éxito parcial | No hay un job de instalación P11. |
+
+Las regresiones nuevas se ejecutaron primero con ausencia de implementación y detectaron los fallos previstos. Se volvieron a ejecutar tras las correcciones y aprobaron. No se registran esas pruebas locales como ejecución Apex, API, interfaz o carreras.
+
+La arquitectura continúa provisional y la entrega 1 sin aceptar. La entrega 2 no se ha iniciado funcionalmente porque no se cumple la precondición. El procedimiento imprescindible de alta, activación y autenticación gratuita está en [DEV_HUB.md](DEV_HUB.md).
+
+El alcance editorial actual comprende todos los materiales propios publicables, incluidas instrucciones, nuevas herramientas, pruebas y documentación. Se excluyen .local, .git y dependencias de terceros; se conservan licencias y referencias legítimas. No se afirma revisión de organizaciones o artefactos remotos no inspeccionados.
+
+## Registro inicial de 2026-12-04
+
+Los resultados siguientes se conservan como hechos históricos de la apertura del proyecto. El remoto y el commit existentes hoy se describen en la revisión actual.
+
 Fecha: 2026-12-04. Los identificadores y las salidas íntegras permanecen exclusivamente en .local y no se incluyen en este documento.
 
-## Inspección y recursos
+### Inspección y recursos
 
 Se verificó la raíz de proyectos antes de crear la carpeta P11. Git se inicializó en main sin remoto ni commits. Se consultó el estado del repositorio anterior y se mantuvo su separación.
 
@@ -10,7 +41,7 @@ Las consultas de Organization, límites del Dev Hub y ScratchOrgInfo acreditan t
 
 Las evidencias privadas incluyen initial-inspection.json, resource-check.json, scratch-org-info.json y provision-quota.json. No se generó una vinculación environment.json ficticia.
 
-## Resultados locales
+### Resultados locales
 
 | Comando | Resultado | Alcance |
 | --- | --- | --- |
@@ -22,7 +53,7 @@ Las evidencias privadas incluyen initial-inspection.json, resource-check.json, s
 
 Las primeras pruebas detectaron la ausencia del servicio y de la protección de evidencia. Las pruebas del control de entorno también fallaron por falta de implementación antes de incorporarla. Los comandos posteriores aprobaron los mismos contratos. No se crearon commits de esos estados.
 
-## Salesforce y demostración pendientes
+### Salesforce y demostración pendientes
 
 No existen resultados de despliegue, tests Apex, calendario nativo, capacidades de Entitlements/Milestones o carreras en P11. Tampoco existe una demostración de pantalla. Estos apartados no se sustituyen con una simulación local.
 
@@ -30,7 +61,7 @@ Para la demostración real, conservar por separado: inspección de capacidades; 
 
 Los scripts de setup y demo utilizan claves o identidades estables y consultas previas. El runner de carreras genera un directorio diferente por ejecución. Las herramientas de guardado conservan versiones previas de las salidas.
 
-## Alcance editorial
+### Alcance editorial
 
 La revisión comprende README, AGENTS.md, documentación, configuración, manifiestos, metadatos, clases, triggers, scripts y pruebas propios. Se comprueban redacción técnica neutral y ausencia de firmas, atribuciones, relatos internos, datos privados y credenciales. Las dependencias y sus licencias se conservan. No se afirma revisión de organizaciones, historial o superficies remotas que no se han inspeccionado.
 

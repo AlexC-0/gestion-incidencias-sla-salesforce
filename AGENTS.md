@@ -10,10 +10,12 @@
 - Mantener autorizaciones, acceso a registros y campos, bloqueo Case, versión observada e idempotencia en cada escritura.
 - No permitir edición directa de objetivos, hechos, propietarios ni historial para eludir los comandos.
 - Conservar política y calendario aplicados como instantáneas inmutables. Publicar nuevas versiones sin sustituir las anteriores.
-- BusinessHours es el único calculador operativo previsto. No activar otro motor sobre esos mismos casos.
+- BusinessHours es el calculador candidato; confirmarlo tras la evaluación nativa. No activar dos calculadores sobre un compromiso.
+- Exigir resultados nativos completos del mismo destino y estado final Succeeded antes de registrar una instalación.
+- Verificar la identidad real de sesión y todos los campos consultados con perfiles de acceso mínimo.
+- La entrega 2 comienza únicamente tras aceptar la entrega 1 con pruebas reales; continuar entonces sin otra confirmación.
 - No declarar verificados Entitlements, Milestones, Apex, carreras o interfaz sin ejecución real en P11.
 - Si Playwright está conectado, conservar su ventana y pestañas actuales. No lanzar Chrome desde CLI.
 - Verificación local: npm test, npm run verify y npm run convert. Apex solo en el destino P11 verificado.
 - Documentar verificaciones locales, conversión, despliegue, Apex e interfaz por separado en docs/STATUS.md.
 - Redacción técnica neutral, sin firmas, atribuciones de elaboración ni relatos internos.
-
