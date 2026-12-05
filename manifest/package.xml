@@ -4,17 +4,17 @@
         <members>P11CaseService</members>
         <members>P11CaseApi</members>
         <members>P11CaseServiceTest</members>
-        <members>P11CalendarTest</members>
+        <members>P11CalendarTest</members><members>P11ResolutionTest</members>
         <name>ApexClass</name>
     </types>
     <types>
         <members>P11CaseTrigger</members>
-        <members>P11EvidenceTrigger</members>
+        <members>P11EvidenceTrigger</members><members>P11CycleTrigger</members>
         <name>ApexTrigger</name>
     </types>
     <types>
         <members>Case</members>
-        <members>P11_Evidence__c</members>
+        <members>P11_Evidence__c</members><members>P11_ResolutionCycle__c</members>
         <members>P11_Policy__mdt</members>
         <members>P11_Settings__mdt</members>
         <name>CustomObject</name>

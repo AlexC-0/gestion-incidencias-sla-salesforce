@@ -50,7 +50,15 @@
             <assignToReference>history</assignToReference>
             <name>history</name>
         </outputParameters>
-    </actionCalls>
+        <outputParameters>
+            <assignToReference>cycleSummary</assignToReference>
+            <name>cycleSummary</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>cycleHistory</assignToReference>
+            <name>cycleHistory</name>
+        </outputParameters>
+    <outputParameters><assignToReference>currentPriority</assignToReference><name>currentPriority</name></outputParameters></actionCalls>
     <actionCalls>
         <name>Execute</name>
         <label>Execute</label>
@@ -100,6 +108,18 @@
                 <elementReference>OwnerInput</elementReference>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>pauseReason</name>
+            <value>
+                <elementReference>PauseReasonInput</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>newPriority</name>
+            <value>
+                <elementReference>PriorityInput</elementReference>
+            </value>
+        </inputParameters>
         <nameSegment>P11CaseService</nameSegment>
         <outputParameters>
             <assignToReference>resultMessage</assignToReference>
@@ -109,7 +129,15 @@
             <assignToReference>history</assignToReference>
             <name>history</name>
         </outputParameters>
-    </actionCalls>
+        <outputParameters>
+            <assignToReference>cycleSummary</assignToReference>
+            <name>cycleSummary</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>cycleHistory</assignToReference>
+            <name>cycleHistory</name>
+        </outputParameters>
+    <outputParameters><assignToReference>currentPriority</assignToReference><name>currentPriority</name></outputParameters></actionCalls>
     <apiVersion>66.0</apiVersion>
     <choices>
         <name>Take</name>
@@ -133,6 +161,86 @@
         <dataType>String</dataType>
         <value>
             <stringValue>REASSIGN</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Resolve</name>
+        <choiceText>Resolver</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>RESOLVE</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Pause</name>
+        <choiceText>Pausar resolución</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>PAUSE</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Resume</name>
+        <choiceText>Reanudar resolución</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>RESUME</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Reopen</name>
+        <choiceText>Reabrir (responsable)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>REOPEN</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Priority</name>
+        <choiceText>Cambiar prioridad (responsable)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CHANGE_PRIORITY</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>PendingCustomer</name>
+        <choiceText>Información pendiente del cliente</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>PendingCustomer</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>InternalDependency</name>
+        <choiceText>Dependencia interna</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>InternalDependency</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>PriorityHigh</name>
+        <choiceText>Alta</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>High</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>PriorityMedium</name>
+        <choiceText>Normal</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Medium</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>PriorityLow</name>
+        <choiceText>Baja</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Low</stringValue>
         </value>
     </choices>
     <interviewLabel>P11 · Atender caso {!$Flow.CurrentDateTime}</interviewLabel>
@@ -162,6 +270,11 @@
             <choiceReferences>Take</choiceReferences>
             <choiceReferences>Respond</choiceReferences>
             <choiceReferences>Reassign</choiceReferences>
+            <choiceReferences>Resolve</choiceReferences>
+            <choiceReferences>Pause</choiceReferences>
+            <choiceReferences>Resume</choiceReferences>
+            <choiceReferences>Reopen</choiceReferences>
+            <choiceReferences>Priority</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Operación</fieldText>
             <fieldType>DropdownBox</fieldType>
@@ -188,12 +301,12 @@
         </fields>
         <fields>
             <name>Policy</name>
-            <fieldText>Política aplicada: {!policy}</fieldText>
+            <fieldText>Política inicial aplicada: {!policy}</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
             <name>Calendar</name>
-            <fieldText>Calendario aplicado: {!calendar}</fieldText>
+            <fieldText>Calendario inicial aplicado: {!calendar}</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -202,10 +315,39 @@
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
+            <name>CycleObserved</name>
+            <fieldText>Prioridad vigente para el siguiente ciclo: {!currentPriority}. Ciclo vigente: {!cycleSummary}</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>CycleHistoryObserved</name>
+            <fieldText>Ciclos e historial de resolución: {!cycleHistory}</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
             <name>ContentInput</name>
             <dataType>String</dataType>
-            <fieldText>Respuesta simulada o motivo de reasignación</fieldText>
+            <fieldText>Respuesta, explicación de resolución o justificación</fieldText>
             <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>PauseReasonInput</name>
+            <choiceReferences>PendingCustomer</choiceReferences>
+            <choiceReferences>InternalDependency</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Motivo (solo al pausar)</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>PriorityInput</name>
+            <choiceReferences>PriorityHigh</choiceReferences>
+            <choiceReferences>PriorityMedium</choiceReferences>
+            <choiceReferences>PriorityLow</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Nueva prioridad (solo cambio de prioridad)</fieldText>
+            <fieldType>DropdownBox</fieldType>
             <isRequired>false</isRequired>
         </fields>
         <fields>
@@ -228,7 +370,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>Result</name>
-            <fieldText>{!resultMessage} Historial: {!history}</fieldText>
+            <fieldText>{!resultMessage} Ciclo: {!cycleSummary}. Ciclos anteriores: {!cycleHistory}. Evidencia: {!history}</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -307,4 +449,18 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
-</Flow>
+    <variables>
+        <name>cycleSummary</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>cycleHistory</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+<variables><name>currentPriority</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables></Flow>

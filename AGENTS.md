@@ -13,7 +13,10 @@
 - BusinessHours es el calculador candidato; confirmarlo tras la evaluación nativa. No activar dos calculadores sobre un compromiso.
 - Exigir resultados nativos completos del mismo destino y estado final Succeeded antes de registrar una instalación.
 - Verificar la identidad real de sesión y todos los campos consultados con perfiles de acceso mínimo.
-- La entrega 2 comienza únicamente tras aceptar la entrega 1 con pruebas reales; continuar entonces sin otra confirmación.
+- Desarrollar localmente la entrega 2 aunque la primera siga pendiente de validación en plataforma. Exigir pruebas reales para aceptar funcionalidades y cerrar la V1.
+- Utilizar solo la cuenta Developer y Dev Hub existentes. No solicitar nuevas cuentas, Dev Hub, servicios o licencias de pago.
+- No retirar, desactivar ni sobrescribir entornos anteriores; cualquier retirada requiere propuesta, respaldo verificado y autorización específica.
+- Bloquear primero Case y después el ciclo. Mantener estado, ciclo y evidencia en la misma transacción; los ciclos resueltos no se reescriben.
 - No declarar verificados Entitlements, Milestones, Apex, carreras o interfaz sin ejecución real en P11.
 - Si Playwright está conectado, conservar su ventana y pestañas actuales. No lanzar Chrome desde CLI.
 - Verificación local: npm test, npm run verify y npm run convert. Apex solo en el destino P11 verificado.

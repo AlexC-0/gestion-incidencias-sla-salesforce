@@ -1,46 +1,45 @@
-# Dev Hub independiente y capacidad para P11
+# Recursos de la cuenta existente
 
-Comprobación de 2026-12-05: solo hay un Dev Hub autenticado; tiene tres scratch orgs activas de tres permitidas y ninguna P11. La cuota diaria tiene seis plazas disponibles, pero no sustituye la cuota simultánea. No se eliminan, desactivan ni reutilizan entornos o actores anteriores.
+Decisión vigente: utilizar exclusivamente la cuenta Salesforce Developer y su Dev Hub existentes. No se requieren nuevas cuentas Developer, nuevos Dev Hub, servicios ni licencias de pago. La recomendación anterior de alta independiente queda sustituida.
 
-## Intervención mínima
+## Revisión acotada de 2026-12-05
 
-Se necesita completar el alta y activación de una Developer Edition gratuita independiente y autorizar esa cuenta en Salesforce CLI. El alta requiere datos de identidad, acceso al correo de activación y las verificaciones interactivas que solicite Salesforce. No se inventan esos datos ni se solicitan contraseñas o tokens por mensajería.
+| Recurso | Uso comprobado | Caducidad | Licencias Salesforce |
+| --- | --- | --- | --- |
+| Cuenta Developer / Dev Hub existente | Tres scratch orgs activas de tres; ninguna P11 | Sin caducidad de scratch org | 4 ocupadas de 4 |
+| p09-validation | P09 Validation V1 | 2027-01-02 | 4 ocupadas de 5 |
+| p10-dev | P10, entorno original; proyecto documentado como cerrado | 2027-01-02 | 2 ocupadas de 2 |
+| p10-validation | P10, validación posterior de cierre | 2027-01-03 | 2 ocupadas de 2 |
 
-1. Acceder al [alta oficial de Developer Edition](https://developer.salesforce.com/signup). Seleccionar la edición gratuita, sin contratar planes ni licencias y sin crear un Playground de formación.
-2. Completar el formulario con datos válidos y un nombre de usuario Salesforce único. El username tiene formato de correo y no sustituye la dirección real de recepción del mensaje de activación. Conservar ambos únicamente en los mecanismos privados de acceso.
-3. Abrir el mensaje de bienvenida enviado al correo indicado, seguir el enlace y completar contraseña, verificación o CAPTCHA cuando proceda. No copiar el enlace de activación ni credenciales al repositorio o a documentos compartidos.
-4. Iniciar sesión en esa organización nueva. En Setup, buscar Dev Hub en Quick Find, entrar en Dev Hub y activar Enable Dev Hub. La activación no se puede deshacer. No cambiar esa opción en ninguna organización anterior.
-5. Anotar privadamente el My Domain de la nueva organización. Autorizarla desde la terminal con su URL exacta:
+La cuota diaria tiene seis plazas disponibles; no sustituye la cuota simultánea agotada. Los registros de procedencia, IDs y autenticaciones se conservan solo en .local/runs/2026-12-05-e2-1796475570845. No se adopta una organización por su alias.
+
+El único candidato planteado para evaluar retirada es p10-dev. Se conserva p10-validation como instalación posterior con aceptación documentada. El cierre técnico del proyecto no demuestra por sí solo ausencia de uso actual: la decisión requiere valorar el contenido existente y sus respaldos.
+
+## Propuesta concreta de retirada, sin ejecución
+
+p10-dev contiene, según consultas actuales: 50 Opportunity, 46 Quote, 69 QuoteLineItem, 6 Product2, 7 P10_Application__c y 30 P10_ApplicationItem__c. No se han inventariado íntegramente adjuntos, todos los objetos auxiliares ni todo el contenido binario. No hay un respaldo nuevo verificado y no se ha solicitado ninguna eliminación.
+
+Antes de considerar la retirada:
+
+1. Fijar en el proyecto P10 la revisión de fuentes correspondiente a su cierre, el manifiesto, los cambios locales si existen, definición de scratch org, configuración de permisos y scripts de instalación. Conservar también las evidencias privadas y sus huellas, sin exportar sesiones ni tokens.
+2. Exportar por lectura todos los objetos del grafo: Account, Contact, Opportunity, OpportunityLineItem, Quote, QuoteLineItem, Product2, Pricebook2, PricebookEntry, P10_Request__c, P10_Application__c y P10_ApplicationItem__c; añadir campos personalizados, claves persistentes, versiones, usuarios referenciados, recibos y evidencias. La exportación debe recuperar todas las páginas queryAll/nextRecordsUrl con campos obtenidos de describe; un límite de 200 filas o la primera página no constituye respaldo completo.
+3. Inventariar ContentDocumentLink y archivos adjuntos asociados; respaldar metadatos y binarios cuando existan. Preservar el mapa de IDs y relaciones, recuentos, valores decimales originales, fechas y hashes de cada archivo. Guardarlo dentro del espacio privado P10 de retirada, separado de P11.
+4. Verificar que se pueden leer íntegramente los archivos exportados, que sus recuentos concuerdan con la plataforma y que sus relaciones e importes son coherentes. El respaldo debe conservar el historial como evidencia consultable aunque se retire la organización temporal.
+5. Documentar explícitamente la recuperación funcional: aprovisionar en el mismo Dev Hub una scratch org P10 propia con su definición y procedencia nuevas, desplegar su manifest/package.xml, preparar sus identidades y catálogo idempotente y repetir sus pruebas. Los IDs y autenticaciones serían nuevos; no se trasladan a P11.
+6. Tratar la recuperación de hechos históricos como un problema separado. Los triggers P10 protegen recibos y evidencias y no hay un importador histórico autorizado verificado para reinsertarlos. El sembrado ordinario reconstruye configuración y catálogo, no los 46 presupuestos ni sus decisiones y aplicaciones. No se promete una restauración idéntica. Si se exige conservar ese historial dentro de Salesforce, no retirar hasta diseñar y verificar su restauración, o mantener la organización hasta su caducidad natural.
+7. Solo después de comprobar el respaldo y aceptar expresamente las consecuencias de la retirada podrá prepararse una solicitud de borrado del ID exacto comprobado. No se incluye aquí una orden de borrado ejecutable y no se cambian actividad, propietarios, alias ni recursos anteriores.
+
+Esta propuesta no es una autorización ni un respaldo completado. Mientras no se resuelva, la implementación local continúa y la aceptación en Salesforce permanece pendiente.
+
+## Aprovisionamiento P11 si se libera capacidad
+
+.local/resource-scope.json vincula el ID, usuario técnico e identidad real del Dev Hub existente comprobado. Los scripts rechazan otro Dev Hub. La vinculación es privada; no se construye a partir de un nombre o de valores de ejemplo.
 
 ~~~powershell
-sf org login web --instance-url 'https://<MyDomain-nuevo>.my.salesforce.com'
-~~~
-
-El comando abre una autenticación interactiva. Completarla con la cuenta de la nueva Developer Edition y permitir el acceso de Salesforce CLI. Mantener el navegador del proyecto y su conexión de Playwright; no lanzar instancias alternativas desde automatizaciones. Si se presenta una cuenta anterior, no autorizarla como P11. No añadir flags de alias, --set-default o --set-default-dev-hub.
-
-## Comprobación y continuación
-
-Confirmar desde la raíz P11, usando el username nuevo explícito:
-
-~~~powershell
-sf data query --target-org '<username-nuevo>' --query 'SELECT Id, Name, OrganizationType FROM Organization'
-sf org list limits --target-org '<username-nuevo>'
-$env:P11_DEV_HUB = '<username-nuevo>'
+$env:P11_DEV_HUB = '<cuenta existente verificada>'
 npm run sf:provision
 npm run sf:verify
 npm run sf:inspect
 ~~~
 
-Los identificadores permanecen en la vinculación privada .local/environment.json, contrastada contra el registro de scratch org y las identidades reales de las sesiones. No basta con que una cuenta pueda consultar un User: la verificación también consulta el endpoint UserInfo de su propia sesión.
-
-Una vez verificada capacidad gratuita, el aprovisionador solicita una scratch org Enterprise propia para P11. No se despliega sobre la Developer Edition que actúa como Dev Hub. El tipo de edición solicitado no garantiza licencias: inspect y setup comprueban después capacidad para dos agentes y un responsable, sin reducir el conjunto de actores.
-
-A continuación se ejecutan evaluación nativa, decisión técnica, despliegue, Apex, publicación v2, API, interfaz y carreras. La entrega 2 solo comienza después de documentar la aceptación real de la entrega 1. No hace falta otra confirmación para esa continuación cuando se cumpla la condición.
-
-## Referencias oficiales
-
-- [Alta y tipos de entornos gratuitos](https://trailhead.salesforce.com/content/learn/modules/environments-for-developers/explore-available-developer-environments).
-- [Activación y límites de Dev Hub](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-setup-enable-devhub.html).
-- [Autenticación web de Salesforce CLI](https://developer.salesforce.com/docs/platform/salesforce-cli-reference/guide/cli_reference_org_login_web.html).
-- [Identidad de la sesión mediante UserInfo](https://help.salesforce.com/s/articleView?id=sf.remoteaccess_using_userinfo_endpoint.htm&language=en_US&type=5).
-
+La creación exige cuota real y conserva cualquier intento pendiente para impedir duplicados. Después se comprobarán las licencias efectivas de la scratch org P11 antes de crear actores. Las licencias de otros entornos no se trasladan, ni se presuponen plazas nuevas en la cuenta Developer. El escenario de validación conserva dos agentes y un responsable cuando la capacidad comprobada lo permita; si no, se declarará la limitación sin presentar administración como prueba de permisos restringidos.

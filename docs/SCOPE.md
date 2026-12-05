@@ -45,12 +45,26 @@ Son minutos laborables de lunes a viernes de 09:00 a 17:00, Europe/Madrid. Los d
 | Carreras de toma y respuesta | Runner con solicitudes paralelas | No ejecutado; las pruebas secuenciales no acreditan simultaneidad |
 | Entitlements y Milestones reales | Proceso mínimo y runner separado | No ejecutado |
 
-La entrega 2 solo empieza tras superar y documentar esta matriz en P11. Mientras falte el entorno o la evidencia real, permanece pendiente aunque haya preparación local adicional.
+## Entrega 2 implementada localmente
 
-## V1 posterior
+La implementación local no depende de disponer de un entorno Salesforce ni de haber aceptado la primera entrega. La aceptación de ambas y el cierre de V1 sí requieren comprobaciones reales.
 
-No se consideran implementadas la acción de resolución, las pausas, la reanudación, los ciclos de reapertura, los vencimientos ni el escalado. La resolución exigirá explicación y primera respuesta previa. Solo resolución podrá pausarse, después de la respuesta y antes de incumplir, por información pendiente del cliente o dependencia interna. Las pausas no podrán solaparse y reanudar conservará consumo. El incumplimiento persistirá aunque haya acciones posteriores.
+| Criterio | Implementado | Comprobación local | Salesforce / aceptación |
+| --- | --- | --- | --- |
+| Resolución con respuesta previa, explicación, actor, fechas y resultado | Servicio, ciclo y Flow | Sintaxis y contrato | Apex puntual/tardío preparado; pendiente |
+| Pausa justificada, sin solapamiento ni incumplimiento | Servicio y evidencia | Protección y esquema | Fin de jornada, festivo, fin de semana y rechazos preparados; pendiente |
+| Reanudar conserva consumo y excluye tiempo laborable | BusinessHours sobre el calendario del ciclo | No se simula el calendario nativo | Apex preparado; pendiente |
+| Resolver durante pausa cierra su intervalo atómicamente | Servicio y detalle histórico | Sintaxis | Pendiente |
+| Reabrir exige responsable y motivo y conserva hechos | Servicio y clave única | Modelo y acceso declarado | Reaperturas sucesivas preparadas; pendiente |
+| Prioridad no altera ciclo y afecta al siguiente | Servicio y Flow | Contrato y campos protegidos | Cambio en caso abierto y cerrado preparado; pendiente |
+| Reasignar no recalcula plazos | Servicio | Sintaxis | Prueba Apex preparada; pendiente |
+| Actuación, caso, ciclo y evidencia atómicos | Savepoint y tres triggers | Contratos de protección | Fallo de evidencia inyectado en test; pendiente de ejecución |
+| Reintentos y conflictos | Versión global, claves y huellas | Contratos | Runner paralelo ampliado; no ejecutado |
+| Política y calendario versionados | Snapshots por ciclo y publicación inmutable | Fixtures de validación de configuración | Publicación incremental v2 y regresión real pendientes |
+| Ciclo vigente, pausas y resultados históricos visibles | Flow de atención | XML y referencias | Demostración de pantalla pendiente |
 
-Las reasignaciones no alterarán los plazos; cambiar prioridad no sustituirá la política del ciclo. Solo el responsable podrá reabrir, con motivo, creando otro ciclo con política vigente y conservando los hechos anteriores. La publicación requerirá nuevas versiones. Los casos existentes conservarán la configuración aplicada.
+## Entrega 3 y exclusiones
+
+El procesamiento programado y escalado completo permanecen pendientes. El diseño prevé revisión de conjunto cada cinco minutos, sujeta a capacidad real y sin garantía de puntualidad exacta. No hay programación por caso. Un resultado tardío ya se registra como tal al resolver aunque no se haya ejecutado ningún trabajo temporal.
 
 Quedan fuera de alcance uso productivo, comunicaciones reales, garantías, devoluciones, reparaciones, portales, IA, integraciones y facturación. No hay aceptación final de V1.

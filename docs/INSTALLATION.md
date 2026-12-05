@@ -20,14 +20,14 @@ npm run convert
 
 verify analiza sintaxis Apex, XML y JavaScript. verify:metadata realiza un contraste parcial contra el esquema incluido en la CLI con campos de compatibilidad documentados; no es una validación completa de Metadata API. convert genera una carpeta distinta en .local/conversions por ejecución. Ninguno de estos pasos acredita compilación o ejecución Apex.
 
-Si no hay cuota, completar el [alta, activación y autenticación de un Dev Hub gratuito independiente](DEV_HUB.md). No reutilizar ni desactivar organizaciones o actores anteriores.
+Si no hay cuota, revisar la [propuesta sobre recursos existentes](DEV_HUB.md) y continuar el desarrollo local. Solo se permite la cuenta y Dev Hub existentes: no crear cuentas nuevas ni retirar recursos anteriores automáticamente.
 
 ## Aprovisionamiento cuando exista cuota
 
-P11_DEV_HUB debe contener una cuenta Dev Hub autenticada explícita. No usar un alias como comprobación de autorización.
+P11_DEV_HUB debe contener la cuenta Dev Hub existente y autenticada explícita. .local/resource-scope.json conserva su ID e identidad real comprobados; se rechaza otro ámbito. No usar un alias como comprobación de autorización.
 
 ~~~powershell
-$env:P11_DEV_HUB = '<cuenta Dev Hub autenticada>'
+$env:P11_DEV_HUB = '<cuenta existente verificada>'
 npm run sf:provision
 npm run sf:verify
 npm run sf:inspect
@@ -55,13 +55,17 @@ Registrar resultados persistidos y completar los contrastes de la [decisión té
 npm run sf:deploy
 ~~~
 
-La herramienta verifica destino y procedencia, comprueba la decisión técnica y las huellas de configuraciones publicadas, valida la correspondencia exacta de las publicaciones de calendario con metadatos y ejecuta project deploy start con manifest/package.xml, destino técnico explícito y RunSpecifiedTests para P11CaseServiceTest y P11CalendarTest.
+La herramienta verifica destino y procedencia, comprueba la decisión técnica y las huellas de configuraciones publicadas, valida la correspondencia exacta de las publicaciones de calendario con metadatos y ejecuta project deploy start con manifest/package.xml, destino técnico explícito y RunSpecifiedTests para P11CaseServiceTest, P11CalendarTest y P11ResolutionTest.
 
 Las pruebas Apex consultan el calendario y festivos reales de P11 con SeeAllData=true. Requieren las cuatro colas, las políticas, los permission sets y el perfil Minimum Access - Salesforce. Crean sus propios usuarios y datos transaccionales de prueba. Esto permite comprobar BusinessHours auténtico; no es una simulación local. Los usuarios de test no equivalen a sesiones operativas de demostración. La prueba minimumProfilesCanReadEverySelectedCaseField recorre exactamente los campos que consulta el servicio para agente y responsable; si falla, corregir la concesión del campo concreto sin conceder edición general ni sustituir el actor por administración.
 
 Si Salesforce no permite ejecutar las pruebas contra la configuración recién desplegada en una sola operación, comprobar y registrar la transacción de metadatos de configuración y realizar el despliegue con pruebas después, siempre usando el manifiesto definido y el mismo destino P11. No reducir el nivel de prueba para presentar una instalación como aceptada.
 
 No hay despliegue ejecutado actualmente. El resultado se conserva incluso si falla o sigue pendiente; solo Succeeded con done=true y success=true permite registrar configuraciones publicadas. Su estado se documenta separado de conversión y pruebas locales.
+
+## Desarrollo local de la entrega 2
+
+La falta de instalación no impide implementar y verificar el candidato local. Los nuevos ciclos y actuaciones están descritos en [RESOLUTION.md](RESOLUTION.md). Ejecutar npm test, npm run verify y npm run convert; separar sus resultados de compilación y aceptación reales. No aceptar funcionalidades ni cerrar V1 con análisis sintáctico.
 
 ## Actores y datos ficticios
 
@@ -70,7 +74,7 @@ npm run sf:setup
 npm run sf:demo
 ~~~
 
-setup requiere capacidad para tres actores nuevos: dos agentes y un responsable, con licencia Salesforce. La cuenta técnica mantiene su función administrativa y no recibe permisos operativos por este paso. Las identidades se derivan de la organización P11, usan example.invalid y quedan vinculadas en .local. Antes de crear se comprueban licencias, perfil y procedencia; no se crean actores parciales por falta conocida de licencias. Un bloqueo local impide dos preparaciones simultáneas. Las asignaciones y membresías se consultan antes de insertar, y las identidades existentes solo se recuperan con vínculo o procedencia de un intento P11 registrado.
+setup comprueba primero las licencias efectivas del futuro destino P11. El escenario completo requiere capacidad para tres actores propios: dos agentes y un responsable, con licencia Salesforce. La cuenta técnica mantiene su función administrativa y no recibe permisos operativos por este paso. Las identidades se derivan de la organización P11, usan example.invalid y quedan vinculadas en .local. Antes de crear se comprueban licencias, perfil y procedencia; no se crean actores parciales por falta conocida de licencias. Un bloqueo local impide dos preparaciones simultáneas. Las asignaciones y membresías se consultan antes de insertar, y las identidades existentes solo se recuperan con vínculo o procedencia de un intento P11 registrado.
 
 No se generan contraseñas ni se envían mensajes. org create user autentica las nuevas cuentas mediante el mecanismo del Dev Hub, sin cambiar el destino predeterminado. Las comprobaciones posteriores usan nombres de usuario explícitos y contrastan la identidad de cada sesión.
 
@@ -80,7 +84,7 @@ demo crea cuatro casos con claves estables, uno por clasificación, y realiza to
 
 En la conexión de navegador existente, comprobar primero Organization y actor P11. Mantener la ventana y las pestañas actuales de Playwright; no abrir Chrome desde CLI. No utilizar una organización de otro proyecto para demostrar P11.
 
-Abrir la aplicación P11 · Atención, la pestaña P11 · Crear caso y las listas P11. Para tomar o responder, abrir P11 · Atender caso e indicar el Id real del caso consultado. El Flow lee versión y objetivos antes de confirmar y muestra el historial. No permite introducir la versión manualmente. Un conflicto exige volver a abrir el recorrido y leer de nuevo.
+Abrir la aplicación P11 · Atención, la pestaña P11 · Crear caso y las listas P11. Para tomar o responder, abrir P11 · Atender caso e indicar el Id real del caso consultado. El Flow lee versión y objetivos antes de confirmar y muestra el ciclo vigente, prioridad actual, pausas, resultados y ciclos anteriores. Incluye resolver, pausar, reanudar, reabrir y cambiar prioridad; las restricciones se validan en servidor. No permite introducir la versión manualmente. Un conflicto exige volver a abrir el recorrido y leer de nuevo.
 
 El layout Case-P11 Case está suministrado para asignación a los perfiles P11 mediante Setup después de comprobarlo. No se sobrescriben perfiles compartidos automáticamente. La consulta de objetivos e historial también existe dentro del Flow y no depende de la colocación de acciones rápidas o del layout.
 
@@ -92,7 +96,7 @@ Comprobar el recorrido como agente y responsable y el rechazo de una identidad s
 npm run sf:races
 ~~~
 
-El runner verifica las tres sesiones vinculadas y lanza dos procesos cliente en paralelo para TAKE y después dos para RESPOND, con claves distintas y la misma versión observada por pareja. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. No se ha ejecutado actualmente.
+El runner verifica tres sesiones propias con licencias reales y lanza parejas independientes para TAKE, RESPOND, PAUSE frente a RESOLVE y dos REOPEN. Usa claves distintas y la misma versión observada por pareja. El cierre de preparación de reapertura, si hace falta, es secuencial y queda identificado aparte. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. No se ha ejecutado actualmente.
 
 ## Publicación y evidencias
 

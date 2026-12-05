@@ -6,7 +6,7 @@ Fecha de revisión: 2026-12-05. Estado de decisión: provisional; sin organizaci
 
 Case conserva el caso comercial de atención. Group y GroupMember implementan colas y pertenencia directa. BusinessHours y Holiday definen jornada y exclusiones. Las listas y los Flows de pantalla son el acceso principal; las páginas de aplicación colocan los Flows en la navegación.
 
-Apex se limita a autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours y registro atómico de hechos. No hay LWC, integraciones ni trabajos programados por caso.
+Apex se limita a autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours y registro atómico de hechos. No hay LWC, integraciones ni trabajos programados por caso. P11_ResolutionCycle__c conserva los ciclos y P11_Evidence__c las transiciones inmutables.
 
 La clasificación se realiza en el trigger before insert, común a Flow, REST operativo y creación nativa Case. No depende de activar assignmentRuleHeader ni de marcar una casilla de pantalla. Se sobrescribe el propietario entrante con la cola de la categoría; General es el respaldo explícito. No se crean reglas de asignación competidoras.
 
@@ -31,7 +31,7 @@ El despliegue exige también .local/native-compatibility.json ligado al mismo or
 
 ## Fuente autoritativa del candidato
 
-En el candidato local, los únicos objetivos operativos son P11_ResponseDue__c y P11_ResolutionDue__c, calculados una vez mediante BusinessHours.addGmt. Ningún Case operativo admite EntitlementId ni edición de campos SLA nativos, por lo que un mismo caso no ejecuta dos motores. El proceso de prueba queda limitado a su caso ficticio previo a la instalación.
+En el candidato local, el objetivo de primera respuesta es Case.P11_ResponseDue__c y el de resolución vigente es P11_ResolutionCycle__c.Due__c. Case.P11_ResolutionDue__c conserva la referencia inicial del primer ciclo. Todos proceden de BusinessHours; las pausas consolidan diff y reanudan con el presupuesto restante mediante addGmt o nextStartDate para presupuesto cero. Ningún Case operativo admite EntitlementId ni edición de campos SLA nativos, por lo que un mismo caso no ejecuta dos motores. El proceso de prueba queda limitado a su caso ficticio previo a la instalación.
 
 El inicio original se toma de System.now durante la creación válida en servidor, después de validar configuración. CreatedDate permanece como marca independiente de la plataforma. El inicio efectivo y las actuaciones se truncan mediante epoch a múltiplos de 60000 ms. El actor no puede aportar fechas por API. El reloj sustituible es privado y solo accesible a las pruebas Apex.
 
@@ -43,9 +43,9 @@ P11_Agent permite crear, consultar el ámbito autorizado, tomar desde una cola p
 
 El acceso efectivo depende también de CRUD, FLS y sharing. Los campos estándar consultados tienen concesiones explícitas en los permission sets y una prueba Apex recorre el contrato de consulta desde los perfiles mínimos. La validación local de XML no demuestra que esas concesiones sean desplegables o efectivas en P11. Case tiene modelo privado. La consulta del servicio ejecuta with sharing y comprueba los campos pertinentes. Solo se admite pertenencia directa a las colas; los grupos anidados no se interpretan como membresía operativa.
 
-Cada comando de cambio bloquea Case con FOR UPDATE, revalida ámbito y estado y compara la versión observada. Una versión obsoleta produce un conflicto con indicación de actualizar. Las solicitudes se identifican con la combinación de actor y clave y una huella del contenido. Una clave reutilizada con otra intención se rechaza; una repetición exacta devuelve el estado actual sin repetir el hecho.
+Cada comando de cambio bloquea Case con FOR UPDATE y después el ciclo vigente con FOR UPDATE, revalida ámbito y estado y compara la versión observada. Una versión obsoleta produce un conflicto con indicación de actualizar. Las solicitudes se identifican con la combinación de actor y clave y una huella del contenido. Una clave reutilizada con otra intención se rechaza; una repetición exacta devuelve el estado actual sin repetir el hecho.
 
-Los triggers comparan las filas exactas autorizadas en memoria; no existe un interruptor público de escritura. La evidencia de creación solo puede derivarse de Trigger.new en el after insert de Case. La evidencia solo admite inserción desde el servicio, y no admite actualización o borrado. Se bloquea el borrado de Case para evitar cascadas. El servicio revierte al savepoint si falla cualquier parte, incluso si un Flow captura el fallo mediante un conector.
+Los triggers de caso, ciclo y evidencia comparan las filas exactas autorizadas en memoria; no existe un interruptor público de escritura. La evidencia de creación solo puede derivarse de Trigger.new en el after insert de Case. La evidencia solo admite inserción desde el servicio, y no admite actualización o borrado. Se bloquea el borrado de Case para evitar cascadas. El servicio revierte al savepoint si falla cualquier parte, incluso si un Flow captura el fallo mediante un conector.
 
 ## Versiones y límites
 
@@ -57,9 +57,13 @@ Los permisos administrativos técnicos de la plataforma permiten cambiar metadat
 
 ## Continuidad
 
-La siguiente entrega añadirá ciclos de resolución, pausas no solapadas posteriores a primera respuesta y anteriores al incumplimiento, motivos cerrados y reanudación con tiempo consumido. El incumplimiento será un hecho persistente que no desaparece al pausar o resolver. Reabrir exigirá responsable y motivo, iniciará otro ciclo con política vigente y conservará respuesta y ciclos originales. Cambiar prioridad no alterará la política del ciclo abierto.
+La entrega 2 está implementada en el candidato local: resolución, pausas, reanudación, reapertura y cambio autorizado de prioridad. [RESOLUTION.md](RESOLUTION.md) define estado, consumo, frontera, conservación y transacción. Su compilación y aceptación siguen pendientes; la capacidad local de desarrollo no depende de haber aceptado la entrega 1. Los ciclos resueltos no se actualizan: cada reapertura crea otro registro y conserva primera respuesta e historial.
 
 El vencimiento se diseñará como revisión de conjunto cada cinco minutos, sujeto a capacidad real, sin prometer puntualidad exacta. También reconocerá actuaciones tardías ya ocurridas antes de la revisión. No existe todavía este procesamiento.
+
+## Recursos existentes
+
+Se utiliza exclusivamente la cuenta Developer y Dev Hub existentes. El ámbito de cuenta es privado y se contrasta antes de mutar. No se crean cuentas alternativas ni se retiran entornos anteriores sin respaldo y autorización específica. Las licencias de cada destino se comprueban antes de planificar actores; la evidencia administrativa no acredita permisos restringidos.
 
 ## Referencias oficiales consultadas
 

@@ -1,6 +1,18 @@
 # Evidencia de la entrega 1
 
-## Revisión de 2026-12-05
+## Ampliación local de entrega 2 · 2026-12-05
+
+La decisión vigente limita el entorno a la cuenta Developer existente y permite desarrollar la entrega 2 sin esperar plataforma. La revisión de recursos se realizó una vez: cuota simultánea 3/3 ocupada y licencias Developer 4/4; p09-validation 4/5, p10-dev y p10-validation 2/2. Procedencia, caducidad y resultados nuevos se conservan en .local/runs/2026-12-05-e2-1796475570845.
+
+El candidato p10-dev se contrastó en lectura y contiene 50 oportunidades, 46 presupuestos, 69 líneas, 6 productos, 7 aplicaciones y 30 filas de evidencia de aplicación. Se consultó el cierre documentado de P10. No se respaldó, borró, desactivó ni sobrescribió ningún entorno. La propuesta incluye límites de restauración histórica; no equivale a una retirada aprobada.
+
+Se implementaron el modelo de ciclos, sus guardas, resolución, pausas, reanudación, reapertura y prioridad. El Flow incorpora las actuaciones y la consulta de ciclos. El runner HTTP añade pausa frente a resolución y dos reaperturas, manteniendo explícitos los pasos secuenciales de preparación.
+
+Resultados ejecutados: npm test, 31 aprobadas; análisis de 8 archivos Apex y 105 XML; contraste parcial Metadata y conversión local correctos. Las regresiones nuevas fallaron primero por ausencia de modelo, acciones y guardas, y aprobaron después de implementarlos. No se presentan estas pruebas como ejecución de la lógica Apex.
+
+P11ResolutionTest prepara fronteras de minuto, resolución puntual y tardía, pausa dentro/fuera de jornada, festivo, fin de semana y horario estacional, permisos, modificación directa, reintentos, versión obsoleta, cambio de prioridad, reasignación, reaperturas sucesivas y rollback de caso/ciclo/evidencia. Sigue sin ejecutarse en Salesforce. Publicación incremental v2, pruebas reales API/interfaz y carreras siguen pendientes. La V1 no está cerrada.
+
+## Revisión previa de 2026-12-05
 
 Repositorio local en main, remoto origin existente y commit base 8b21b268f27bed4c684ed9204d048fb2222e6bdf. Se conserva el cambio previo de .forceignore. No se ejecutan staging, commits ni push en esta revisión.
 
@@ -23,7 +35,7 @@ El endpoint UserInfo respondió correctamente con la autenticación inspeccionad
 
 Las regresiones nuevas se ejecutaron primero con ausencia de implementación y detectaron los fallos previstos. Se volvieron a ejecutar tras las correcciones y aprobaron. No se registran esas pruebas locales como ejecución Apex, API, interfaz o carreras.
 
-La arquitectura continúa provisional y la entrega 1 sin aceptar. La entrega 2 no se ha iniciado funcionalmente porque no se cumple la precondición. El procedimiento imprescindible de alta, activación y autenticación gratuita está en [DEV_HUB.md](DEV_HUB.md).
+Esta revisión inicial mantenía la entrega 2 condicionada a la aceptación de la primera. Esa planificación está sustituida por el desarrollo local independiente y el uso exclusivo de los recursos existentes descritos en [DEV_HUB.md](DEV_HUB.md).
 
 El alcance editorial actual comprende todos los materiales propios publicables, incluidas instrucciones, nuevas herramientas, pruebas y documentación. Se excluyen .local, .git y dependencias de terceros; se conservan licencias y referencias legítimas. No se afirma revisión de organizaciones o artefactos remotos no inspeccionados.
 
@@ -64,4 +76,3 @@ Los scripts de setup y demo utilizan claves o identidades estables y consultas p
 ### Alcance editorial
 
 La revisión comprende README, AGENTS.md, documentación, configuración, manifiestos, metadatos, clases, triggers, scripts y pruebas propios. Se comprueban redacción técnica neutral y ausencia de firmas, atribuciones, relatos internos, datos privados y credenciales. Las dependencias y sus licencias se conservan. No se afirma revisión de organizaciones, historial o superficies remotas que no se han inspeccionado.
-

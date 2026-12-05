@@ -15,7 +15,7 @@ Endpoint: POST /services/apexrest/p11/v1/cases/. Requiere una sesión del actor 
 }
 ~~~
 
-accountId y contactId son opcionales. La clave admite de 8 a 80 caracteres alfanuméricos, guion o guion bajo. Se vincula al actor en servidor. La respuesta incluye caseId, version, responseDue, resolutionDue, policy, calendar, history y message. history es texto de evidencia con contenido escapado para presentación.
+accountId y contactId son opcionales. La clave admite de 8 a 80 caracteres alfanuméricos, guion o guion bajo. Se vincula al actor en servidor. La respuesta incluye caseId, version, responseDue, resolutionDue, policy, calendar, history, message, cycleSummary, cycleHistory, currentPriority y currentResolutionDue. history es texto de evidencia con contenido escapado para presentación.
 
 ## Consultar y actuar
 
@@ -25,6 +25,13 @@ accountId y contactId son opcionales. La clave admite de 8 a 80 caracteres alfan
 | TAKE | caseId, expectedVersion, requestKey | Miembro directo de la cola propietaria. |
 | RESPOND | caseId, expectedVersion, requestKey, content | Propietario o responsable; una sola primera respuesta. |
 | REASSIGN | caseId, expectedVersion, requestKey, content, newOwnerId | Responsable; motivo y destino P11 autorizado. |
+| RESOLVE | caseId, expectedVersion, requestKey, content | Propietario o responsable; primera respuesta previa. |
+| PAUSE | caseId, expectedVersion, requestKey, content, pauseReason | Propietario o responsable; ciclo activo y no incumplido. |
+| RESUME | caseId, expectedVersion, requestKey | Propietario o responsable; pausa activa. content es opcional. |
+| REOPEN | caseId, expectedVersion, requestKey, content | Responsable; caso resuelto; crea otro ciclo. |
+| CHANGE_PRIORITY | caseId, expectedVersion, requestKey, content, newPriority | Responsable; High, Medium o Low distintos de la prioridad actual. |
+
+pauseReason admite PendingCustomer e InternalDependency. Las operaciones usan la versión global de Case: incluye los cambios del ciclo en la misma transacción. Cambiar prioridad conserva el presupuesto y política del ciclo actual; se usa la nueva prioridad al reabrir. Reasignar nunca reinicia objetivos. RESOLVE durante una pausa cierra también esa pausa atómicamente.
 
 El identificador del caso y la versión se obtienen mediante CREATE o READ. No se deben inventar IDs ni versiones. El reloj procede del servidor, después del bloqueo para una actuación sobre caso existente. La jornada y zona se leen de la política publicada del caso; el cambio de calendario para nuevas versiones no altera la convención temporal. La validación de publicación no añade otro calculador de plazos.
 

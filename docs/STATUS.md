@@ -1,58 +1,39 @@
 # Estado de las entregas
 
-Fecha de comprobación: 2026-12-05, Europe/Madrid.
+Fecha de comprobación: 2026-12-05, Europe/Madrid. Rama main, remoto origin existente y referencia base 6e11b7d. Los cambios de esta fase permanecen locales, sin staging, commits ni push.
 
-## Repositorio y cambios conservados
+## Estados separados
 
-Repositorio gestion-incidencias-sla-salesforce, rama main, remoto origin configurado y commit base 8b21b268f27bed4c684ed9204d048fb2222e6bdf publicado. Las correcciones de esta revisión son locales, sin staging, commits ni push. Se conserva el cambio previo de .forceignore que excluye jsconfig.json y .eslintrc.json.
+| Área | Implementado | Comprobado localmente | Comprobado en Salesforce | Aceptación |
+| --- | --- | --- | --- | --- |
+| Entrega 1 | Candidato de creación, clasificación, toma y primera respuesta | Contratos, configuración, sintaxis y conversión | Sin destino P11; no compilado ni ejecutado | Pendiente |
+| Entrega 2 | Ciclos, resolución, pausas, reanudación, reapertura, prioridad e interfaz Flow | Contratos, protección declarada, sintaxis y conversión | Sin destino P11; pruebas Apex preparadas | Pendiente |
+| Recursos | Restricción privada a cuenta existente | Guarda que rechaza otro Dev Hub | Procedencia, cuotas y licencias actuales leídas | No se retiró ningún recurso |
 
-La afirmación inicial “sin remoto ni commits” correspondía al arranque del 2026-12-04 y ya no describe el estado actual.
+## Capacidad y cuenta existente
 
-## Recursos comprobados en vivo
+Una revisión de autenticaciones y registros concretos del Dev Hub confirma ActiveScratchOrgs 3/3 ocupadas; DailyScratchOrgs 6 disponibles. No hay organización P11. La cuenta Developer tiene 4/4 licencias Salesforce ocupadas; p09-validation 4/5, p10-dev 2/2 y p10-validation 2/2. No se presuponen usuarios adicionales ni se usa administración como prueba de permisos restringidos.
 
-Un único Dev Hub autenticado, identidad consultada y tres registros activos de ScratchOrgInfo. ActiveScratchOrgs: máximo 3, restantes 0. DailyScratchOrgs: máximo 6, restantes 6. No existe P11 entre esos registros ni vinculación privada environment.json.
+Solo se utiliza esta cuenta y su Dev Hub. .local/resource-scope.json fija su identidad comprobada y los scripts rechazan otro. No se solicitan nuevas cuentas ni servicios de pago. La propuesta, sin ejecución, sobre p10-dev y el respaldo necesario está en [DEV_HUB.md](DEV_HUB.md).
 
-Playwright se conectó a la pestaña existente de Salesforce. En esa misma sesión se abrió Setup → Dev Hub y se comprobó que la opción ya está activada. No se cambiaron sus ajustes ni se abrieron otras ventanas. La conexión a ese Dev Hub no constituye un destino P11.
+## Desarrollo de la entrega 2
 
-El endpoint de identidad UserInfo se consultó en modo lectura con una autenticación existente y respondió correctamente. Esto comprueba el mecanismo de identificación, no permisos operativos ni licencias de actores P11.
+Se añade P11_ResolutionCycle__c con clave única, estado y snapshots. La creación del caso inicia el primer ciclo en el mismo agregado transaccional. Resolver exige primera respuesta y explicación, conserva ambas fechas y actor y registra resultado puntual o tardío. Pausar exige motivo cerrado, justificación y ausencia de incumplimiento; reanudar conserva consumo y excluye exclusivamente tiempo laborable. Resolver durante una pausa la finaliza atómicamente.
 
-## Preparación local corregida
+Reabrir exige responsable y motivo, crea otro ciclo con política vigente y preserva primera respuesta y ciclos resueltos. El cambio autorizado de prioridad conserva la política abierta y afecta a la siguiente reapertura. Reasignar no recalcula objetivos. Los ciclos resueltos, sus datos y las evidencias quedan protegidos contra edición directa y borrado.
 
-- Los permission sets de agente y responsable declaran lectura de los campos estándar que consulta el servicio, incluidos los campos SLA. Solo Subject y Priority de las nuevas concesiones permiten escritura de entrada; los controles de servidor siguen rechazando modificaciones directas del caso.
-- Se añade una prueba Apex que verifica todos los campos de la consulta desde ambos perfiles mínimos antes de crear un caso. Su ejecución real sigue pendiente.
-- La validación Apex compara jornada, días y zona con la versión publicada y deja de fijarlos a Madrid y 09:00–17:00. El calendario v1 conserva sus valores originales.
-- El validador local de publicación contrasta calendario, fechas, festivos y asociaciones exactas. No calcula objetivos ni sustituye BusinessHours.
-- El despliegue conserva sus errores y estados en evidencia privada y solo registra publicación si Salesforce devuelve done=true, success=true y Succeeded.
-- La arquitectura requiere una evaluación nativa del mismo orgId para las seis reglas de compatibilidad. Asociar dos hitos o escribir un motivo no satisface ese control.
-- Antes de mutar se contrasta la identidad real de las sesiones técnica, Dev Hub y actores con la vinculación privada.
+Se mantiene bloqueo Case → ciclo, versión global observada e idempotencia. Flow muestra ciclo vigente, prioridad actual, objetivos e historial e incorpora las cinco actuaciones nuevas. No hay LWC, segundo motor ni programación por caso.
 
-## Comprobaciones locales
+## Comprobaciones ejecutadas
 
-npm test: 26 pruebas aprobadas, sin fallos. Cubren guardas de raíz, cuota, identidad y sesión; publicación de calendarios y asociaciones; estado de despliegue y evaluación nativa; contratos de metadatos y sintaxis.
+npm test: 31 comprobaciones locales aprobadas. npm run verify: cinco clases y tres triggers analizados; 105 XML bien formados. El contraste parcial de Metadata se ha ejecutado y la conversión del manifiesto es correcta. Estos resultados no equivalen a compilación semántica ni pruebas Apex.
 
-npm run verify: cuatro clases y dos triggers analizados; 73 XML bien formados. npm run verify:metadata: contraste estructural parcial aprobado. Estos análisis no resuelven tipos ni referencias como el compilador de Salesforce.
+P11ResolutionTest contiene escenarios de respuesta previa, explicación, permisos, frontera de minuto, resolución tardía, pausa duplicada y tardía, reanudación, fin de semana, festivo, horario estacional, reapertura sucesiva, cambio de prioridad, reasignación, versión obsoleta, modificación directa y reversión del agregado ante fallo de evidencia. Está preparado, no ejecutado.
 
-La conversión de manifest/package.xml a Metadata API se ejecutó correctamente y se conserva en una carpeta nueva de .local/conversions. Los resultados de la revisión inicial del 2026-12-04 se mantienen como históricos privados.
+El runner HTTP queda ampliado a toma, respuesta, pausa frente a resolución y dos reaperturas concurrentes, con verificación de hechos persistidos y ciclo anterior. Los pasos de preparación y cierre secuencial se identifican aparte. No se han ejecutado esas carreras ni demostración de interfaz.
 
-## Compilación y despliegue
+## Pendientes concretos
 
-No ejecutados en Salesforce: falta una organización P11. La arquitectura continúa provisional. No hay un resultado de compilación semántica, instalación o evaluación nativa que permita declarar completada la entrega 1.
+No se ha realizado compilación semántica, despliegue, evaluación nativa completa, pruebas Apex, publicación incremental v2, pruebas operativas API, interfaz ni concurrencia en P11. La arquitectura continúa provisional en los puntos no contrastados. El snapshot de calendario conserva información publicada y observada; la correspondencia real de todas las asociaciones debe validarse en plataforma.
 
-## Pruebas Apex, API, interfaz y concurrencia
-
-Las pruebas Apex están preparadas, incluidas las nuevas comprobaciones de FLS y configuración versionada. Ninguna se ha ejecutado en P11.
-
-No se han ejecutado demostración API, creación por pantalla, publicación v2 con comparación persistida ni carreras reales. La conexión de Playwright y la lectura de Setup no acreditan esas pruebas. Los tres actores previstos siguen siendo dos agentes y un responsable, con licencias pendientes de comprobación en P11.
-
-## Entrega 1
-
-Preparación local corregida; aceptación real pendiente. Faltan evaluación nativa completa, arquitectura fundamentada, compilación, despliegue, Apex, calendario real, actores y permisos efectivos, API, interfaz, conservación tras publicación v2 y solicitudes paralelas con verificación persistida.
-
-## Entrega 2
-
-No iniciada funcionalmente: su precondición es la aceptación real de la entrega 1. Se conserva el diseño de resolución, pausas, reanudaciones, reapertura y prioridad por ciclo. No se declaran implementadas esas acciones, los vencimientos programados ni el escalado de la entrega 3.
-
-## Intervención imprescindible y siguiente paso
-
-Completar alta, activación y autenticación de una Developer Edition gratuita independiente como nuevo Dev Hub, según [el procedimiento exacto](DEV_HUB.md). No se retiran recursos anteriores ni se contratan servicios. En cuanto exista esa autenticación con cuota, procede aprovisionar P11 y continuar automáticamente con las comprobaciones; la entrega 2 continuará sin otra confirmación cuando la primera quede aceptada.
-
+La entrega 2 puede seguir desarrollándose localmente mientras termina la validación de la primera. Para aceptar funcionalidades y cerrar la V1 se exige la validación real. Vencimientos programados y escalado completo siguen en la entrega 3. La V1 permanece abierta.
