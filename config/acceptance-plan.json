@@ -26,7 +26,34 @@
         "force-app/main/default/classes/P11CaseServiceTest.cls"
       ],
       "procedure": "npm run sf:demo",
-      "acceptance": "pending-platform"
+      "acceptance": "failed-corrected",
+      "verification": {
+        "state": "failed-corrected",
+        "result": "La regresión detectó selección implícita del tipo de ensayo; CREATE fija P11_Operational, conserva claves anteriores y el tipo aislado requiere concesión explícita. Dos pruebas Apex nuevas aprobadas.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/demo-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/trial-create-receipt.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "response",
@@ -39,7 +66,34 @@
         "force-app/main/default/classes/P11CaseServiceTest.cls"
       ],
       "procedure": "npm run sf:demo",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Respuesta original única, actor/fechas nativos, reintentos y respuesta tardía operativa conservada.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/demo-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "permissions",
+            "reference": ".local/acceptance/permissions-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/pause-result.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/trial-recovery-verified-final.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "calendar",
@@ -52,7 +106,29 @@
         "force-app/main/default/classes/P11CalendarTest.cls"
       ],
       "procedure": "Contraste Metadata de asociaciones reales y pruebas Apex",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Jornadas, zona, festivos y precisión en Apex y Metadata; pausa positiva real bajo calendario breve explícito. No sustituye a la cohorte Madrid.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/acceptance/calendars-v2-native.xml",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/pause-native-arithmetic.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "resolution",
@@ -64,7 +140,29 @@
         "force-app/main/default/classes/P11ResolutionTest.cls"
       ],
       "procedure": "npm run sf:lifecycle",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Resoluciones puntuales y tardías reales, explicación y respuesta previa; resultado e historia conservados.",
+        "evidence": [
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/pause-result.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/trial-recovery-verified-final.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "pauses",
@@ -77,7 +175,39 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "Apex y recorrido API; selección frente a procesamiento",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "120000 ms consumidos, 180000 excluidos y 480000 restantes; objetivo inicial conservado, nuevo objetivo y resolución puntual. Presupuesto cero en Apex.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/pause-active.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/pause-resumed.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/pause-result.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/pause-native-arithmetic.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "reopening",
@@ -91,7 +221,34 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "npm run sf:lifecycle",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Reapertura por responsable, política vigente del ámbito, respuesta original y ciclos cerrados iguales.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/acceptance/versions-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/races-results.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "priority",
@@ -103,7 +260,24 @@
         "force-app/main/default/classes/P11ResolutionTest.cls"
       ],
       "procedure": "npm run sf:lifecycle",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Prioridad siguiente ciclo y reasignación sin recálculo; operaciones y conservación comprobadas.",
+        "evidence": [
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "versions",
@@ -116,7 +290,34 @@
         "force-app/main/default/classes/P11ResolutionTest.cls"
       ],
       "procedure": "Publicación incremental descrita en docs/ACCEPTANCE.md",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "V1/v2/Default conservados; Active=v2; versión validation_v3 separada por tipo, snapshots anteriores inmutables.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/acceptance/versions-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance/calendars-v2-native.xml",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/final-verification.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "history",
@@ -130,7 +331,34 @@
         "force-app/main/default/classes/P11ResolutionTest.cls"
       ],
       "procedure": "Apex, rechazo directo y comparación de snapshots",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Rechazos directos y rollback, versión y hechos únicos, fechas servidor y comparación de ciclos resueltos.",
+        "evidence": [
+          {
+            "category": "permissions",
+            "reference": ".local/acceptance/permissions-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/races-results.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/final-verification.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "escalation",
@@ -142,7 +370,31 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "API, lote y repetición",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-limited",
+      "verification": {
+        "state": "executed-limited",
+        "result": "Hechos operativos de respuesta y resolución en dos casos breves, repetición sin duplicados y hechos tardíos conservados; la cohorte de 200 aún no vence.",
+        "evidence": [
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/recovery-partial-result.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/recovery-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": [
+          "Observar 200 escalados Response únicos de la cohorte existente después de 2026-12-07 10:01 Europe/Madrid: productor Scheduled completo y otro barrido programado posterior de confirmación, sin alterar objetivos ni campos originales; ejecutar sf:processor -- capture-volume."
+        ]
+      }
     },
     {
       "id": "permissions",
@@ -158,7 +410,34 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "Apex, API y navegador con actores restringidos",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Tres actores Minimum Access, roles propios, cuatro colas, separación técnica y concesión temporal retirada; no se usa administración como prueba restringida.",
+        "evidence": [
+          {
+            "category": "permissions",
+            "reference": ".local/acceptance/permissions-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "permissions",
+            "reference": ".local/acceptance/minimum-actors-final.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "permissions",
+            "reference": ".local/acceptance-final/final-verification.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "concurrency",
@@ -170,8 +449,40 @@
       "preparedEvidence": [
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
-      "procedure": "npm run sf:races; npm run sf:processor-races",
-      "acceptance": "pending-platform"
+      "procedure": "node scripts/acceptance-runtime.cjs analyze-traces; observar recovery-recovered conservando los planes existentes",
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Seis familias con resultado correcto y solapamiento nativo conservador del mismo caso/ciclo. Recuperación real de candidato enlazada, sin duplicados; no prueba de interrupción Batch ni agotamiento.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/acceptance-final/races-results.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/concurrency-native-result.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/log-index.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/recovery-partial-native-proof.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/recovery-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "supervision",
@@ -184,7 +495,34 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "Navegador como agente y responsable",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Ámbito mínimo, páginas reales de 25 y salud técnica en pantalla; incidencia/recuperación nativa conservada.",
+        "evidence": [
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "apex",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/recovery-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/final-verification.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "native",
@@ -195,7 +533,24 @@
       ],
       "preparedEvidence": [],
       "procedure": "npm run sf:probe y seis contrastes adicionales",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Seis contrastes ejecutados antes de instalar; BusinessHours elegido por diferencia observada de precisión de pausa. No se afirma limitación general de Salesforce.",
+        "evidence": [
+          {
+            "category": "native",
+            "reference": ".local/native-compatibility.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "native",
+            "reference": ".local/architecture-decision.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "installation",
@@ -207,7 +562,34 @@
       ],
       "preparedEvidence": [],
       "procedure": "npm run sf:verify; npm run sf:deploy; npm run sf:setup",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Manifiesto explícito del mismo P11 con 56 Apex, 70 locales, exactitud de fuentes y procedencia; actores existentes conservados, cuatro de cinco licencias. No se recrea otro destino.",
+        "evidence": [
+          {
+            "category": "compilation",
+            "reference": ".local/deploy-result.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "local",
+            "reference": ".local/acceptance/local-latest.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/final-verification.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "permissions",
+            "reference": ".local/acceptance/minimum-actors-final.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          }
+        ],
+        "remaining": []
+      }
     },
     {
       "id": "volume",
@@ -218,8 +600,32 @@
       "preparedEvidence": [
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
-      "procedure": "npm run sf:processor -- prepare-volume; npm run sf:processor -- capture-volume",
-      "acceptance": "pending-platform"
+      "procedure": "Conservar cohorte; tras el vencimiento y dos barridos programados completos ejecutar npm run sf:processor -- capture-volume",
+      "acceptance": "pending-observation",
+      "verification": {
+        "state": "pending-observation",
+        "result": "Cohorte original de 200 y objetivos iguales; barridos de 22 lotes correctos ya observados, pero cero escalados de cohorte antes del vencimiento.",
+        "evidence": [
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/baseline.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/final-verification.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "api",
+            "reference": ".local/acceptance/scheduler-scan-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          }
+        ],
+        "remaining": [
+          "Observar 200 escalados Response únicos de la cohorte existente después de 2026-12-07 10:01 Europe/Madrid: productor Scheduled completo y otro barrido programado posterior de confirmación, sin alterar objetivos ni campos originales; ejecutar sf:processor -- capture-volume."
+        ]
+      }
     },
     {
       "id": "scheduler",
@@ -232,7 +638,36 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "Instalar dos veces y capturar varias franjas nativas",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-limited",
+      "verification": {
+        "state": "executed-limited",
+        "result": "Doce franjas reinstaladas; parcial y recuperación Scheduled reales, 22/22 lotes y grafo nativo. Los productores breves no sustituyen productores/confirmación de los 200.",
+        "evidence": [
+          {
+            "category": "api",
+            "reference": ".local/acceptance/scheduler-observation.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/recovery-partial-native-proof.json",
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/recovery-recovered-native-proof.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/acceptance-final/final-verification.json",
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          }
+        ],
+        "remaining": [
+          "Observar 200 escalados Response únicos de la cohorte existente después de 2026-12-07 10:01 Europe/Madrid: productor Scheduled completo y otro barrido programado posterior de confirmación, sin alterar objetivos ni campos originales; ejecutar sf:processor -- capture-volume."
+        ]
+      }
     },
     {
       "id": "interface",
@@ -244,7 +679,24 @@
       ],
       "preparedEvidence": [],
       "procedure": "Demostración en la conexión de navegador existente",
-      "acceptance": "pending-platform"
+      "acceptance": "executed-verified",
+      "verification": {
+        "state": "executed-verified",
+        "result": "Base publicada: tres actores mínimos en la misma pestaña, diez versiones, dos ciclos, rechazos, prioridad/reasignación y supervisión; nuevos ensayos temporales se identifican como API.",
+        "evidence": [
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/ui-result.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "interface",
+            "reference": ".local/acceptance/browser-session-final.json",
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          }
+        ],
+        "remaining": []
+      }
     }
   ]
 }

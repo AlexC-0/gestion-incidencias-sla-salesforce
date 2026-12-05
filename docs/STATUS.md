@@ -1,59 +1,43 @@
 # Estado de las entregas
 
-Fecha: 2026-12-05, Europe/Madrid. Referencia de partida fec929ffac1546fde4ef33221234fd52c7e839d7. Los cambios permanecen locales, sin staging, commit ni push. La V1 sigue abierta.
+Fecha: 2026-12-05, Europe/Madrid. La validación anterior está publicada en 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; esta revisión conserva esos resultados y añade ensayos finales. Solo los cambios posteriores a esa referencia permanecen sin staging, commit ni push. La V1 sigue abierta.
 
 ## Estados separados
 
 | Área | Implementado | Comprobado localmente | Comprobado en Salesforce | Aceptación pendiente |
 | --- | --- | --- | --- | --- |
-| Entrega 1 | Creación, clasificación, cuatro colas, toma y primera respuesta | Contratos y análisis correctos | Apex, API repetida y creación/toma/respuesta en Flow con agente mínimo | Revisión integral y ensayos temporales operativos |
-| Entrega 2 | Resolución, pausas, reanudación, prioridad, reapertura y reasignación | Contratos y guardas correctos | Apex; diez operaciones API; diez versiones y dos ciclos resueltos en pantalla con tres identidades | Exclusión positiva de pausa laborable observada fuera de tests y revisión integral |
-| Entrega 3 | Detector, escalados, lotes, scheduler, incidencias y supervisión | Procedencia y regresiones correctas | Apex, barridos manuales completos; dos franjas autónomas con 22 lotes cada una; supervisión y paginación en pantalla | Escalados de los 200 casos tras vencimiento, recuperación real y solapamiento interno |
-| Entrega 4 | Matriz, recibos vinculados, conservación histórica y reproducción | 64 comprobaciones, 17 Apex, 190 XML, contraste parcial de 194 XML y conversión | Manifiesto Succeeded, 54 pruebas Apex de cuatro clases sin fallos, API, interfaz y referencias nativas | Criterios temporales y de concurrencia restantes; no cierra V1 |
-| Preservación | Respaldo delimitado, segunda copia y retirada exclusiva autorizada | 329 hashes coincidentes en cada copia; ZIP y páginas comprobados | p10-dev retirado; p10-validation y p09-validation conservados activos; P11 propio creado | Se conservan los límites de restauración conocidos |
-| Contraste nativo | Seis reglas ensayadas antes de instalar el producto | Artefactos y hashes vinculados al mismo destino | Cinco soportes observados y diferencia de precisión de IsStopped; BusinessHours elegido como única autoridad operativa | No se extrapola el ensayo a una imposibilidad general de Salesforce |
-
-## Instalación, identidad y correcciones
-
-P11 dispone de organización Enterprise propia con ServiceCloud y Entitlements en el único Dev Hub existente. Se verificaron cinco licencias Salesforce totales y cuatro utilizadas: cuenta técnica, dos agentes y responsable. Los tres actores usan Minimum Access - Salesforce; identidad real de sesión, procedencia, perfil, rol y jerarquía están vinculados privadamente. Una segunda preparación conservó las mismas identidades, asignaciones y pertenencias directas a cuatro colas por actor.
-
-Los roles nativos P11_Supervisor y P11_Agent permiten la actuación sobre el equipo con sharing. Las listas se comparten solo con roles P11 y excluyen casos sin versión operativa. P11_Inspect ofrece lectura técnica del modelo propio; no concede operación ni edición. Configure y Process mantienen sus funciones separadas. No se añadió un servicio de escritura sin sharing para eludir accesos.
-
-Los intentos fallidos de despliegue y ejecución se conservaron. Se corrigieron BOM en Apex, restricciones de lookup no admitidas, fórmulas Text, columnas y audiencia de listas, layout, plantilla AppPage, recursos y navegación Flow, campos obligatorios de permisos, dependencias de ViewSetup y errores de compilación Apex. Los tests con SeeAllData aíslan sus fixtures de los casos operativos existentes y conservan sharing y USER_MODE; el lote productivo continúa sin filtro de prueba.
-
-La prueba de pantalla detectó referencias de texto vacías que Flow no podía convertir a Id y contenido opcional vacío normalizado por DML. La entrada Flow normaliza referencias vacías, rechaza identificadores inválidos y llama al mismo servicio. El contenido vacío se normaliza antes de calcular la huella y preparar la evidencia exacta. Las guardas de hechos no se relajaron. El API mantiene sus identificadores tipados y rechaza relojes o campos ajenos al contrato.
-
-El alojamiento anterior dejaba vacías las páginas del destino. Un componente mínimo usa el componente público lightning-flow para presentar los tres Flows existentes; no calcula objetivos ni contiene operaciones alternativas. La pantalla muestra política, calendario e historia legibles; las instantáneas completas y el API se conservan. Se comprobó el recorrido integrado en la aplicación P11.
-
-Las peticiones REST fijan Sforce-Auto-Assign:FALSE para conservar el enrutado decidido en servidor. La cohorte solo suministra campos de entrada. Los rechazos previos se revirtieron completos y se recuperó la misma clave de cohorte, sin duplicados.
-
-Database.executeBatch devolvió referencias de 15 caracteres. Las nuevas ejecuciones se convierten primero a Id para persistir 18. El lector conserva referencias históricas originales y calcula su representación canónica para buscar el trabajo nativo exacto; no sustituye productores, clases, propietarios ni fechas. Dos regresiones locales y aserciones Apex cubren este comportamiento.
+| Entrega 1 | Creación, clasificación, cuatro colas, toma y primera respuesta | Contratos y análisis correctos | Apex, API idempotente y Flow con agente mínimo; creación operativa separada del tipo de ensayo | Sin pendiente específico; volumen compartido aún abierto |
+| Entrega 2 | Resolución, pausas, reanudación, prioridad, reapertura y reasignación | Contratos y guardas correctos | API/pantalla con tres identidades; pausa positiva real de 3 minutos con 2 consumidos, cálculo nativo y resolución puntual; cierres tardíos aislados | Sin pendiente específico; restauración comprobada |
+| Entrega 3 | Detector, escalados, lotes, scheduler, incidencias y supervisión | Procedencia, recuperación y regresiones correctas | Franjas autónomas completas; fallo real de candidato y continuidad del sano; trazas nativas de seis familias de carreras | Producción y confirmación programadas de los 200 casos después de su objetivo |
+| Entrega 4 | Matriz con cuatro estados, recibos exactos y reproducción | 70 comprobaciones; 17 Apex, 199 XML; contraste parcial de 203 XML; conversión | Manifiesto final Succeeded; 56 pruebas Apex de cuatro clases sin fallos; mismo destino P11 | Observación temporal de volumen; no cierra V1 |
+| Preservación | Respaldo delimitado, segunda copia y retirada exclusiva completada | 329 hashes coincidentes en cada copia; ZIP y páginas comprobados | p10-dev retirado en la fase publicada; otros recursos conservados | No repetir retirada ni intervención ajena |
+| Contraste nativo | Seis reglas ensayadas antes de instalar el producto | Artefactos y hashes del mismo destino | Cinco soportes observados y diferencia de precisión IsStopped; BusinessHours elegido | No se extrapola a una imposibilidad general de Salesforce |
 
 ## Evidencia real por categoría
 
 | Categoría | Resultado y alcance |
 | --- | --- |
-| Local | 64 comprobaciones aprobadas con fuentes estables; sintaxis de 17 archivos Apex y 190 XML; contraste parcial de 194 XML; manifiesto convertido |
-| Compilación y despliegue | Último manifiesto operativo Succeeded, done y success verdaderos; huella idéntica a las fuentes y regresión local; recibos anteriores conservados |
-| Apex | 54 pruebas, cero fallos, en P11CaseServiceTest, P11CalendarTest, P11ResolutionTest y P11DeadlineTest |
-| Calendarios | Metadata API recuperó jornadas, zonas y asociaciones de ambas versiones. V1 y Default conservan sus componentes; v2 añade el festivo ficticio 2027-01-07 |
-| Versionado | Caso activo v1 conserva calendario y objetivo; ciclo cerrado conserva hechos y primera respuesta; reapertura y nuevos casos toman v2. Pausa/reanudación comprobadas con ambos calendarios fuera de jornada |
-| API | Cuatro clasificaciones, toma/respuesta y repetición idempotente; recorrido de diez operaciones con tres actores y dos ciclos; comparación de objetivos, respuesta e historia |
-| Permisos directos | Doce rechazos reales de acceso/actuaciones ajenas, reapertura/prioridad sin permiso, escrituras o borrado de hechos y operación técnica. Comparación íntegra antes/después sin cambios |
-| Pantalla | Creación; toma con y sin texto opcional; primera respuesta; pausa/reanudación; resolución; rechazo de reapertura por agente; prioridad/reapertura/reasignación por responsable; resolución por segundo agente. Diez versiones y dos ciclos del caso principal confirmados en datos |
-| Historia de pantalla | Todos los campos persistidos del ciclo cerrado, hechos anteriores y primera respuesta permanecen iguales. CurrentPriority y Exceeded son fórmulas de consulta y se distinguen de los hechos almacenados |
-| Supervisión | Dos páginas reales de 25 casos del agente; estado técnico del responsable muestra 12/12 franjas, origen Scheduled, trabajo Completed y revisión real. Apex cubre ámbitos, estados y paginación adicional |
-| Clientes paralelos | Toma, respuesta, pausa frente a resolución y dos reaperturas: un único resultado compatible por versión e historia conservada. No se instrumentó el solapamiento interno del servidor |
-| Procesador frente a actuación | Dos lanzamientos/capturas: RESOLVE y PAUSE frente a barridos manuales completos, con estados y referencias reales. No prueban coincidencia de los bloqueos ni producción autónoma |
-| Scheduler final | Dos franjas reales, 19:40 y 19:45 UTC: trabajos nativos Completed, 22/22 lotes por barrido, cero errores y cohorte sin cambios. No produjeron escalados aún no vencidos |
-| Volumen | 200 casos ficticios High, claves únicas, fechas de servidor y objetivos conservados. El objetivo de respuesta es 2026-12-07 10:00 Europe/Madrid; generación y confirmación de 200 escalados siguen pendientes |
+| Local | 70 comprobaciones aprobadas con fuentes estables; sintaxis 17 Apex y 199 XML; estructura parcial de 203 XML; manifiesto convertido |
+| Compilación y despliegue | Succeeded, done y success verdaderos; huella operativa 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17 idéntica a regresión local; recibos fallidos y anteriores conservados |
+| Apex | 56 pruebas sin fallos: P11CaseServiceTest, P11CalendarTest, P11ResolutionTest y P11DeadlineTest |
+| API e interfaz publicadas | Cuatro clasificaciones, diez operaciones, dos ciclos, tres actores Minimum Access - Salesforce y doce rechazos directos sin cambios; Flow integrado, historial y supervisión paginada |
+| Calendarios/versionado | V1 y Default conservados; v2 independiente con festivo ficticio 2027-01-07; historia y primera respuesta originales preservadas |
+| Pausa positiva | Tipo aislado validation_v3; 120000 ms consumidos, 180000 ms excluidos, 480000 ms restantes; objetivo inicial 20:45 y vigente 20:48 UTC; resolución puntual; BusinessHours.diff/addGmt sobre datos persistidos |
+| Incidencia real | Barrido Scheduled parcial: 219 candidatos, un fallo DML nativo de candidato y sano producido en el mismo barrido; Batch Completed sin errores; regla inactiva y recuperación enlazada Scheduled de las 20:55 UTC; 22/22 lotes y cero fallos |
+| Concurrencia | Seis familias con resultado correcto y solapamiento de métodos nativos observado; 136 logs completos con hashes y contexto. No se afirma medir la concesión exacta del bloqueo |
+| Programación | Doce franjas P11 reinstaladas tras el manifiesto final; grafo productor anterior archivado antes de detenerlas. El barrido Scheduled de las 20:55 UTC acredita continuidad posterior |
+| Volumen | Cohorte original 200 casos, objetivos/propietarios/prioridades/versiones conservados; aún no vencida el 2026-12-05; no acredita 200 escalados |
 
-Los artefactos permanecen en .local: deploy-result.json, acceptance/local-latest.json, native-compatibility.json, architecture-decision.json, demo-result.json, lifecycle, races, processor-races y acceptance. Los recibos de API preparados durante cambios de fuentes tienen contexto temporal separado; no se atribuyen a una única instalación inmutable. El recibo final de despliegue sí está vinculado exactamente al candidato actual.
+## Correcciones de esta revisión
 
-## Preservación y próximos pasos
+La selección de política puede limitarse a un tipo de registro configurado, sin cambiar Active=v2. CREATE fija el tipo P11_Operational y mantiene huellas de reintento anteriores; el tipo P11_Validation usa únicamente validation_v3. Se corrigieron los intentos fallidos de metadatos de la regla temporal y selección implícita de tipo; las transacciones fallidas permanecen conservadas y las dos regresiones Apex nuevas aprobaron.
 
-CAPACITY_DECISION registra las 562 filas, configuración, páginas completas y límites del respaldo P10. Dos copias privadas permanecen fuera de los repositorios; sus ubicaciones exactas e identidad están en .local/capacity-release/retirement-pointer.json. Se conservó la referencia de cierre y no se modificaron fuentes versionadas P10. La retirada completada no se repite ni autoriza otros recursos.
+La matriz distingue comprobado, limitado, pendiente de observación y fallido corregido, con evidencia y contexto. El reporte conserva esos estados. La huella operativa de ámbito 2 excluye solo la matriz documental y registra su hash separado; mantiene en su ámbito todo código, metadato, configuración restante, herramienta y prueba.
 
-La programación P11 queda instalada. Después del minuto inclusivo del lunes 7 de diciembre a las 10:00 Madrid, observar una ejecución productora completa y otro barrido programado de confirmación, y ejecutar sf:processor -- capture-volume. No adelantar fechas ni sustituir productores por el último barrido. Conservar también los objetivos de resolución y las pausas de los demás casos ficticios.
+[FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) contiene los recibos concretos, límites y procedimiento de continuación; [ACCEPTANCE.md](ACCEPTANCE.md) y config/acceptance-plan.json son la matriz coherente. La consulta de un recibo no vuelve a autenticar una sesión.
 
-Quedan pendientes la generación autónoma de los 200 escalados, una incidencia parcial con recuperación real fuera de tests, la acreditación de solapamiento interno en carreras y las actuaciones temporales reales que aún requieren jornada o vencimiento. Apex cubre escenarios controlados; esos resultados no sustituyen observaciones operativas. La matriz ACCEPTANCE mantiene separados ejecución, evidencia, resultado y pendiente. V1 no se cierra.
+## Pendiente temporal y conservación
+
+Los 200 casos mantienen respuesta objetivo 2026-12-07 09:00 UTC, lunes 7 a las 10:00 Europe/Madrid; primer minuto de incumplimiento 10:01 Madrid. Después debe completarse un productor Scheduled y otro barrido programado de confirmación. Ejecutar sf:processor -- capture-volume, exigir 200 hechos únicos y procedencia por cada Run__c, cero errores y campos originales iguales. producingRuns y confirmation se registran por separado. No crear otra cohorte, adelantar fechas ni sustituir productores por ejecuciones manuales.
+
+Se conservan organización, tres actores, cuatro de cinco licencias utilizadas, políticas/calendarios publicados y todas las evidencias previas. La asignación temporal del ensayo se retiró y las cuatro trazas propias finalizaron, comprobadas en vivo según su registro privado. No se interviene en P10, P09, respaldos ni Trailhead. Ningún recibo ni runner declara la aceptación global; V1 permanece abierta.

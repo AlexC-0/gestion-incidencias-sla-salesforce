@@ -96,7 +96,7 @@ Comprobar el recorrido como agente y responsable y el rechazo de una identidad s
 npm run sf:races
 ~~~
 
-El runner verifica tres sesiones propias con licencias reales y lanza parejas independientes para TAKE, RESPOND, PAUSE frente a RESOLVE y dos REOPEN. Usa claves distintas y la misma versión observada por pareja. El cierre de preparación de reapertura, si hace falta, es secuencial y queda identificado aparte. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. Los pares de clientes se ejecutaron y sus estados persistidos se comprobaron; el solapamiento interno sigue pendiente.
+El runner verifica tres sesiones propias con licencias reales y lanza parejas independientes para TAKE, RESPOND, PAUSE frente a RESOLVE y dos REOPEN. Usa claves distintas y la misma versión observada por pareja. El cierre de preparación de reapertura, si hace falta, es secuencial y queda identificado aparte. Comprueba propietario, versión y cantidad de hechos persistidos y conserva respuestas e intervalos en .local/races. No mide el solapamiento interno de las transacciones del servidor: registrar esa limitación al interpretar los resultados. Los pares originales comprobaron estados persistidos; FINAL_ACCEPTANCE añade el ejecutor acceptance-runtime y su evidencia nativa de solapamiento.
 
 ## Procesamiento de la entrega 3
 
@@ -127,3 +127,8 @@ Los actores utilizan Minimum Access - Salesforce y reciben LightningExperienceUs
 Flow usa un adaptador de referencias de texto: normaliza únicamente referencias vacías, rechaza identificadores inválidos y llama al mismo servicio transaccional. El API conserva sus Id tipados. Las páginas usan lightning-flow como alojamiento; los comandos y el cálculo siguen en el servicio existente. Las instantáneas completas permanecen protegidas y el Flow presenta política, calendario e historia legibles.
 
 Las peticiones REST que crean o actualizan casos deben incluir Sforce-Auto-Assign:FALSE para conservar el enrutado que decide P11. La cohorte proporciona solo campos de entrada; el servidor fija origen, estado y objetivos. Una petición incompatible se rechaza completa; recuperar las mismas claves privadas antes de reintentar. Véase [Assignment Rule Header](https://developer.salesforce.com/docs/platform/api-rest/guide/headers-autoassign.html).
+
+
+## Continuación del entorno existente
+
+La base operativa está publicada en 128efb0. No repetir aprovisionamiento, selección nativa, actores ni prepare-volume para continuar su aceptación. FINAL_ACCEPTANCE documenta scripts/acceptance-runtime.cjs, planes privados y recursos temporales restaurables. La política aislada validation_v3 no altera Active=v2 ni calendarios publicados. Las doce franjas P11 se reinstalan después de cambios del manifiesto y se comprueba su continuidad. Actualizar solo documentación o la matriz de aceptación no exige otro despliegue; su hash documental se registra por separado de la huella operativa de ámbito 2.

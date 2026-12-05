@@ -27,10 +27,10 @@ La matriz vigente de 18 criterios está en [ACCEPTANCE.md](ACCEPTANCE.md). [STAT
 
 | Entrega | Alcance conservado | Comprobación actual | Pendiente |
 | --- | --- | --- | --- |
-| 1 | Creación válida/inválida, cuenta/contacto, clasificación, colas, toma, primera respuesta y fechas | Apex, cuatro categorías API, repetición y Flow con agente mínimo | Revisión integral y ensayos temporales operativos |
-| 2 | Resolución, explicación, pausas, consumo, presupuesto cero, reapertura, prioridad, reasignación e historia transaccional | Apex, API de dos ciclos y pantalla con tres actores; publicación v2 y comparación histórica | Pausa positiva de tiempo laborable y actuaciones tardías reales |
-| 3 | Vencimientos, escalado único por respuesta/ciclo, lotes, recuperación, programación y supervisión | Apex, clientes paralelos y barridos manuales; dos franjas autónomas y 22 lotes completos por barrido | 200 hechos tras vencimiento; solapamiento interno e incidencia/recuperación real |
-| 4 | Matriz, regresión con huella, recibos exactos y procedencia productor/confirmación | 64 locales; 54 Apex; compilación, API, pantalla y procedencia nativa | Aceptación integral; V1 abierta |
+| 1 | Creación válida/inválida, cuenta/contacto, clasificación, colas, toma, primera respuesta y fechas | Apex, cuatro categorías API, repetición y Flow con agente mínimo | Sin pendiente específico; volumen compartido abierto |
+| 2 | Resolución, explicación, pausas, consumo, presupuesto cero, reapertura, prioridad, reasignación e historia transaccional | Apex, API/pantalla con tres actores; pausa positiva y cierres tardíos aislados; v2 e historia | Sin pendiente específico; restauración comprobada |
+| 3 | Vencimientos, escalado único por respuesta/ciclo, lotes, recuperación, programación y supervisión | Apex, franjas autónomas, fallo real de candidato, recuperación y solapamiento nativo de seis familias | 200 hechos autónomos y confirmación tras vencimiento |
+| 4 | Matriz, regresión con huella, recibos exactos y procedencia productor/confirmación | 70 locales; 56 Apex; compilación, API, pantalla y trazas nativas | Aceptación integral; V1 abierta |
 
 El desarrollo local puede continuar mientras se completan validaciones de entregas anteriores. La aceptación exige pruebas reales adecuadas al criterio; análisis sintáctico, fixtures o llamadas manuales no sustituyen interfaz, concurrencia ni autonomía.
 
@@ -41,3 +41,6 @@ La preservación y retirada específica de capacidad ya se completaron según CA
 ## Exclusiones
 
 Quedan fuera de alcance uso productivo, comunicaciones reales, garantías, devoluciones, reparaciones, portales, IA, integraciones y facturación. No hay aceptación final de V1.
+
+
+La versión aislada validation_v3 usa un tipo de registro explícito y un calendario de siete días 00:00–23:59, exclusivamente para tres casos ficticios del ensayo final. No cambia los compromisos de v1/v2 ni el de la cohorte. FINAL_ACCEPTANCE registra los resultados y la restauración.

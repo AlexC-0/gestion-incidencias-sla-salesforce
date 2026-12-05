@@ -41,3 +41,11 @@
 - Los tests con SeeAllData aíslan únicamente sus fixtures al consultar calendarios nativos. Los filtros privados de prueba no son entradas operativas ni eluden sharing o USER_MODE.
 - Mantener la conversión de referencias vacías en la entrada Flow; el API conserva identificadores tipados. La presentación legible no sustituye las instantáneas históricas.
 - Usar lightning-flow para alojar los recorridos; no añadir otro calculador ni persistencia en la capa de presentación.
+
+
+- La retirada exclusiva de p10-dev ya está completada. No repetirla ni retirar otros recursos. Conservar organización, actores y cohorte P11 existentes.
+- Mantener Active=v2 y la selección explícita P11_Operational en CREATE. P11_Validation limita la política breve a sus casos ficticios; no reasignar tipos ni recalcular historia.
+- P11_ControlledRecovery debe permanecer inactiva tras el ensayo. Conservar sus incidencias reales y recuperación enlazada; retirar solo la asignación temporal registrada P11_TrialCreate y finalizar únicamente las trazas propias.
+- Acreditar solapamiento con logs nativos completos y solicitudes correlacionadas; conservar hashes, actor, zona y márgenes de precisión. No añadir esperas artificiales en servidor.
+- La matriz documental usa estados comprobado, limitado, pendiente de observación o fallido corregido con evidencia y contexto. La huella operativa excluye únicamente config/acceptance-plan.json y conserva su hash documental separado.
+- La cohorte existente vence el 2026-12-07 a las 10:00 Europe/Madrid; primer minuto tardío 10:01. Exigir productores Scheduled completos y confirmación posterior para aceptar volumen; no adelantar fechas ni sustituir productores por barridos manuales.

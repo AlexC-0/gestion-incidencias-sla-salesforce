@@ -1,6 +1,15 @@
 # Evidencia de las entregas
 
-## Capacidad y contraste real · 2026-12-05
+## Consolidación final · 2026-12-05
+
+Los resultados operativos anteriores están publicados en 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8. Los apartados históricos que siguen describen sus respectivos estados de ejecución; no representan los pendientes actuales. Esta revisión añade 70 comprobaciones locales, 17 Apex/199 XML, estructura parcial de 203 XML, conversión y un manifiesto final Succeeded con 56 pruebas Apex de las cuatro clases. La huella exacta y los contextos de ensayo/restauración están en [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md).
+
+La pausa positiva excluyó 3 minutos laborables reales después de 2 consumidos; el objetivo inicial permanece y el restante se contrastó con BusinessHours nativo. El fallo DML controlado de un candidato produjo una ejecución Scheduled parcial y permitió al sano continuar; la recuperación y restauración se documentan separadas. Seis familias de carreras tienen resultado correcto y solapamiento nativo observado con 136 logs completos y hashes; no se deduce de los intervalos del cliente.
+
+La cohorte original de 200 conserva el objetivo del lunes 7 de diciembre a las 10:00 Madrid y continúa pendiente de producción/confirmación autónomas después de las 10:01. Los productores de los casos breves no sustituyen esa evidencia. La matriz ya no etiqueta todos los criterios como preparación; V1 sigue abierta.
+
+
+## Registro histórico: capacidad y contraste real · 2026-12-05
 
 Referencia de partida: fec929ffac1546fde4ef33221234fd52c7e839d7. El respaldo delimitado de P10 se revalidó contra el destino vivo: identidad/procedencia, 562 filas, configuración y contenidos de metadatos coincidentes. Dos copias privadas verifican los 329 archivos y ZIP sin discrepancias; permanecen los límites de catálogo e historia nativa descritos en CAPACITY_DECISION.
 
@@ -10,7 +19,7 @@ El manifiesto nativo terminó Succeeded y produjo los dos hitos esperados. Los s
 
 La lectura real de BusinessHoursSettings confirmó la jornada Madrid lunes–viernes 09:00–17:00 y la asociación exclusiva de los dos festivos P11 v1. Default mantiene su semana y zona anteriores. Regresión local: 53 pruebas, 17 Apex, 183 XML, contraste parcial de 187 XML y conversión correctos. Esta comprobación local no ejecuta la lógica Apex. La evidencia de compilación y aceptación vigente se registra en STATUS y ACCEPTANCE, separada de estos ensayos nativos.
 
-## Validación operativa real · 2026-12-05
+## Registro histórico: validación operativa real publicada · 2026-12-05
 
 El manifiesto final quedó Succeeded con 54 pruebas Apex de las cuatro clases y huella igual a las fuentes verificadas. Regresión local final: 64 comprobaciones; 17 Apex, 190 XML, contraste parcial de 194 XML y conversión. Los fallos previos permanecen privados y no se confunden con recibos correctos.
 

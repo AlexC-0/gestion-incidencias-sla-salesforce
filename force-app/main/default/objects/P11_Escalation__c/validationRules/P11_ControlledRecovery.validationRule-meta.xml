@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_ControlledRecovery</fullName>
+    <active>false</active>
+    <description>Fallo nativo acotado a la clave del candidato ficticio de recuperación. Desactivar al restaurar el ensayo.</description>
+    <errorConditionFormula>AND(Case__r.RecordType.DeveloperName = &quot;P11_Validation&quot;, CONTAINS(Case__r.P11_CreateKey__c, &quot;:p11_acceptance_recovery_20261205&quot;), Kind__c = &quot;Response&quot;)</errorConditionFormula>
+    <errorMessage>P11: rechazo nativo controlado del candidato de recuperación.</errorMessage>
+</ValidationRule>

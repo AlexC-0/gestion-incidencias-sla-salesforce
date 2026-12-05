@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P11_Operational</fullName>
+    <active>true</active>
+    <businessProcess>P11_Validation</businessProcess>
+    <description>Tipo operativo con selección general de política vigente.</description>
+    <label>P11 · Atención</label>
+</RecordType>

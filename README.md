@@ -2,7 +2,7 @@
 
 Gestión de casos ficticios en Salesforce: creación, clasificación, encolado, toma, primera respuesta y ciclo de resolución con pausas, reanudaciones, reaperturas y cambio autorizado de prioridad, detección de vencimientos, escalado interno y supervisión.
 
-**Estado a 2026-12-05:** base de entregas 1–4 en fec929f. Se preservó P10 con dos copias privadas verificadas, se retiró exclusivamente p10-dev con autorización específica y se creó P11 propio en el Dev Hub existente. Los seis contrastes nativos se ejecutaron y BusinessHours queda elegido por la diferencia de precisión observada en la pausa. La regresión local mantiene 64 pruebas correctas; el manifiesto terminó Succeeded con 54 pruebas Apex aprobadas. API, pantalla con tres actores, publicación v2 y dos franjas autónomas están comprobadas; los pendientes de aceptación se detallan en [STATUS.md](docs/STATUS.md). Los cambios de esta fase permanecen locales, sin staging, commit ni push. La V1 sigue abierta.
+**Estado a 2026-12-05:** la validación anterior está publicada en 128efb0. Esta revisión añade pausa laborable positiva, recuperación operativa y concurrencia con trazas nativas; 70 comprobaciones locales y 56 pruebas Apex aprobadas. El manifiesto final está Succeeded y conserva v1/v2 y Default. La cohorte de 200 mantiene su objetivo del lunes 7 a las 10:00 Madrid; su generación autónoma y confirmación siguen pendientes. Véanse [aceptación final](docs/FINAL_ACCEPTANCE.md) y [estado](docs/STATUS.md). Los cambios posteriores a 128efb0 permanecen sin staging, commit ni push. La V1 sigue abierta.
 
 ## Recorrido implementado
 

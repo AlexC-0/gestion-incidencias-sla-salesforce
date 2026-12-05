@@ -9,8 +9,8 @@ public with sharing class P11CaseService {
     private static Map<Id,Case> proposed = new Map<Id,Case>();
     private static Map<String,P11_Evidence__c> evidence = new Map<String,P11_Evidence__c>();
     private static final Set<String> P11_QUEUE_NAMES = new Set<String>{'P11_Acceso','P11_Tecnica','P11_Consulta','P11_General'};
-    private static final List<String> GUARDED = new List<String>{'OwnerId','Status','Priority','Subject','Description','AccountId','ContactId','EntitlementId','BusinessHoursId','SlaStartDate','SlaExitDate','IsStopped','StopStartDate','P11_Category__c','P11_Version__c','P11_CreateKey__c','P11_IntakeHash__c','P11_PolicySnapshot__c','P11_CalendarSnapshot__c','P11_StartOriginal__c','P11_StartEffective__c','P11_ResponseDue__c','P11_ResolutionDue__c','P11_RespondedAt__c','P11_ResponseEffective__c','P11_ResponseActor__c','P11_ResponseOnTime__c','P11_ActiveCycle__c'};
-    @TestVisible private static final String CASE_COLUMNS='Id,OwnerId,Status,IsClosed,Priority,Subject,Description,AccountId,ContactId,EntitlementId,BusinessHoursId,SlaStartDate,SlaExitDate,IsStopped,StopStartDate,P11_Category__c,P11_Version__c,P11_CreateKey__c,P11_IntakeHash__c,P11_PolicySnapshot__c,P11_CalendarSnapshot__c,P11_StartOriginal__c,P11_StartEffective__c,P11_ResponseDue__c,P11_ResolutionDue__c,P11_RespondedAt__c,P11_ResponseEffective__c,P11_ResponseActor__c,P11_ResponseOnTime__c,P11_ActiveCycle__c';
+    private static final List<String> GUARDED = new List<String>{'RecordTypeId','OwnerId','Status','Priority','Subject','Description','AccountId','ContactId','EntitlementId','BusinessHoursId','SlaStartDate','SlaExitDate','IsStopped','StopStartDate','P11_Category__c','P11_Version__c','P11_CreateKey__c','P11_IntakeHash__c','P11_PolicySnapshot__c','P11_CalendarSnapshot__c','P11_StartOriginal__c','P11_StartEffective__c','P11_ResponseDue__c','P11_ResolutionDue__c','P11_RespondedAt__c','P11_ResponseEffective__c','P11_ResponseActor__c','P11_ResponseOnTime__c','P11_ActiveCycle__c'};
+    @TestVisible private static final String CASE_COLUMNS='Id,RecordTypeId,OwnerId,Status,IsClosed,Priority,Subject,Description,AccountId,ContactId,EntitlementId,BusinessHoursId,SlaStartDate,SlaExitDate,IsStopped,StopStartDate,P11_Category__c,P11_Version__c,P11_CreateKey__c,P11_IntakeHash__c,P11_PolicySnapshot__c,P11_CalendarSnapshot__c,P11_StartOriginal__c,P11_StartEffective__c,P11_ResponseDue__c,P11_ResolutionDue__c,P11_RespondedAt__c,P11_ResponseEffective__c,P11_ResponseActor__c,P11_ResponseOnTime__c,P11_ActiveCycle__c';
     private static Map<String,P11_ResolutionCycle__c> stagedCycles=new Map<String,P11_ResolutionCycle__c>();
     @TestVisible private static final String CYCLE_COLUMNS='Id,Case__c,Key__c,Sequence__c,State__c,Version__c,PolicySnapshot__c,CalendarSnapshot__c,BusinessHoursId__c,BudgetMs__c,ConsumedMs__c,PausedMs__c,StartedOriginal__c,StartedEffective__c,ActiveFrom__c,InitialDue__c,Due__c,PauseOriginal__c,PauseEffective__c,PauseReason__c,PauseExplanation__c,ResolvedOriginal__c,ResolvedEffective__c,ResolvedActor__c,Resolution__c,OnTime__c,Breached__c';
     public class Command {
@@ -93,7 +93,7 @@ public with sharing class P11CaseService {
                 List<Case> existing=[SELECT Id,P11_IntakeHash__c FROM Case WHERE P11_CreateKey__c=:key LIMIT 1];
                 String hash=intakeHash(cmd.subject,cmd.description,cmd.category,cmd.priority,cmd.accountId,cmd.contactId);
                 if(!existing.isEmpty()) { require(existing[0].P11_IntakeHash__c==hash,'La clave ya corresponde a otra creación.');row=load(existing[0].Id,false);authorizeRead(row); }
-                else { row=new Case(Subject=cmd.subject,Description=cmd.description,P11_Category__c=cmd.category,Priority=cmd.priority,AccountId=cmd.accountId,ContactId=cmd.contactId,P11_CreateKey__c=cmd.requestKey,Origin='Web',Status='New');insert row;row=load(row.Id,false); }
+                else { Schema.RecordTypeInfo operationalType=Schema.sObjectType.Case.getRecordTypeInfosByDeveloperName().get('P11_Operational');require(operationalType!=null&&operationalType.isAvailable(),'Tipo operativo no disponible.');Id standardType=operationalType.getRecordTypeId();row=new Case(RecordTypeId=standardType,Subject=cmd.subject,Description=cmd.description,P11_Category__c=cmd.category,Priority=cmd.priority,AccountId=cmd.accountId,ContactId=cmd.contactId,P11_CreateKey__c=cmd.requestKey,Origin='Web',Status='New');insert row;row=load(row.Id,false); }
             } else {
                 require(cmd.caseId!=null,'Indique un caso.');row=load(cmd.caseId,cmd.operation!='READ');authorizeRead(row);
                 if(cmd.operation!='READ') {
@@ -154,11 +154,20 @@ public with sharing class P11CaseService {
         Map<String,Schema.SObjectField> fields=Schema.sObjectType.Case.fields.getMap(); for(String name:columns.split(',')) require(fields.get(name).getDescribe().isAccessible(),'Falta lectura del campo Case.'+name);
         List<Case> rows=Database.query('SELECT '+columns+' FROM Case WHERE Id = :caseId'+(locked?' FOR UPDATE':'')); require(rows.size()==1 && rows[0].P11_Version__c!=null,'Caso P11 no disponible.'); return rows[0];
     }
+    private static String policyVersionFor(Id recordTypeId) {
+        P11_Settings__mdt selected=P11_Settings__mdt.getInstance('Active');
+        if(recordTypeId!=null){Schema.RecordTypeInfo info=Schema.sObjectType.Case.getRecordTypeInfosById().get(recordTypeId);require(info!=null,'Tipo de caso no disponible.');if(!info.isMaster()){P11_Settings__mdt scoped=P11_Settings__mdt.getInstance(info.getDeveloperName());if(scoped!=null)selected=scoped;}}
+        require(selected!=null&&String.isNotBlank(selected.PolicyVersion__c),'Falta selección de política publicada.');return selected.PolicyVersion__c;
+    }
     public static void initialize(List<Case> rows) {
+        operational();Map<String,List<Case>> groups=new Map<String,List<Case>>();
+        for(Case row:rows){if(row.RecordTypeId!=null){Schema.RecordTypeInfo info=Schema.sObjectType.Case.getRecordTypeInfosById().get(row.RecordTypeId);require(info!=null&&(info.isMaster()||info.isAvailable()),'Tipo de caso no autorizado para crear.');}String version=policyVersionFor(row.RecordTypeId);if(!groups.containsKey(version))groups.put(version,new List<Case>());groups.get(version).add(row);}
+        for(String version:groups.keySet())initializeVersion(groups.get(version),version);
+    }
+    private static void initializeVersion(List<Case> rows,String policyVersion) {
         operational(); require(Schema.sObjectType.Case.isCreateable(),'Falta permiso de creación sobre Case.');
         for(String name:new List<String>{'Subject','Description','Priority','AccountId','ContactId','P11_Category__c','P11_CreateKey__c'}) require(Schema.sObjectType.Case.fields.getMap().get(name).getDescribe().isCreateable(),'Falta permiso de creación de un campo requerido.');
         Map<String,Group> queues=new Map<String,Group>(); for(Group g:[SELECT Id,DeveloperName FROM Group WHERE Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]) queues.put(g.DeveloperName,g); require(queues.size()==4,'Faltan colas P11.');
-        String policyVersion=P11_Settings__mdt.getInstance('Active').PolicyVersion__c;
         Map<String,P11_Policy__mdt> policies=new Map<String,P11_Policy__mdt>(); for(P11_Policy__mdt p:[SELECT DeveloperName,Priority__c,Version__c,ResponseMinutes__c,ResolutionMinutes__c,CalendarName__c,CalendarSnapshot__c FROM P11_Policy__mdt WHERE Version__c=:policyVersion]) policies.put(p.Priority__c,p); require(policies.size()==3,'Falta una política publicada completa.');
         Set<String> calendarNames=new Set<String>(); String publishedCalendar;
         for(P11_Policy__mdt policy:policies.values()) { calendarNames.add(policy.CalendarName__c); if(publishedCalendar==null) publishedCalendar=policy.CalendarSnapshot__c; require(publishedCalendar==policy.CalendarSnapshot__c,'Las prioridades deben usar el mismo calendario publicado.'); }
@@ -180,7 +189,7 @@ public with sharing class P11CaseService {
             if(c.ContactId!=null && (!contacts.containsKey(c.ContactId) || contacts.get(c.ContactId).AccountId!=c.AccountId)) { c.addError('El contacto debe pertenecer a la cuenta indicada y ser accesible.'); continue; }
             if(c.AccountId!=null && !accounts.containsKey(c.AccountId)) { c.addError('Cuenta no accesible.'); continue; }
             if(String.isBlank(c.P11_CreateKey__c) || !Pattern.matches('[A-Za-z0-9_-]{8,80}',c.P11_CreateKey__c)) { c.addError('Clave de creación requerida: 8–80 caracteres alfanuméricos, guion o guion bajo.'); continue; }
-            c.P11_CreateKey__c=UserInfo.getUserId()+':'+c.P11_CreateKey__c; c.P11_IntakeHash__c=intakeHash(c.Subject,c.Description,c.P11_Category__c,c.Priority,c.AccountId,c.ContactId);
+            c.P11_CreateKey__c=UserInfo.getUserId()+':'+c.P11_CreateKey__c; c.P11_IntakeHash__c=intakeHash(c.Subject,c.Description,c.P11_Category__c,c.Priority,c.AccountId,c.ContactId,c.RecordTypeId);
             String queueName=new Map<String,String>{'Acceso'=>'P11_Acceso','Tecnica'=>'P11_Tecnica','Consulta'=>'P11_Consulta'}.get(c.P11_Category__c); c.OwnerId=queues.get(queueName==null?'P11_General':queueName).Id;
             c.Status='New'; c.P11_Version__c=1; c.BusinessHoursId=bh.Id; c.P11_StartOriginal__c=nowValue; c.P11_StartEffective__c=start; c.P11_ResponseDue__c=responseDates.get(c.Priority); c.P11_ResolutionDue__c=resolutionDates.get(c.Priority); c.P11_PolicySnapshot__c=JSON.serialize(policies.get(c.Priority)); c.P11_CalendarSnapshot__c=JSON.serialize(new Map<String,Object>{'published'=>policies.get(c.Priority).CalendarSnapshot__c,'observed'=>liveCalendar});
         }
@@ -241,7 +250,8 @@ public with sharing class P11CaseService {
     private static void checkKey(String key) { require(key!=null && Pattern.matches('[A-Za-z0-9_-]{8,80}',key),'Clave de operación requerida: 8–80 caracteres alfanuméricos, guion o guion bajo.'); }
     @TestVisible private static Datetime minute(Datetime instant) { return Datetime.newInstance((instant.getTime()/60000L)*60000L); }
     private static String digest(Object value) { return EncodingUtil.convertToHex(Crypto.generateDigest('SHA-256',Blob.valueOf(JSON.serialize(value)))); }
-    private static String intakeHash(String subject,String description,String category,String priority,Id accountId,Id contactId) { return digest(new List<Object>{subject,description,category,priority,accountId,contactId}); }
+    private static String intakeHash(String subject,String description,String category,String priority,Id accountId,Id contactId) { return intakeHash(subject,description,category,priority,accountId,contactId,null); }
+    private static String intakeHash(String subject,String description,String category,String priority,Id accountId,Id contactId,Id recordTypeId) { List<Object> values=new List<Object>{subject,description,category,priority,accountId,contactId};if(recordTypeId!=null){Schema.RecordTypeInfo info=Schema.sObjectType.Case.getRecordTypeInfosById().get(recordTypeId);if(!info.isMaster()&&P11_Settings__mdt.getInstance(info.getDeveloperName())!=null)values.add(recordTypeId);}return digest(values); }
     private static String commandHash(Command cmd) { return digest(new List<Object>{cmd.operation,cmd.caseId,cmd.expectedVersion,cmd.content,cmd.newOwnerId,cmd.pauseReason,cmd.newPriority}); }
     private static Result resultFor(Case c,String message) { Result r=new Result(); r.caseId=c.Id; r.version=c.P11_Version__c; r.responseDue=c.P11_ResponseDue__c; r.resolutionDue=c.P11_ResolutionDue__c; r.policy=c.P11_PolicySnapshot__c; r.calendar=c.P11_CalendarSnapshot__c; r.message=message;r.currentPriority=c.Priority;
         List<String> lines=new List<String>();
@@ -269,7 +279,7 @@ public with sharing class P11CaseService {
             InitialDue__c=row.P11_ResolutionDue__c,Due__c=row.P11_ResolutionDue__c,OnTime__c=false,Breached__c=false);
     }
     private static P11_ResolutionCycle__c newCycle(Case row,Decimal sequence,Datetime original,Datetime effective) {
-        String version=P11_Settings__mdt.getInstance('Active').PolicyVersion__c;
+        String version=policyVersionFor(row.RecordTypeId);
         List<P11_Policy__mdt> policies=[SELECT DeveloperName,Priority__c,Version__c,ResponseMinutes__c,ResolutionMinutes__c,CalendarName__c,CalendarSnapshot__c FROM P11_Policy__mdt WHERE Version__c=:version AND Priority__c=:row.Priority];require(policies.size()==1,'Falta la política vigente de la prioridad.');P11_Policy__mdt policy=policies[0];
         require(policy.ResolutionMinutes__c>0&&policy.ResolutionMinutes__c==policy.ResolutionMinutes__c.setScale(0),'Duración de resolución no válida.');
         BusinessHours bh=readHours(policy.CalendarName__c,null);validateHours(bh,policy.CalendarSnapshot__c);String snapshot=calendarSnapshot(bh,policy.CalendarSnapshot__c);

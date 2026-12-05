@@ -43,6 +43,10 @@
         <members>P11_Policy.v2_High</members>
         <members>P11_Policy.v2_Medium</members>
         <members>P11_Policy.v2_Low</members>
+        <members>P11_Settings.P11_Validation</members>
+        <members>P11_Policy.validation_v3_High</members>
+        <members>P11_Policy.validation_v3_Medium</members>
+        <members>P11_Policy.validation_v3_Low</members>
         <name>CustomMetadata</name>
     </types>
     <types>
@@ -58,6 +62,7 @@
         <members>P11_Configure</members>
         <members>P11_Process</members>
         <members>P11_Inspect</members>
+        <members>P11_TrialCreate</members>
         <name>PermissionSet</name>
     </types>
     <types>
@@ -109,5 +114,8 @@
         <members>p11Flow</members>
         <name>LightningComponentBundle</name>
     </types>
+    <types><members>Case.P11_Validation</members><name>BusinessProcess</name></types>
+    <types><members>Case.P11_Validation</members><members>Case.P11_Operational</members><name>RecordType</name></types>
+    <types><members>P11_Escalation__c.P11_ControlledRecovery</members><name>ValidationRule</name></types>
     <version>66.0</version>
 </Package>

@@ -650,6 +650,7 @@
         <object>P11_ProcessingAttempt__c</object>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <recordTypeVisibilities><recordType>Case.P11_Operational</recordType><visible>true</visible></recordTypeVisibilities>
     <tabSettings>
         <tab>standard-Case</tab>
         <visibility>Visible</visibility>

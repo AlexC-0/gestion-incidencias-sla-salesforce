@@ -2,7 +2,11 @@
 
 Decisión vigente: utilizar exclusivamente la cuenta Salesforce Developer y su Dev Hub existentes. No se requieren nuevas cuentas Developer, nuevos Dev Hub, servicios ni licencias de pago. La recomendación anterior de alta independiente queda sustituida.
 
-## Revisión acotada de 2026-12-05
+## Estado vigente de capacidad
+
+La retirada exclusiva de p10-dev y el respaldo en dos copias ya quedaron completados en la base publicada 128efb0. P11 dispone de su organización propia vinculada, tres actores mínimos y cuatro de cinco licencias Salesforce usadas. No repetir retirada, aprovisionamiento ni selección de entorno. CAPACITY_DECISION y STATUS documentan el resultado; los apartados siguientes son el registro histórico anterior a esa operación y no describen un bloqueo actual.
+
+## Revisión histórica acotada de 2026-12-05
 
 | Recurso | Uso comprobado | Caducidad | Licencias Salesforce |
 | --- | --- | --- | --- |
@@ -44,6 +48,6 @@ npm run sf:inspect
 
 La creación exige cuota real y conserva cualquier intento pendiente para impedir duplicados. Después se comprobarán las licencias efectivas de la scratch org P11 antes de crear actores. Las licencias de otros entornos no se trasladan, ni se presuponen plazas nuevas en la cuenta Developer. El escenario de validación conserva dos agentes y un responsable cuando la capacidad comprobada lo permita; si no, se declarará la limitación sin presentar administración como prueba de permisos restringidos.
 
-## Actualización de entrega 4
+## Registro histórico de entrega 4
 
 Se verificó en lectura la procedencia exacta de p10-dev y se preparó el respaldo delimitado autorizado fuera de los repositorios. No se modifica la cuota simultánea con una exportación de lectura. El contenido, hashes, relaciones no recuperables y límites de restauración se registran en [CAPACITY_DECISION.md](CAPACITY_DECISION.md). La decisión de retirada sigue separada y pendiente.

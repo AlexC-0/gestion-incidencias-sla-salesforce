@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>P11 Validation v3 Low</label>
+    <protected>false</protected>
+    <values>
+        <field>Priority__c</field>
+        <value xsi:type="xsd:string" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">Low</value>
+    </values>
+    <values>
+        <field>Version__c</field>
+        <value xsi:type="xsd:string" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">validation_v3</value>
+    </values>
+    <values>
+        <field>CalendarName__c</field>
+        <value xsi:type="xsd:string" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">P11_Validation_v3</value>
+    </values>
+    <values>
+        <field>ResponseMinutes__c</field>
+        <value xsi:type="xsd:double" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">2</value>
+    </values>
+    <values>
+        <field>ResolutionMinutes__c</field>
+        <value xsi:type="xsd:double" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">10</value>
+    </values>
+    <values>
+        <field>CalendarSnapshot__c</field>
+        <value xsi:type="xsd:string" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">{"version":"P11_Validation_v3","timeZone":"Europe/Madrid","weekdays":[0,1,2,3,4,5,6],"start":"00:00","end":"23:59","holidays":[],"precision":"minute-floor","boundary":"effective &lt;= due"}</value>
+    </values>
+</CustomMetadata>

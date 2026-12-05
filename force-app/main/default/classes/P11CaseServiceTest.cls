@@ -152,4 +152,32 @@ private class P11CaseServiceTest {
             flow.requestKey='flow_invalid_reference';flow.accountId='invalid';Boolean rejected=false;try{P11CaseService.invoke(new List<P11CaseService.FlowCommand>{flow});}catch(P11CaseService.P11Exception ex){rejected=true;}System.assert(rejected);System.assertEquals(2,[SELECT COUNT() FROM P11_Evidence__c WHERE Case__c=:result.caseId]);
         }
     }
+    @IsTest static void recordTypePolicyIsIsolatedAndKeepsExistingRetryKeys() {
+        User a=actor('scope','P11_Agent',true);
+        insert new PermissionSetAssignment(AssigneeId=a.Id,PermissionSetId=[SELECT Id FROM PermissionSet WHERE Name='P11_TrialCreate'].Id);
+        Id typeId=[SELECT Id FROM RecordType WHERE SobjectType='Case' AND DeveloperName='P11_Validation'].Id;
+        System.runAs(a){
+            at(Datetime.newInstanceGmt(2026,12,5,20,30,0));P11CaseService.Command original=createCommand('scope_normal_01');P11CaseService.Result normal=P11CaseService.execute(original);
+            Id master=[SELECT Id FROM RecordType WHERE SobjectType='Case' AND DeveloperName='P11_Operational'].Id;
+            System.assertEquals('v2',((Map<String,Object>)JSON.deserializeUntyped(normal.policy)).get('Version__c'));
+            List<Case> rows=new List<Case>{new Case(RecordTypeId=master,Subject='P11 DEMO normal bulk',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_bulk_normal'),new Case(RecordTypeId=typeId,Subject='P11 DEMO horario bulk',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_bulk_trial')};insert rows;
+            Map<Id,Case> saved=new Map<Id,Case>([SELECT RecordTypeId,P11_PolicySnapshot__c,P11_ResponseDue__c FROM Case WHERE Id IN :rows]);
+            System.assertEquals('v2',((Map<String,Object>)JSON.deserializeUntyped(saved.get(rows[0].Id).P11_PolicySnapshot__c)).get('Version__c'));
+            System.assertEquals('validation_v3',((Map<String,Object>)JSON.deserializeUntyped(saved.get(rows[1].Id).P11_PolicySnapshot__c)).get('Version__c'));
+            System.assertEquals(Datetime.newInstanceGmt(2026,12,5,20,32,0),saved.get(rows[1].Id).P11_ResponseDue__c);
+            System.assertEquals(normal.caseId,P11CaseService.execute(original).caseId);
+            Boolean denied=false;try{update new Case(Id=normal.caseId,RecordTypeId=typeId);}catch(DmlException ex){denied=true;}System.assert(denied);System.assertEquals(1,[SELECT COUNT() FROM P11_Evidence__c WHERE Case__c=:normal.caseId]);
+        }
+    }
+    @IsTest static void reopenedTypedCaseUsesItsPublishedScopeWithoutRewritingHistory() {
+        User supervisor=actor('scopereopen','P11_Supervisor',true);insert new PermissionSetAssignment(AssigneeId=supervisor.Id,PermissionSetId=[SELECT Id FROM PermissionSet WHERE Name='P11_TrialCreate'].Id);
+        System.runAs(supervisor){
+            at(Datetime.newInstanceGmt(2026,12,5,20,30,0));Case row=new Case(RecordTypeId=[SELECT Id FROM RecordType WHERE SobjectType='Case' AND DeveloperName='P11_Validation'].Id,Subject='P11 DEMO reapertura de ámbito',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_reopen_case');insert row;
+            P11CaseService.Command reply=action('RESPOND',row.Id,1,'scope_reopen_reply');reply.content='Respuesta ficticia.';P11CaseService.execute(reply);P11CaseService.Command resolve=action('RESOLVE',row.Id,2,'scope_reopen_resolve');resolve.content='Resolución ficticia.';P11CaseService.execute(resolve);
+            P11_ResolutionCycle__c closed=[SELECT Id,PolicySnapshot__c,CalendarSnapshot__c,Due__c,ResolvedOriginal__c FROM P11_ResolutionCycle__c WHERE Case__c=:row.Id];
+            P11CaseService.Command reopen=action('REOPEN',row.Id,3,'scope_reopen_action');reopen.content='Nuevo ciclo del mismo ámbito publicado.';P11CaseService.execute(reopen);
+            P11_ResolutionCycle__c current=[SELECT PolicySnapshot__c FROM P11_ResolutionCycle__c WHERE Case__c=:row.Id AND Sequence__c=2];System.assertEquals('validation_v3',((Map<String,Object>)JSON.deserializeUntyped(current.PolicySnapshot__c)).get('Version__c'));
+            System.assertEquals(closed,[SELECT Id,PolicySnapshot__c,CalendarSnapshot__c,Due__c,ResolvedOriginal__c FROM P11_ResolutionCycle__c WHERE Id=:closed.Id]);System.assertEquals('v2',P11_Settings__mdt.getInstance('Active').PolicyVersion__c);
+        }
+    }
 }
