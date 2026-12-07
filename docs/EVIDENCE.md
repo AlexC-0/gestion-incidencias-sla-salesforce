@@ -1,6 +1,15 @@
 # Evidencia de las entregas
 
-## Consolidación final · 2026-12-05
+## Consolidación y aptitud para cierre · 2026-12-07
+
+La referencia pública 3a9dd13 contiene los ensayos del 2026-12-05. La auditoría por archivo reproduce la discrepancia de 14 finales CRLF/LF y demuestra contenido publicado equivalente; conserva un archivo LWC adicional. Los nuevos recibos de ámbito 3 inventarían 278 archivos con hashes canónicos/crudos: 81 comprobaciones locales y 56 Apex aprobadas, manifiesto Succeeded y fuentes coincidentes.
+
+Los 200 escalados Response de la cohorte original fueron producidos por Scheduled a las 09:05:11–09:05:23 UTC y confirmados por otro barrido a las 09:10:03–09:10:13. Cada trabajo completó 22 lotes, sin errores. Casos y hechos permanecen iguales. Tras el nuevo despliegue se reinstalaron doce franjas y se observaron barridos correctos a las 09:25 y 09:30 UTC.
+
+SOURCE_PROVENANCE, VOLUME_ACCEPTANCE y TECHNICAL_CLOSURE detallan correspondencia, procedencia y conclusión. La matriz tiene 18 criterios completos y readiness=ready-for-technical-closure, sin pendientes técnicos. Los registros históricos siguientes conservan sus propios contextos y fechas.
+
+
+## Registro histórico publicado: consolidación del 2026-12-05
 
 Los resultados operativos anteriores están publicados en 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8. Los apartados históricos que siguen describen sus respectivos estados de ejecución; no representan los pendientes actuales. Esta revisión añade 70 comprobaciones locales, 17 Apex/199 XML, estructura parcial de 203 XML, conversión y un manifiesto final Succeeded con 56 pruebas Apex de las cuatro clases. La huella exacta y los contextos de ensayo/restauración están en [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md).
 

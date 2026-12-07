@@ -1,6 +1,6 @@
 # Vencimientos, escalado y supervisión
 
-Estado: implementación de entrega 3 compilada y probada en P11; aceptación parcial, con escalados de volumen pendientes del vencimiento. La entrega 4 corrige la captura de procedencias. Se conserva el modelo y los avances de las entregas 1 y 2.
+Estado: entrega 3 compilada y probada en P11; volumen autónomo y confirmación posterior comprobados el 2026-12-07. La entrega 4 corrige la captura de procedencias. Se conserva el modelo y los avances de las entregas 1 y 2.
 
 ## Identidad y tiempo
 
@@ -82,12 +82,17 @@ El runner guarda intervalos cliente, respuestas, objetivos, versiones, escalados
 
 P11DeadlineTest prepara 16 escenarios, con reloj privado para fronteras, respuesta puntual/tardía antes y después de detectar, ciclos activos, pausas, reanudación, calendario conservado, presupuesto cero, ciclos antiguos/reapertura, repetición, reversión y recuperación, aislamiento de configuración fallida, permisos, protección, instalador y entrada Scheduled. El locator se contrasta con 200 casos. Un test distinto ejercita una transacción Batch con un subconjunto aislado privado; no simula que 200 casos atravesaron realmente veinte transacciones. Los barridos operativos de 22 lotes acreditan continuidad real; la producción de los 200 hechos sigue pendiente del vencimiento. Los tests usan un registro y nombres de trabajos aislados por el usuario ficticio de prueba, sin gestionar las franjas operativas existentes. Dependen del calendario nativo P11 y se ejecutaron correctamente dentro de las cuatro clases exigidas. La prueba Scheduled en test tampoco es demostración autónoma.
 
-Se comprobaron asociaciones reales de ambas versiones, publicación v2, compilación, Apex, acceso mínimo, API, interfaz y dos franjas autónomas con 22 lotes cada una. Continúan pendientes los 200 escalados tras su objetivo real. FINAL_ACCEPTANCE registra el solapamiento nativo de carreras y la incidencia/recuperación operativa de candidatos breves aislados. El detector no modifica ni sustituye el calculador BusinessHours.
+Se comprobaron asociaciones reales de ambas versiones, publicación v2, compilación, Apex, acceso mínimo, API, interfaz y dos franjas autónomas con 22 lotes cada una. Los 200 escalados tras su objetivo real y su confirmación programada están comprobados en VOLUME_ACCEPTANCE. FINAL_ACCEPTANCE registra el solapamiento nativo de carreras y la incidencia/recuperación operativa de candidatos breves aislados. El detector no modifica ni sustituye el calculador BusinessHours.
 
-## Observación real y captura pendiente
+## Registro previo y captura final
 
 La cohorte mantiene 200 casos High con objetivo de respuesta 2026-12-07 10:00 Europe/Madrid. Dos barridos finales programados, a las 19:40 y 19:45 UTC del 2026-12-05, completaron 22 transacciones cada uno sin errores. La cohorte conserva propietario, prioridad, versión y objetivo. Los barridos manuales anteriores están identificados como Manual y no acreditan autonomía.
 
 Los IDs Batch se persisten en formato de 18 caracteres. La lectura admite también referencias históricas de 15 mediante su representación canónica y conserva el dato original; exige el trabajo nativo exacto, su clase, propietario, estado, fechas y trigger. Una programación retirada cuya procedencia ya no pueda recuperarse no sustituye a otra válida.
 
 Después del minuto inclusivo del objetivo, observar una ejecución productora y otro barrido programado completo. Ejecutar capture-volume sin modificar fechas ni crear otra cohorte. La captura completa debe identificar todos los productores y separar la confirmación posterior. Hasta entonces, el escaneo autónomo y la continuidad están comprobados, la generación de 200 escalados no.
+
+
+## Captura final del 2026-12-07
+
+Productor Scheduled 09:05:11–09:05:23 UTC: 200 hechos de cohorte entre 202 totales, 219 candidatos y 22/22 lotes. Confirmación independiente 09:10:03–09:10:13 UTC: cero hechos nuevos y 22/22 lotes. Ambos sin errores. El grafo se archivó antes de reinstalar las franjas propias; hubo continuidad posterior a las 09:25 y 09:30 UTC. VOLUME_ACCEPTANCE detalla la evidencia y TECHNICAL_CLOSURE la conclusión de aptitud. Los párrafos anteriores conservan el procedimiento y observaciones de sus fases previas.

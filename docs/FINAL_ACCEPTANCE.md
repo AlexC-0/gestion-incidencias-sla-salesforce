@@ -1,12 +1,16 @@
-# Aceptación final observada · 2026-12-05
+# Aceptación final y registro de ensayos
 
-La base publicada es 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8. Sus 64 comprobaciones locales, 54 pruebas Apex y recorridos API/pantalla son resultados anteriores conservados. Los cambios posteriores de esta revisión permanecen sin staging, commit ni push. La V1 sigue abierta por la observación temporal de los 200 escalados comprometidos.
+Estado actual a 2026-12-07: V1 apta para cierre técnico. SOURCE_PROVENANCE resuelve la correspondencia histórica y VOLUME_ACCEPTANCE acredita los 200 escalados y la confirmación posterior. TECHNICAL_CLOSURE recoge el acta; STATUS y ACCEPTANCE son el estado y la matriz actuales.
+
+## Registro histórico de ensayos del 2026-12-05
+
+Los ensayos siguientes se publicaron en 3a9dd13 sobre la base 128efb0. Sus cifras y pendientes describen esa fecha; los dos pendientes posteriores ya se resolvieron el 2026-12-07. Se conservan sin atribuirlos al nuevo recibo ni presentarlos como cambios exclusivamente locales.
 
 ## Fuentes y destino
 
 Todos los ensayos usan exclusivamente la organización P11 vinculada y las tres identidades operativas mínimas existentes. No se recrearon organización, actores ni cohorte. El contraste nativo previo, v1, v2, Default y los respaldos ajenos se conservan. La ventana de proyectos permanece conectada sin abrir otra sesión de navegador.
 
-El despliegue A habilitó el fallo controlado y está conservado en .local/acceptance-final/deployment-stage-A.json, huella ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4. El despliegue final restaura la regla inactiva: .local/deploy-result.json, huella 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17, Succeeded, fuentes sin cambios, 56 pruebas Apex aprobadas en las cuatro clases exigidas. Ambos recibos corresponden al mismo destino verificado; no se atribuyen los ensayos previos a una única instalación posterior.
+El despliegue A habilitó el fallo controlado y está conservado en .local/acceptance-final/deployment-stage-A.json, huella ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4. El despliegue de esa fecha restauró la regla inactiva: .local/closing/original-deployment.json, huella 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17, Succeeded, fuentes sin cambios, 56 pruebas Apex aprobadas en las cuatro clases exigidas. Ambos recibos corresponden al mismo destino verificado; no se atribuyen los ensayos previos a una única instalación posterior.
 
 La regresión final del candidato aprobó 70 comprobaciones locales, sintaxis de 17 archivos Apex y 199 XML, estructura parcial de 203 XML y conversión del manifiesto. El control parcial de estructura no sustituye la compilación real. La huella operativa de ámbito 2 incluye código, metadatos, herramientas, tests y configuración; excluye solamente config/acceptance-plan.json, cuyo contenido documental tiene hash separado. Los recibos heredados se conservan sin reinterpretarlos con el nuevo ámbito. Una actualización únicamente documental de la matriz no requiere otro despliegue.
 

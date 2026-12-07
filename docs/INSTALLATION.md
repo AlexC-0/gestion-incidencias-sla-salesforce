@@ -131,4 +131,9 @@ Las peticiones REST que crean o actualizan casos deben incluir Sforce-Auto-Assig
 
 ## Continuación del entorno existente
 
-La base operativa está publicada en 128efb0. No repetir aprovisionamiento, selección nativa, actores ni prepare-volume para continuar su aceptación. FINAL_ACCEPTANCE documenta scripts/acceptance-runtime.cjs, planes privados y recursos temporales restaurables. La política aislada validation_v3 no altera Active=v2 ni calendarios publicados. Las doce franjas P11 se reinstalan después de cambios del manifiesto y se comprueba su continuidad. Actualizar solo documentación o la matriz de aceptación no exige otro despliegue; su hash documental se registra por separado de la huella operativa de ámbito 2.
+La base operativa y los ensayos finales están publicados hasta 3a9dd13. No repetir aprovisionamiento, selección nativa, actores ni prepare-volume para continuar su aceptación. FINAL_ACCEPTANCE documenta scripts/acceptance-runtime.cjs, planes privados y recursos temporales restaurables. La política aislada validation_v3 no altera Active=v2 ni calendarios publicados. Las doce franjas P11 se reinstalan después de cambios del manifiesto y se comprueba su continuidad. Actualizar solo documentación o la matriz de aceptación no exige otro despliegue; sus hashes documentales se registran por separado de la huella operativa. SOURCE_PROVENANCE detalla el ámbito 3, los inventarios por archivo y la auditoría de recibos históricos.
+
+
+## Correspondencia reproducible de fuentes
+
+SOURCE_PROVENANCE documenta la diferencia CRLF/LF comprobada entre 3a9dd13 y el recibo histórico, más el archivo local adicional conservado. Usar node scripts/source-audit.cjs con la referencia explícita para comparar contra el árbol actual, o indicar su copia privada original como tercer argumento. No modificar recibos anteriores para atribuirles la huella normalizada. Las nuevas regresiones y despliegues incluyen sourceSnapshot con ambos hashes por archivo y deben conservar fuentes estables hasta terminar.

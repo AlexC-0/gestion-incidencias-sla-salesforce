@@ -37,7 +37,7 @@ function main(){
    const provenance=require('./lib/processing-provenance.cjs').collectProvenance(read,scope,facts,latest.Id,page);
    verify();const run=provenance.runs.find(r=>r.Id===latest.Id),job=provenance.jobs.find(j=>j.Id===run?.JobId__c),cohort={...c,technicalUserId:b.technical.userId};
    save(stamp+'/volume.json',{schemaVersion:2,cohort,cases,facts,run,job,provenance});
-   const result=require('./lib/processing.cjs').assertBulkEvidence(cohort,cases,facts,run,job,provenance);save(stamp+'/result.json',result);
+   const result=require('./lib/processing.cjs').assertFinalVolumeEvidence(cohort,cases,facts,run,job,provenance);save(stamp+'/result.json',result);
    console.log('Procedencia programada de todos los escalados y barrido de confirmación comprobados por separado; no constituye aceptación integral.');
   } finally {save(stamp+'/provenance-pages.json',pages);}
  }

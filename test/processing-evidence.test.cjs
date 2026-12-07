@@ -27,3 +27,7 @@ test('un ScheduledApex terminado antes de la ejecución no acredita su origen',(
 
 test('una referencia histórica nativa de 15 caracteres enlaza con su trabajo real sin reescribir el recibo',()=>{const {canonicalId}=require('../scripts/lib/salesforce-id.cjs');a.equal(canonicalId('707AB00000cd6EF'),'707AB00000cd6EFYAY');const f=fixture(),raw='707000000000001';f[3].JobId__c=raw;f[4].Id=canonicalId(raw);a.equal(assertBulkEvidence(...f).cases,200);a.equal(f[3].JobId__c,raw);f[4].Id=canonicalId('707000000000002');a.throws(()=>assertBulkEvidence(...f));});
 test('la canonicalización conserva mayúsculas y rechaza referencias malformadas',()=>{const {canonicalId}=require('../scripts/lib/salesforce-id.cjs');a.notEqual(canonicalId('707AB00000cd6EF'),canonicalId('707ab00000cd6EF'));for(const bad of ['',null,'70700000000000',"707000000000001'"])a.throws(()=>canonicalId(bad));});
+
+const {assertFinalVolumeEvidence}=require('../scripts/lib/processing.cjs');
+test('la captura final exige confirmación programada posterior sin producir hechos de la cohorte',()=>{const r=assertFinalVolumeEvidence(...addConfirmation(fixture()));a.equal(r.finalVolumeVerified,true);a.equal(r.confirmation.cohortEscalationsProduced,0);});
+test('un productor correcto no acredita por sí solo el barrido posterior de confirmación',()=>{a.throws(()=>assertFinalVolumeEvidence(...fixture()),/confirmación/);});

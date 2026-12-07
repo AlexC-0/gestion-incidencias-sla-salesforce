@@ -93,3 +93,6 @@ Los campos de fórmula CurrentPriority y Exceeded muestran contexto de consulta;
 
 
 La selección por tipo de registro permite un ámbito publicado explícito sin otro motor: P11_Validation usa su registro de Settings y la versión validation_v3, mientras CREATE fija P11_Operational y Active=v2. Reapertura conserva ese ámbito y toma su política vigente; los ciclos anteriores son inmutables. FINAL_ACCEPTANCE documenta el ensayo y sus límites.
+
+
+La huella de fuentes usa el ámbito 3 documentado en SOURCE_PROVENANCE: normalización exclusiva de CRLF/LF, rutas POSIX ordenadas e inventario canónico/crudo. La comparación histórica acredita equivalencia de contenido de 3a9dd13 y los 272 archivos del recibo anterior, separando el archivo local adicional. Los nuevos recibos no reinterpretan los históricos. No cambian el servicio transaccional, los calendarios ni el calculador por esta corrección de herramientas.

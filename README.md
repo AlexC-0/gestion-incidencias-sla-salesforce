@@ -2,7 +2,7 @@
 
 Gestión de casos ficticios en Salesforce: creación, clasificación, encolado, toma, primera respuesta y ciclo de resolución con pausas, reanudaciones, reaperturas y cambio autorizado de prioridad, detección de vencimientos, escalado interno y supervisión.
 
-**Estado a 2026-12-05:** la validación anterior está publicada en 128efb0. Esta revisión añade pausa laborable positiva, recuperación operativa y concurrencia con trazas nativas; 70 comprobaciones locales y 56 pruebas Apex aprobadas. El manifiesto final está Succeeded y conserva v1/v2 y Default. La cohorte de 200 mantiene su objetivo del lunes 7 a las 10:00 Madrid; su generación autónoma y confirmación siguen pendientes. Véanse [aceptación final](docs/FINAL_ACCEPTANCE.md) y [estado](docs/STATUS.md). Los cambios posteriores a 128efb0 permanecen sin staging, commit ni push. La V1 sigue abierta.
+**Estado a 2026-12-07:** V1 apta para cierre técnico. Se resolvió la correspondencia de fuentes y se comprobaron los 200 escalados autónomos con confirmación programada posterior. El candidato conserva 81 comprobaciones locales y 56 pruebas Apex aprobadas, manifiesto Succeeded y doce franjas reinstaladas con continuidad observada. La base está publicada en 3a9dd13; solo la corrección y consolidación posteriores permanecen sin staging, commit ni push. Véanse [acta técnica](docs/TECHNICAL_CLOSURE.md), [matriz](docs/ACCEPTANCE.md) y [correspondencia de fuentes](docs/SOURCE_PROVENANCE.md).
 
 ## Recorrido implementado
 

@@ -47,5 +47,12 @@
 - Mantener Active=v2 y la selección explícita P11_Operational en CREATE. P11_Validation limita la política breve a sus casos ficticios; no reasignar tipos ni recalcular historia.
 - P11_ControlledRecovery debe permanecer inactiva tras el ensayo. Conservar sus incidencias reales y recuperación enlazada; retirar solo la asignación temporal registrada P11_TrialCreate y finalizar únicamente las trazas propias.
 - Acreditar solapamiento con logs nativos completos y solicitudes correlacionadas; conservar hashes, actor, zona y márgenes de precisión. No añadir esperas artificiales en servidor.
-- La matriz documental usa estados comprobado, limitado, pendiente de observación o fallido corregido con evidencia y contexto. La huella operativa excluye únicamente config/acceptance-plan.json y conserva su hash documental separado.
+- La matriz documental usa estados comprobado, limitado, pendiente de observación o fallido corregido con evidencia y contexto. Excluye únicamente config/acceptance-plan.json del agregado operativo y conserva sus hashes documentales separados.
 - La cohorte existente vence el 2026-12-07 a las 10:00 Europe/Madrid; primer minuto tardío 10:01. Exigir productores Scheduled completos y confirmación posterior para aceptar volumen; no adelantar fechas ni sustituir productores por barridos manuales.
+
+
+- La referencia de partida publicada para el cierre es 3a9dd13. Conservar recibos y fuentes originales; la auditoría histórica de ámbito 2 reconstruye sus bytes sin sustituir sus hashes.
+- La huella de ámbito 3 ordena rutas POSIX y normaliza únicamente CRLF a LF en UTF-8 válido sin NUL. Conserva BOM, espacios, Unicode, CR aislado y bytes binarios. Registrar inventario canónico/crudo por archivo y comprobar estabilidad durante pruebas y despliegue.
+- Incluir archivos adicionales dentro del ámbito, incluido lwc/jsconfig.json. No eliminar ni ignorar archivos para forzar correspondencia.
+- La captura final de volumen exige un barrido Scheduled posterior a todos los productores que no produzca hechos de la cohorte. Archivar el grafo nativo antes de detener franjas propias por un despliegue.
+- readiness=ready-for-technical-closure exige todos los criterios comprobados o corregidos, con evidencia y sin pendientes. El reporte conserva accepted=false y V1 abierta; el acta expresa aptitud técnica sin publicar ni ejecutar un cierre automático.

@@ -27,20 +27,20 @@ La matriz vigente de 18 criterios está en [ACCEPTANCE.md](ACCEPTANCE.md). [STAT
 
 | Entrega | Alcance conservado | Comprobación actual | Pendiente |
 | --- | --- | --- | --- |
-| 1 | Creación válida/inválida, cuenta/contacto, clasificación, colas, toma, primera respuesta y fechas | Apex, cuatro categorías API, repetición y Flow con agente mínimo | Sin pendiente específico; volumen compartido abierto |
-| 2 | Resolución, explicación, pausas, consumo, presupuesto cero, reapertura, prioridad, reasignación e historia transaccional | Apex, API/pantalla con tres actores; pausa positiva y cierres tardíos aislados; v2 e historia | Sin pendiente específico; restauración comprobada |
-| 3 | Vencimientos, escalado único por respuesta/ciclo, lotes, recuperación, programación y supervisión | Apex, franjas autónomas, fallo real de candidato, recuperación y solapamiento nativo de seis familias | 200 hechos autónomos y confirmación tras vencimiento |
-| 4 | Matriz, regresión con huella, recibos exactos y procedencia productor/confirmación | 70 locales; 56 Apex; compilación, API, pantalla y trazas nativas | Aceptación integral; V1 abierta |
+| 1 | Creación válida/inválida, cuenta/contacto, clasificación, colas, toma, primera respuesta y fechas | Apex, cuatro categorías API, repetición y Flow con agente mínimo | Ninguno |
+| 2 | Resolución, explicación, pausas, consumo, presupuesto cero, reapertura, prioridad, reasignación e historia transaccional | Apex, API/pantalla con tres actores; pausa positiva y cierres tardíos aislados; v2 e historia | Ninguno |
+| 3 | Vencimientos, escalado único por respuesta/ciclo, lotes, recuperación, programación y supervisión | Apex, franjas autónomas, fallo real de candidato, recuperación y solapamiento nativo de seis familias | Ninguno; 200 hechos y confirmación comprobados |
+| 4 | Matriz, regresión con huella, recibos exactos y procedencia productor/confirmación | 81 locales; 56 Apex; fuentes coincidentes, API, pantalla y trazas nativas | Ninguno; apta para cierre técnico |
 
 El desarrollo local puede continuar mientras se completan validaciones de entregas anteriores. La aceptación exige pruebas reales adecuadas al criterio; análisis sintáctico, fixtures o llamadas manuales no sustituyen interfaz, concurrencia ni autonomía.
 
-La siguiente captura de volumen requiere esperar el objetivo real del lunes 7 de diciembre a las 10:00 Madrid, completar su minuto inclusivo y observar generación autónoma y otro barrido programado de confirmación. La cohorte y sus objetivos se conservan. No crear otra cohorte ni alterar relojes o hechos para superar la espera.
+La captura del 2026-12-07 comprobó 200 escalados autónomos y un barrido programado posterior de confirmación, después del objetivo real y sin alterar casos. VOLUME_ACCEPTANCE conserva ambos grafos separados. No crear otra cohorte ni adelantar fechas para repetir evidencias.
 
 La preservación y retirada específica de capacidad ya se completaron según CAPACITY_DECISION. Las dos copias y evidencias P10 permanecen separadas; no se autoriza otra retirada.
 
 ## Exclusiones
 
-Quedan fuera de alcance uso productivo, comunicaciones reales, garantías, devoluciones, reparaciones, portales, IA, integraciones y facturación. No hay aceptación final de V1.
+Quedan fuera de alcance uso productivo, comunicaciones reales, garantías, devoluciones, reparaciones, portales, IA, integraciones y facturación. La aceptación técnica del alcance comprometido está documentada en TECHNICAL_CLOSURE; no acredita uso productivo.
 
 
 La versión aislada validation_v3 usa un tipo de registro explícito y un calendario de siete días 00:00–23:59, exclusivamente para tres casos ficticios del ensayo final. No cambia los compromisos de v1/v2 ni el de la cohorte. FINAL_ACCEPTANCE registra los resultados y la restauración.

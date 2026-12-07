@@ -314,6 +314,11 @@
             "category": "apex",
             "reference": ".local/deploy-result.json",
             "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/final-verification.json",
+            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
         "remaining": []
@@ -355,6 +360,11 @@
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
             "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/final-verification.json",
+            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
         "remaining": []
@@ -370,10 +380,10 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "API, lote y repetición",
-      "acceptance": "executed-limited",
+      "acceptance": "executed-verified",
       "verification": {
-        "state": "executed-limited",
-        "result": "Hechos operativos de respuesta y resolución en dos casos breves, repetición sin duplicados y hechos tardíos conservados; la cohorte de 200 aún no vence.",
+        "state": "executed-verified",
+        "result": "Hechos únicos de respuesta y resolución en ensayos operativos; además 200 escalados Response autónomos confirmados sin duplicados. Incumplimientos, fechas y ciclos históricos conservados.",
         "evidence": [
           {
             "category": "apex",
@@ -389,11 +399,19 @@
             "category": "native",
             "reference": ".local/acceptance-final/recovery-result.json",
             "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/volume-capture/volume.json",
+            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/volume-capture/result.json",
+            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           }
         ],
-        "remaining": [
-          "Observar 200 escalados Response únicos de la cohorte existente después de 2026-12-07 10:01 Europe/Madrid: productor Scheduled completo y otro barrido programado posterior de confirmación, sin alterar objetivos ni campos originales; ejecutar sf:processor -- capture-volume."
-        ]
+        "remaining": []
       }
     },
     {
@@ -434,6 +452,11 @@
             "category": "permissions",
             "reference": ".local/acceptance-final/final-verification.json",
             "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/final-verification.json",
+            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
         "remaining": []
@@ -565,7 +588,7 @@
       "acceptance": "executed-verified",
       "verification": {
         "state": "executed-verified",
-        "result": "Manifiesto explícito del mismo P11 con 56 Apex, 70 locales, exactitud de fuentes y procedencia; actores existentes conservados, cuatro de cinco licencias. No se recrea otro destino.",
+        "result": "Correspondencia histórica demostrada, ámbito 3 portable y 278 archivos inventariados. Nuevo manifiesto Succeeded, 56 Apex y 81 locales; mismo destino y actores, cuatro de cinco licencias; continuidad reinstalada.",
         "evidence": [
           {
             "category": "compilation",
@@ -586,6 +609,16 @@
             "category": "permissions",
             "reference": ".local/acceptance/minimum-actors-final.json",
             "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/final-verification.json",
+            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
+          },
+          {
+            "category": "sources",
+            "reference": ".local/closing/source-audit.json",
+            "context": "Comparación por archivo de 3a9dd13 y copia privada original: 14 diferencias CRLF/LF, sin diferencias de contenido publicado; archivo local adicional conservado."
           }
         ],
         "remaining": []
@@ -601,10 +634,10 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "Conservar cohorte; tras el vencimiento y dos barridos programados completos ejecutar npm run sf:processor -- capture-volume",
-      "acceptance": "pending-observation",
+      "acceptance": "executed-verified",
       "verification": {
-        "state": "pending-observation",
-        "result": "Cohorte original de 200 y objetivos iguales; barridos de 22 lotes correctos ya observados, pero cero escalados de cohorte antes del vencimiento.",
+        "state": "executed-verified",
+        "result": "200 hechos Response únicos de la cohorte original. Productor Scheduled 09:05:11–09:05:23 UTC y confirmación distinta 09:10:03–09:10:13 UTC, 22/22 lotes cada uno, sin errores; objetivos, propietarios, prioridades y versiones conservados.",
         "evidence": [
           {
             "category": "native",
@@ -620,11 +653,19 @@
             "category": "api",
             "reference": ".local/acceptance/scheduler-scan-result.json",
             "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/volume-capture/volume.json",
+            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/volume-capture/result.json",
+            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           }
         ],
-        "remaining": [
-          "Observar 200 escalados Response únicos de la cohorte existente después de 2026-12-07 10:01 Europe/Madrid: productor Scheduled completo y otro barrido programado posterior de confirmación, sin alterar objetivos ni campos originales; ejecutar sf:processor -- capture-volume."
-        ]
+        "remaining": []
       }
     },
     {
@@ -638,10 +679,10 @@
         "force-app/main/default/classes/P11DeadlineTest.cls"
       ],
       "procedure": "Instalar dos veces y capturar varias franjas nativas",
-      "acceptance": "executed-limited",
+      "acceptance": "executed-verified",
       "verification": {
-        "state": "executed-limited",
-        "result": "Doce franjas reinstaladas; parcial y recuperación Scheduled reales, 22/22 lotes y grafo nativo. Los productores breves no sustituyen productores/confirmación de los 200.",
+        "state": "executed-verified",
+        "result": "Productor y confirmación Scheduled acreditados con grafo nativo; doce franjas reinstaladas y barridos correctos posteriores a las 09:25 y 09:30 UTC, sin sustituir productores históricos.",
         "evidence": [
           {
             "category": "api",
@@ -662,11 +703,24 @@
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
             "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/volume-capture/volume.json",
+            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/volume-capture/result.json",
+            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+          },
+          {
+            "category": "native",
+            "reference": ".local/closing/final-verification.json",
+            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
-        "remaining": [
-          "Observar 200 escalados Response únicos de la cohorte existente después de 2026-12-07 10:01 Europe/Madrid: productor Scheduled completo y otro barrido programado posterior de confirmación, sin alterar objetivos ni campos originales; ejecutar sf:processor -- capture-volume."
-        ]
+        "remaining": []
       }
     },
     {
@@ -698,5 +752,7 @@
         "remaining": []
       }
     }
-  ]
+  ],
+  "readiness": "ready-for-technical-closure",
+  "readinessCheckedAt": "2026-12-07T09:32:12.111Z"
 }
