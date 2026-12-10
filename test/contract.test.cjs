@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 test('la creación inicia objetivos en servidor y enruta también DML/API',()=>{
  const p='force-app/main/default/classes/P11CaseService.cls';
- assert.ok(fs.existsSync(p),'Falta el servicio transaccional P11');
+ assert.ok(fs.existsSync(p),'Falta el servicio transaccional');
  const s=fs.readFileSync(p,'utf8');
  assert.match(s,/BusinessHours\.addGmt/);
  assert.match(s,/FOR UPDATE/);

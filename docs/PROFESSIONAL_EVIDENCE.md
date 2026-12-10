@@ -1,4 +1,4 @@
-# Ficha de evidencia profesional · P11
+# Ficha de evidencia profesional
 
 **Proyecto:** gestión de incidencias y compromisos de atención en Salesforce. **Hito:** V1 técnicamente apta para cierre a 2026-12-07. **Ámbito:** entorno propio de validación, datos ficticios y cuenta/Dev Hub existentes.
 
@@ -25,3 +25,5 @@ Autorización y acceso en servidor; bloqueo y versiones; reintentos idempotentes
 [Acta técnica](TECHNICAL_CLOSURE.md), [matriz de aceptación](ACCEPTANCE.md), [correspondencia de fuentes](SOURCE_PROVENANCE.md) y [volumen autónomo](VOLUME_ACCEPTANCE.md) vinculan hechos, contexto y resultados. Los identificadores, datos, sesiones y salidas íntegras permanecen privados.
 
 No se acredita un servicio productivo, comunicaciones reales, carga ilimitada, latencia garantizada, interrupción Batch, capacidad agotada ni el instante exacto de adquisición de un bloqueo. Los seis contrastes nativos justifican una decisión para las reglas ensayadas, sin generalizar limitaciones de plataforma. No hay infraestructura externa ni un segundo calculador por compromiso.
+
+La ficha conserva resultados históricos del 7 de diciembre publicados en 9219348745f6861cf945c6c0ea424e2e8bca293e. La revisión local del 10 de diciembre tiene fuentes y recibos propios; no vuelve a acreditar Apex, interfaz ni autonomía. Véase [LOCAL_REVIEW.md](LOCAL_REVIEW.md).

@@ -3,7 +3,7 @@
     <fullName>Case__c</fullName>
     <label>Caso</label>
     <referenceTo>Case</referenceTo>
-    <relationshipLabel>Evidencias P11</relationshipLabel>
+    <relationshipLabel>Evidencias</relationshipLabel>
     <relationshipName>P11_Evidence</relationshipName>
     <reparentableMasterDetail>false</reparentableMasterDetail>
     <type>MasterDetail</type>

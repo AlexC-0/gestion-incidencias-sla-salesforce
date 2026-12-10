@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Lectura técnica de datos y evidencias P11. No concede actuación operativa ni escrituras.</description>
+    <description>Lectura técnica de datos y evidencias de atención. No concede actuación operativa ni escrituras.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>Case.P11_ActiveCycle__c</field>
@@ -507,7 +507,7 @@
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>P11 Inspección técnica</label>
+    <label>Inspección técnica</label>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>

@@ -1,12 +1,12 @@
 # Arquitectura y capacidades
 
-Fecha de revisión: 2026-12-05. Estado de decisión: contraste nativo ejecutado en el destino P11 propio; BusinessHours elegido como fuente única de objetivos por la diferencia de precisión observada en la pausa nativa. La aceptación del recorrido operativo se registra separadamente.
+Fecha de revisión: 2026-12-05. Estado de decisión: contraste nativo ejecutado en el destino de atención propio; BusinessHours elegido como fuente única de objetivos por la diferencia de precisión observada en la pausa nativa. La aceptación del recorrido operativo se registra separadamente.
 
 ## Base nativa y complemento
 
 Case conserva el caso comercial de atención. Group y GroupMember implementan colas y pertenencia directa. BusinessHours y Holiday definen jornada y exclusiones. Las listas y los Flows de pantalla son el acceso principal; las páginas de aplicación colocan los Flows en la navegación.
 
-Apex implementa autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours, detección por lotes y registro atómico de hechos. Un LWC mínimo aloja lightning-flow y limita la selección a los tres recorridos P11. No calcula objetivos, no llama a otro servicio de escritura y no añade integraciones ni trabajos por caso. P11_ResolutionCycle__c conserva los ciclos y P11_Evidence__c las transiciones inmutables.
+Apex implementa autorización y acceso, integridad de escrituras, bloqueo del caso, comparación de versiones, idempotencia, cálculo con BusinessHours, detección por lotes y registro atómico de hechos. Un LWC mínimo aloja lightning-flow y limita la selección a los tres recorridos operativos. No calcula objetivos, no llama a otro servicio de escritura y no añade integraciones ni trabajos por caso. P11_ResolutionCycle__c conserva los ciclos y P11_Evidence__c las transiciones inmutables.
 
 La clasificación se realiza en el trigger before insert, común a Flow, REST operativo y creación nativa Case. No depende de activar assignmentRuleHeader ni de marcar una casilla de pantalla. Se sobrescribe el propietario entrante con la cola de la categoría; General es el respaldo explícito. No se crean reglas de asignación competidoras.
 
@@ -14,9 +14,9 @@ La clasificación se realiza en el trigger before insert, común a Flow, REST op
 
 La documentación confirma APIs de procesos, hitos y horas laborables. Esto no acredita disponibilidad, licencias o comportamiento en un entorno concreto.
 
-La carpeta native-probe contiene un proceso mínimo con dos hitos y un manifiesto propio. scripts/native-probe.cjs lo copia a .local/native-probe y lo despliega únicamente después de verificar la procedencia P11. Crea o recupera un Account, Entitlement y Case ficticios, y consulta los dos CaseMilestone producidos. Debe ejecutarse antes de instalar los triggers operativos. Su repetición no elimina los recursos de prueba.
+La carpeta native-probe contiene un proceso mínimo con dos hitos y un manifiesto propio. scripts/native-probe.cjs lo copia a .local/native-probe y lo despliega únicamente después de verificar la procedencia del entorno vinculado. Crea o recupera un Account, Entitlement y Case ficticios, y consulta los dos CaseMilestone producidos. Debe ejecutarse antes de instalar los triggers operativos. Su repetición no elimina los recursos de prueba.
 
-Contraste real del 2026-12-05 en la organización P11 vinculada, antes de instalar los triggers operativos:
+Contraste real del 2026-12-05 en la organización de atención vinculada, antes de instalar los triggers operativos:
 
 | Regla | Resultado observado |
 | --- | --- |
@@ -43,9 +43,9 @@ El hecho de primera respuesta conserva fecha original, fecha efectiva, actor, co
 
 ## Integridad, autorización y concurrencia
 
-P11_Agent permite crear, consultar el ámbito autorizado, tomar desde una cola propia y responder casos propios. P11_Supervisor permite además consultar el equipo y reasignar, con motivo, a colas P11 o agentes activos con permiso y pertenencia P11. P11_Configure concede identificación funcional de configuración y lectura de Setup; la publicación de metadatos utiliza el proceso técnico de despliegue. Este permiso no concede operaciones ni edición general.
+P11_Agent permite crear, consultar el ámbito autorizado, tomar desde una cola propia y responder casos propios. P11_Supervisor permite además consultar el equipo y reasignar, con motivo, a colas de atención o agentes activos con permiso y pertenencia a sus colas. P11_Configure concede identificación funcional de configuración y lectura de Setup; la publicación de metadatos utiliza el proceso técnico de despliegue. Este permiso no concede operaciones ni edición general.
 
-El acceso efectivo depende también de CRUD, FLS y sharing. Los campos estándar consultados tienen concesiones explícitas en los permission sets y una prueba Apex recorre el contrato de consulta desde los perfiles mínimos. La validación local de XML no demuestra que esas concesiones sean desplegables o efectivas en P11. Case tiene modelo privado. La consulta del servicio ejecuta with sharing y comprueba los campos pertinentes. Solo se admite pertenencia directa a las colas; los grupos anidados no se interpretan como membresía operativa.
+El acceso efectivo depende también de CRUD, FLS y sharing. Los campos estándar consultados tienen concesiones explícitas en los permission sets y una prueba Apex recorre el contrato de consulta desde los perfiles mínimos. La validación local de XML no demuestra que esas concesiones sean desplegables o efectivas en Salesforce. Case tiene modelo privado. La consulta del servicio ejecuta with sharing y comprueba los campos pertinentes. Solo se admite pertenencia directa a las colas; los grupos anidados no se interpretan como membresía operativa.
 
 Cada comando de cambio bloquea Case con FOR UPDATE y después el ciclo vigente con FOR UPDATE, revalida ámbito y estado y compara la versión observada. Una versión obsoleta produce un conflicto con indicación de actualizar. Las solicitudes se identifican con la combinación de actor y clave y una huella del contenido. Una clave reutilizada con otra intención se rechaza; una repetición exacta devuelve el estado actual sin repetir el hecho.
 
@@ -61,9 +61,9 @@ Los permisos administrativos técnicos de la plataforma permiten cambiar metadat
 
 ## Continuidad
 
-La entrega 2 está implementada, compilada y probada en P11: resolución, pausas, reanudación, reapertura y cambio autorizado de prioridad. [RESOLUTION.md](RESOLUTION.md) define estado, consumo, frontera, conservación y transacción. Su aceptación se desglosa en ACCEPTANCE; la capacidad local de desarrollo no depende de haber aceptado la entrega 1. Los ciclos resueltos no se actualizan: cada reapertura crea otro registro y conserva primera respuesta e historial.
+El ciclo de resolución está implementado, compilado y probado en el entorno vinculado: resolución, pausas, reanudación, reapertura y cambio autorizado de prioridad. [RESOLUTION.md](RESOLUTION.md) define estado, consumo, frontera, conservación y transacción. Su aceptación se desglosa en ACCEPTANCE; la capacidad local de desarrollo no depende de haber aceptado el alta y la primera respuesta. Los ciclos resueltos no se actualizan: cada reapertura crea otro registro y conserva primera respuesta e historial.
 
-El candidato de la entrega 3 incorpora P11DeadlineProcessor, P11DeadlineBatch y P11DeadlineSchedule. El barrido recorre ciclos P11 mediante QueryLocator sin límite global, revalida bajo Case → ciclo y registra P11_Escalation__c sin modificar el agregado operativo. La identidad única distingue primera respuesta original y resolución por ciclo. P11_ProcessingRun__c, P11_ProcessingAttempt__c y P11_Processor__c conservan ejecución, recuperación y procedencia de la programación. Doce trabajos horarios persiguen una cadencia conjunta de cinco minutos; la instalación es idempotente y se limita a IDs propios revalidados. [DEADLINES.md](DEADLINES.md) detalla transacciones, permisos, fallos, supervisión y límites. No hay demostración autónoma ni compilación real todavía.
+El candidato de vencimientos y supervisión incorpora P11DeadlineProcessor, P11DeadlineBatch y P11DeadlineSchedule. El barrido recorre ciclos de atención mediante QueryLocator sin límite global, revalida bajo Case → ciclo y registra P11_Escalation__c sin modificar el agregado operativo. La identidad única distingue primera respuesta original y resolución por ciclo. P11_ProcessingRun__c, P11_ProcessingAttempt__c y P11_Processor__c conservan ejecución, recuperación y procedencia de la programación. Doce trabajos horarios persiguen una cadencia conjunta de cinco minutos; la instalación es idempotente y se limita a IDs propios revalidados. [DEADLINES.md](DEADLINES.md) detalla transacciones, permisos, fallos, supervisión y límites. La compilación histórica y la demostración autónoma constan separadamente en STATUS.
 
 ## Recursos existentes
 
@@ -85,7 +85,7 @@ Los recibos nuevos de despliegue incluyen orgId, project y huella de fuentes ant
 
 ## Contraste de instalación y presentación
 
-La instalación real corrigió dependencias y restricciones de Metadata API sin retirar guardas ni clases de prueba. Los perfiles mínimos requieren LightningExperienceUser. La jerarquía nativa P11 permite la actuación del responsable con sharing; no se añadió un escritor sin sharing. P11_Inspect separa lectura técnica de Configure y Process.
+La instalación real corrigió dependencias y restricciones de Metadata API sin retirar guardas ni clases de prueba. Los perfiles mínimos requieren LightningExperienceUser. La jerarquía nativa de atención permite la actuación del responsable con sharing; no se añadió un escritor sin sharing. P11_Inspect separa lectura técnica de Configure y Process.
 
 La entrada Flow adapta referencias vacías y conserva el servicio transaccional único; las instantáneas completas siguen almacenadas y el API mantiene su contrato. El alojamiento directo anterior no renderizó contenido en estas páginas; se comprobó el componente público lightning-flow integrado en la aplicación. Esta observación del destino no se presenta como una limitación general de Salesforce.
 

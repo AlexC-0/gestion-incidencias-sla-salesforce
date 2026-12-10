@@ -1,58 +1,43 @@
-# Instrucciones del proyecto P11
+# Instrucciones del repositorio de gestión de incidencias
 
-- Este repositorio corresponde exclusivamente a P11. No reutilizar organizaciones, datos ni actores de proyectos anteriores.
-- Leer docs/INSTALLATION.md y verificar el vínculo privado en .local/environment.json contra Organization, User y ScratchOrgInfo antes de mutar Salesforce.
-- Usar destinos explícitos. No cambiar valores predeterminados ni reasignar alias.
-- No ejecutar staging, commits, push, releases, pull requests ni crear remotos.
-- Desplegar únicamente manifest/package.xml; la prueba nativa previa usa su manifiesto aislado generado en .local/native-probe.
-- Conservar evidencias y resultados privados en .local; nunca versionar credenciales, sesiones o identificadores privados.
+- Trabajar exclusivamente en este repositorio. Conservar organización, actores, cohorte, entornos vecinos y trabajo local existente.
+- Leer docs/INSTALLATION.md antes de operar. Antes de mutar Salesforce, contrastar .local/environment.json contra Organization, User, ScratchOrgInfo y la identidad real de cada sesión. El valor técnico project=P11 y los nombres API existentes forman parte del vínculo; no renombrarlos.
+- Usar destinos explícitos; no modificar valores predeterminados ni reasignar alias. Usar solo la cuenta Developer y Dev Hub existentes, sin cuentas, servicios ni licencias nuevas de pago.
+- No ejecutar staging, commits, push, releases, pull requests ni crear remotos. La revisión local del 2026-12-10 no accede a organizaciones ni despliega.
+- Desplegar únicamente manifest/package.xml. La sonda nativa previa usa su manifiesto aislado generado en .local/native-probe, antes de instalar el servicio operativo.
+- Conservar evidencias y resultados privados en .local. Nunca versionar credenciales, sesiones, identificadores privados ni datos de otros entornos.
+- Usar nombres funcionales en pantallas, prosa, ejemplos y salidas nuevas. Conservar nombres API, relaciones, referencias, permisos efectivos, literales oficiales, licencias y créditos. Las excepciones de compatibilidad e historia están en docs/LOCAL_REVIEW.md.
 - Usar datos ficticios. La primera respuesta es simulada y no envía comunicaciones.
-- Mantener autorizaciones, acceso a registros y campos, bloqueo Case, versión observada e idempotencia en cada escritura.
-- No permitir edición directa de objetivos, hechos, propietarios ni historial para eludir los comandos.
-- Conservar política y calendario aplicados como instantáneas inmutables. Publicar nuevas versiones sin sustituir las anteriores.
-- BusinessHours es la fuente única de objetivos elegida tras el contraste real de precisión de pausa nativa. Mantener los seis resultados y sus evidencias; no activar dos calculadores sobre un compromiso.
-- Exigir resultados nativos completos del mismo destino y estado final Succeeded antes de registrar una instalación.
-- Verificar la identidad real de sesión y todos los campos consultados con perfiles de acceso mínimo.
-- Desarrollar localmente las entregas 2, 3 y la preparación de aceptación aunque las anteriores sigan pendientes de validación en plataforma. Exigir pruebas reales para aceptar funcionalidades y cerrar la V1.
-- Utilizar solo la cuenta Developer y Dev Hub existentes. No solicitar nuevas cuentas, Dev Hub, servicios o licencias de pago.
-- No retirar, desactivar ni sobrescribir entornos anteriores; cualquier retirada requiere propuesta, respaldo verificado con límites y autorización específica sobre el recurso exacto. La autorización vigente de retirada se limita a p10-dev y a sus condiciones documentadas.
-- Bloquear primero Case y después el ciclo. Mantener estado, ciclo y evidencia en la misma transacción; los ciclos resueltos no se reescriben.
-- No declarar verificados Entitlements, Milestones, Apex, carreras o interfaz sin ejecución real en P11.
-- Si Playwright está conectado, conservar exclusivamente su ventana de proyectos y pestaña actual. No lanzar Chrome desde CLI, crear conexiones o ventanas adicionales ni utilizar la ventana de formación. Identificar la ventana existente antes de actuar.
-- Verificación local: npm test, npm run verify y npm run convert. Apex solo en el destino P11 verificado.
-- Documentar verificaciones locales, conversión, despliegue, Apex e interfaz por separado en docs/STATUS.md.
-- Redacción técnica neutral, sin firmas, atribuciones de elaboración ni relatos internos.
-
-- Está autorizada exclusivamente la retirada de p10-dev cuando siga siendo necesaria y tras revalidar identidad, contenido, integridad y dos copias privadas del respaldo. Conservar p10-validation, p09-validation, repositorios y evidencias. No repetir una retirada completada ni solicitar de nuevo esa misma aprobación si se cumplen las condiciones.
-- Comprobar cuota e intentos pendientes antes de crear P11. Usar una plaza libre si ya existe; no retirar otro entorno si la operación autorizada no libera capacidad.
-- Registrar escalados únicos separados por primera respuesta original y ciclo de resolución; nunca reescribir ciclos resueltos para detectar incumplimientos.
-- Conservar la precisión de minuto y frontera inclusiva. Comparar Due__c del ciclo; excluir pausas del vencimiento por tiempo.
-- El procesador técnico exige P11_Process y cuenta vinculada. Instalar, detener o lanzar manualmente requiere también P11_Configure; gestionar solo trabajos registrados P11.
-- Distinguir origen Manual y Scheduled. No presentar test, encolado o petición manual como demostración autónoma. Observar estado asíncrono, fallos y continuidad real antes de aceptar.
-- Mantener la detección separada del scheduler y del calculador. QueryLocator sin límite global, revalidación Case → ciclo, recuperación por candidato y hechos inmutables.
-- Mantener supervisión con sharing, campos autorizados y ámbito operativo. Sin ejecución o con fallo no equivale a sistema al día.
-
-- Capturar procedencia por los IDs realmente referenciados por hechos, sin límites de últimas ejecuciones. Separar productor y barrido de confirmación; un Id de trigger no es por sí solo evidencia.
-- Vincular cada recibo de despliegue a project P11, orgId, huella de fuentes y ausencia de cambios durante la operación. Conservar recibos heredados sin aceptarlos para otras fuentes.
-- Mantener la matriz config/acceptance-plan.json y docs/ACCEPTANCE.md; diferenciar preparación de aceptación. El ejecutor local no despliega ni cierra V1.
-- La preparación autorizada de respaldo de p10-dev es exclusivamente de lectura y se almacena fuera de P11; no importar sus datos, identidades o configuración a este proyecto.
-
-- Preservar políticas v1 y v2 publicadas y sus calendarios/festivos independientes. La v2 añade el festivo ficticio 2027-01-07; no cambiar componentes v1 ni Default.
-- Los tests con SeeAllData aíslan únicamente sus fixtures al consultar calendarios nativos. Los filtros privados de prueba no son entradas operativas ni eluden sharing o USER_MODE.
-- Mantener la conversión de referencias vacías en la entrada Flow; el API conserva identificadores tipados. La presentación legible no sustituye las instantáneas históricas.
-- Usar lightning-flow para alojar los recorridos; no añadir otro calculador ni persistencia en la capa de presentación.
-
-
-- La retirada exclusiva de p10-dev ya está completada. No repetirla ni retirar otros recursos. Conservar organización, actores y cohorte P11 existentes.
-- Mantener Active=v2 y la selección explícita P11_Operational en CREATE. P11_Validation limita la política breve a sus casos ficticios; no reasignar tipos ni recalcular historia.
-- P11_ControlledRecovery debe permanecer inactiva tras el ensayo. Conservar sus incidencias reales y recuperación enlazada; retirar solo la asignación temporal registrada P11_TrialCreate y finalizar únicamente las trazas propias.
-- Acreditar solapamiento con logs nativos completos y solicitudes correlacionadas; conservar hashes, actor, zona y márgenes de precisión. No añadir esperas artificiales en servidor.
-- La matriz documental usa estados comprobado, limitado, pendiente de observación o fallido corregido con evidencia y contexto. Excluye únicamente config/acceptance-plan.json del agregado operativo y conserva sus hashes documentales separados.
-- La cohorte existente vence el 2026-12-07 a las 10:00 Europe/Madrid; primer minuto tardío 10:01. Exigir productores Scheduled completos y confirmación posterior para aceptar volumen; no adelantar fechas ni sustituir productores por barridos manuales.
-
-
-- La referencia de partida publicada para el cierre es 3a9dd13. Conservar recibos y fuentes originales; la auditoría histórica de ámbito 2 reconstruye sus bytes sin sustituir sus hashes.
-- La huella de ámbito 3 ordena rutas POSIX y normaliza únicamente CRLF a LF en UTF-8 válido sin NUL. Conserva BOM, espacios, Unicode, CR aislado y bytes binarios. Registrar inventario canónico/crudo por archivo y comprobar estabilidad durante pruebas y despliegue.
-- Incluir archivos adicionales dentro del ámbito, incluido lwc/jsconfig.json. No eliminar ni ignorar archivos para forzar correspondencia.
-- La captura final de volumen exige un barrido Scheduled posterior a todos los productores que no produzca hechos de la cohorte. Archivar el grafo nativo antes de detener franjas propias por un despliegue.
-- readiness=ready-for-technical-closure exige todos los criterios comprobados o corregidos, con evidencia y sin pendientes. El reporte conserva accepted=false y V1 abierta; el acta expresa aptitud técnica sin publicar ni ejecutar un cierre automático.
+- Conservar POST /services/apexrest/p11/v1/cases/, claves de idempotencia, expectedVersion y autorización por actor. Mantener acceso a registros y campos en cada escritura.
+- Bloquear primero Case y después el ciclo. Confirmar estado, ciclo y evidencia en la misma transacción; no reescribir ciclos resueltos.
+- Prohibir edición directa de objetivos, hechos, propietarios e historial para eludir los comandos.
+- Conservar primera respuesta única, pausa y reanudación, precisión de minuto y frontera inclusiva. Comparar Due__c del ciclo y excluir pausas del vencimiento por tiempo.
+- Registrar escalados únicos separados por primera respuesta original y ciclo de resolución; no reescribir ciclos cerrados para detectarlos.
+- BusinessHours sigue siendo la única fuente operativa de objetivos tras los seis contrastes nativos conservados. No activar dos calculadores sobre un compromiso.
+- Mantener políticas y calendarios aplicados como instantáneas inmutables. Publicar versiones nuevas sin sustituir las anteriores. Preservar v1, v2, Default y sus calendarios/festivos independientes; v2 añade el festivo ficticio 2027-01-07.
+- Mantener Active=v2 y selección explícita P11_Operational en CREATE. P11_Validation limita la política breve a sus casos ficticios; no reasignar tipos ni recalcular historia.
+- Los tests con SeeAllData aíslan únicamente sus fixtures al consultar calendarios nativos. Los filtros privados no son entradas operativas ni eluden sharing o USER_MODE.
+- La entrada Flow convierte únicamente referencias vacías; el API conserva identificadores tipados. Mantener las expresiones de fecha de las entrevistas. La presentación legible no sustituye instantáneas históricas.
+- Usar lightning-flow para alojar los recorridos; no añadir otro calculador ni persistencia en presentación.
+- El procesador exige P11_Process y cuenta vinculada. Instalar, detener o lanzar manualmente requiere además P11_Configure. Gestionar solo trabajos registrados y revalidados del proyecto.
+- Mantener doce franjas horarias separadas cinco minutos. Distinguir origen Manual y Scheduled; test, encolado o petición manual no demuestran autonomía. Observar estado asíncrono, fallos y continuidad real.
+- Separar detección, scheduler y calculador. Usar QueryLocator sin límite global, revalidación Case → ciclo, recuperación por candidato y hechos inmutables.
+- Supervisión con sharing, campos autorizados y ámbito operativo. Sin ejecución o con fallo no equivale a sistema al día.
+- Capturar procedencia por IDs realmente referenciados por hechos, sin límites de últimas ejecuciones. Separar productor y barrido de confirmación; un Id de trigger no es evidencia suficiente.
+- La cohorte histórica venció el 2026-12-07 a las 10:00 Europe/Madrid; primer minuto tardío 10:01. No adelantar fechas ni sustituir productores Scheduled por barridos manuales. La confirmación final debe ser Scheduled, posterior a todos los productores y sin hechos nuevos de la cohorte.
+- Archivar el grafo nativo antes de detener franjas propias por despliegue. P11_ControlledRecovery debe permanecer inactiva; conservar incidencias y recuperación enlazada, sin asignación temporal P11_TrialCreate ni trazas propias activas.
+- Acreditar solapamiento mediante logs nativos completos y solicitudes correlacionadas; conservar hashes, actor, zona y márgenes de precisión. No añadir esperas artificiales en servidor.
+- Exigir resultados nativos completos del mismo destino y estado final Succeeded antes de registrar una instalación. Vincular cada recibo a proyecto, orgId, huella y fuentes estables. Conservar recibos heredados sin atribuirlos a fuentes nuevas.
+- Verificar la identidad real de sesión y todos los campos consultados con perfiles de acceso mínimo. No declarar Entitlements, Milestones, Apex, carreras o interfaz verificados sin ejecución real del destino vinculado.
+- Desarrollar y comprobar localmente aunque la validación en plataforma esté pendiente. Exigir pruebas reales adecuadas para aceptar funcionalidades.
+- Si Playwright está conectado, identificar y conservar exclusivamente su ventana de proyectos y pestaña actual. No lanzar Chrome por CLI ni crear conexiones o ventanas adicionales ni usar ventanas ajenas.
+- Ejecutar npm ci, npm test, npm run verify, npm run verify:metadata, npm run convert y git diff --check. Apex solo en destino verificado y con autorización de plataforma aplicable.
+- convert trabaja en un temporal externo y valida contenido frente al manifiesto antes de conservar paquete y recibo. El control de esta base es 89 archivos y 198 miembros. Un fallo conserva la última evidencia válida. acceptance -- local revalida el paquete y no despliega ni cierra V1.
+- Documentar verificaciones locales, conversión, despliegue, Apex e interfaz por separado en docs/STATUS.md. Distinguir acta del 7 de diciembre, publicación en 9219348745f6861cf945c6c0ea424e2e8bca293e y revisión local del 10 de diciembre. La base anterior de ensayos es 3a9dd13; no sustituir recibos ni fuentes originales.
+- Mantener config/acceptance-plan.json y docs/ACCEPTANCE.md; diferenciar preparación de aceptación. Estados documentales: comprobado, limitado, pendiente de observación o fallido corregido, con evidencia y contexto.
+- La huella de ámbito 3 ordena rutas POSIX y normaliza únicamente CRLF a LF en UTF-8 válido sin NUL. Conserva BOM, espacios, Unicode, CR aislado y binarios. Registrar inventarios canónico/crudo por archivo y comprobar estabilidad durante pruebas y despliegue.
+- Incluir archivos adicionales del ámbito, también lwc/jsconfig.json. Excluir únicamente config/acceptance-plan.json del agregado operativo y conservar sus hashes documentales separados. No eliminar ni ignorar archivos para forzar correspondencia.
+- La auditoría histórica de ámbito 2 reconstruye bytes originales sin sustituir hashes. Mantener la procedencia de 81 comprobaciones locales, 56 Apex, 18 criterios y 200 escalados históricos, sin adjudicarlos a fuentes revisadas.
+- readiness=ready-for-technical-closure exige todos los criterios comprobados o corregidos, con evidencia y sin pendientes. El reporte conserva accepted=false y V1 abierta; el acta expresa aptitud técnica sin publicar ni ejecutar cierre automático.
+- La retirada exclusiva de p10-dev se completó el 2026-12-05 tras autorización y dos copias privadas verificadas del respaldo delimitado externo. Es un antecedente, no una autorización vigente. No repetirla ni retirar otros recursos. Conservar p10-validation, p09-validation, repositorios y evidencias; no importar sus datos, identidades o configuración.
+- Redacción técnica neutral, sin firmas, atribuciones de elaboración, numeración privada de entregas ni relatos internos.

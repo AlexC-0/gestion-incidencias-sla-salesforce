@@ -10,7 +10,7 @@ public with sharing class P11Supervision {
         @InvocableVariable public String nextCursor;
         @InvocableVariable public Boolean hasMore;
     }
-    @InvocableMethod(label='P11: consultar supervisión' description='Lectura paginada del ámbito autorizado y estado real del procesamiento.')
+    @InvocableMethod(label='Consultar supervisión de compromisos' description='Lectura paginada del ámbito autorizado y estado real del procesamiento.')
     public static List<Report> read(List<Request> requests) {
         if(requests==null||requests.size()!=1)throw new P11CaseService.P11Exception('Seleccione una consulta.');
         Boolean supervisor=FeatureManagement.checkPermission('P11_Supervisor');

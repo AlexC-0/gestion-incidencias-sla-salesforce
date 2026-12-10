@@ -2,7 +2,7 @@
 const {need}=require('./guard.cjs');const {parseXml}=require('../verify.cjs');
 const children=(n,tag)=>Array.from(n.childNodes).filter(x=>x.nodeType===1&&(!tag||x.localName===tag));const text=(n,tag)=>children(n,tag)[0]?.textContent;
 function validatePublication(pub,xml){
- need(pub&&typeof pub.version==='string'&&pub.version.startsWith('P11_'),'Nombre de calendario P11 requerido.');
+ need(pub&&typeof pub.version==='string'&&pub.version.startsWith('P11_'),'Nombre de calendario requerido.');
  need(pub.precision==='minute-floor'&&pub.boundary==='effective <= due','No puede cambiar la convención temporal publicada.');
  need(typeof pub.timeZone==='string','Zona horaria requerida.');new Intl.DateTimeFormat('en',{timeZone:pub.timeZone});
  const minute=/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/;need(minute.test(pub.start)&&minute.test(pub.end)&&pub.start<pub.end,'Jornada publicada no válida.');

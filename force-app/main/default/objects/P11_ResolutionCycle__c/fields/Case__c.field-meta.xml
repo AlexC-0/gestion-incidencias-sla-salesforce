@@ -3,7 +3,7 @@
     <fullName>Case__c</fullName>
     <label>Caso</label>
     <referenceTo>Case</referenceTo>
-    <relationshipLabel>Ciclos P11</relationshipLabel>
+    <relationshipLabel>Ciclos</relationshipLabel>
     <relationshipName>P11_ResolutionCycles</relationshipName>
     <reparentableMasterDetail>false</reparentableMasterDetail>
     <type>MasterDetail</type>

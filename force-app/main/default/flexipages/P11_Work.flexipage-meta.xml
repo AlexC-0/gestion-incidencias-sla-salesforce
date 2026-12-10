@@ -14,7 +14,7 @@
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>P11 · Atender caso</masterLabel>
+    <masterLabel>Gestión del caso</masterLabel>
     <template>
         <name>flexipage:defaultAppHomeTemplate</name>
     </template>

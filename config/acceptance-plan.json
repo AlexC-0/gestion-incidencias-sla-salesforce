@@ -34,22 +34,22 @@
           {
             "category": "api",
             "reference": ".local/demo-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/trial-create-receipt.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           }
         ],
         "remaining": []
@@ -74,22 +74,22 @@
           {
             "category": "api",
             "reference": ".local/demo-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "permissions",
             "reference": ".local/acceptance/permissions-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/pause-result.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/trial-recovery-verified-final.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           }
         ],
         "remaining": []
@@ -114,17 +114,17 @@
           {
             "category": "api",
             "reference": ".local/acceptance/calendars-v2-native.xml",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/pause-native-arithmetic.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           }
         ],
         "remaining": []
@@ -148,17 +148,17 @@
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/pause-result.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/trial-recovery-verified-final.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           }
         ],
         "remaining": []
@@ -183,27 +183,27 @@
           {
             "category": "api",
             "reference": ".local/acceptance-final/pause-active.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/pause-resumed.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/pause-result.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/pause-native-arithmetic.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           }
         ],
         "remaining": []
@@ -229,22 +229,22 @@
           {
             "category": "api",
             "reference": ".local/acceptance/versions-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/races-results.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           }
         ],
         "remaining": []
@@ -268,12 +268,12 @@
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           }
         ],
         "remaining": []
@@ -298,27 +298,27 @@
           {
             "category": "api",
             "reference": ".local/acceptance/versions-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "api",
             "reference": ".local/acceptance/calendars-v2-native.xml",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/closing/final-verification.json",
-            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
+            "context": "Mismo destino verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
         "remaining": []
@@ -344,27 +344,27 @@
           {
             "category": "permissions",
             "reference": ".local/acceptance/permissions-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "api",
             "reference": ".local/acceptance-final/races-results.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/closing/final-verification.json",
-            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
+            "context": "Mismo destino verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
         "remaining": []
@@ -388,27 +388,27 @@
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/recovery-partial-result.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/recovery-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/closing/volume-capture/volume.json",
-            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+            "context": "Captura nativa 2026-12-07 en el mismo destino verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           },
           {
             "category": "native",
             "reference": ".local/closing/volume-capture/result.json",
-            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+            "context": "Captura nativa 2026-12-07 en el mismo destino verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           }
         ],
         "remaining": []
@@ -436,27 +436,27 @@
           {
             "category": "permissions",
             "reference": ".local/acceptance/permissions-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "permissions",
             "reference": ".local/acceptance/minimum-actors-final.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "permissions",
             "reference": ".local/acceptance-final/final-verification.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/closing/final-verification.json",
-            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
+            "context": "Mismo destino verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
         "remaining": []
@@ -481,27 +481,27 @@
           {
             "category": "api",
             "reference": ".local/acceptance-final/races-results.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/concurrency-native-result.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/log-index.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/recovery-partial-native-proof.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/recovery-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           }
         ],
         "remaining": []
@@ -526,22 +526,22 @@
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "apex",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/recovery-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           }
         ],
         "remaining": []
@@ -564,12 +564,12 @@
           {
             "category": "native",
             "reference": ".local/native-compatibility.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "native",
             "reference": ".local/architecture-decision.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           }
         ],
         "remaining": []
@@ -593,27 +593,27 @@
           {
             "category": "compilation",
             "reference": ".local/deploy-result.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "local",
             "reference": ".local/acceptance/local-latest.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "permissions",
             "reference": ".local/acceptance/minimum-actors-final.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "native",
             "reference": ".local/closing/final-verification.json",
-            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
+            "context": "Mismo destino verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           },
           {
             "category": "sources",
@@ -642,27 +642,27 @@
           {
             "category": "native",
             "reference": ".local/acceptance-final/baseline.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "api",
             "reference": ".local/acceptance/scheduler-scan-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "native",
             "reference": ".local/closing/volume-capture/volume.json",
-            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+            "context": "Captura nativa 2026-12-07 en el mismo destino verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           },
           {
             "category": "native",
             "reference": ".local/closing/volume-capture/result.json",
-            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+            "context": "Captura nativa 2026-12-07 en el mismo destino verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           }
         ],
         "remaining": []
@@ -687,37 +687,37 @@
           {
             "category": "api",
             "reference": ".local/acceptance/scheduler-observation.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/recovery-partial-native-proof.json",
-            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo P11 verificado, marcas reales de servidor."
+            "context": "Despliegue A ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4; mismo destino verificado, marcas reales de servidor."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/recovery-recovered-native-proof.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/acceptance-final/final-verification.json",
-            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo P11 verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
+            "context": "Despliegue final 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17; mismo destino verificado; manifiesto principal Succeeded y 56 Apex aprobadas."
           },
           {
             "category": "native",
             "reference": ".local/closing/volume-capture/volume.json",
-            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+            "context": "Captura nativa 2026-12-07 en el mismo destino verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           },
           {
             "category": "native",
             "reference": ".local/closing/volume-capture/result.json",
-            "context": "Captura nativa 2026-12-07 en el mismo P11 verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
+            "context": "Captura nativa 2026-12-07 en el mismo destino verificado, antes de reinstalar las franjas; procesador del candidato publicado 3a9dd13 con correspondencia histórica comprobada en SOURCE_PROVENANCE."
           },
           {
             "category": "native",
             "reference": ".local/closing/final-verification.json",
-            "context": "Mismo P11 verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
+            "context": "Mismo destino verificado; manifiesto principal Succeeded del 2026-12-07, ámbito 3, huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15; 56 Apex; inventarios de 278 archivos iguales a la regresión local."
           }
         ],
         "remaining": []
@@ -741,12 +741,12 @@
           {
             "category": "interface",
             "reference": ".local/acceptance/ui-result.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           },
           {
             "category": "interface",
             "reference": ".local/acceptance/browser-session-final.json",
-            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización P11 vinculada, actores mínimos verificados; evidencia anterior conservada."
+            "context": "Base publicada 128efb07deeaeaefa22b2ba721e5e45ee1ed0dc8; misma organización de atención vinculada, actores mínimos verificados; evidencia anterior conservada."
           }
         ],
         "remaining": []

@@ -21,7 +21,7 @@ La captura recupera todas las referencias exactas de los hechos, Run, Batch, cla
 
 Los artefactos íntegros están en .local/closing/volume-capture: volume.json, result.json, provenance-pages.json y state.json. volume-reference.json identifica su origen privado y contexto de fuentes. No se incluyen identidades, IDs de casos ni sesiones en documentos públicos. La captura superó assertFinalVolumeEvidence, que exige un barrido independiente iniciado después de finalizar todos los productores y sin hechos nuevos de la cohorte.
 
-Este grafo se archivó antes de detener exclusivamente las franjas P11 para obtener el nuevo recibo de despliegue. Los triggers reinstalados posteriormente no se presentan como productores históricos. No se sustituyeron productores por barridos manuales ni se editaron hechos para completar el ensayo.
+Este grafo se archivó antes de detener exclusivamente las franjas de atención para obtener el nuevo recibo de despliegue. Los triggers reinstalados posteriormente no se presentan como productores históricos. No se sustituyeron productores por barridos manuales ni se editaron hechos para completar el ensayo.
 
 ## Reproducción de la comprobación
 

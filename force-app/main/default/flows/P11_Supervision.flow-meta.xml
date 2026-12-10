@@ -152,8 +152,8 @@
             <label>Siguiente página</label>
         </rules>
     </decisions>
-    <interviewLabel>P11 Supervisión {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>P11 · Supervisión</label>
+    <interviewLabel>Supervisión de compromisos {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Supervisión de compromisos</label>
     <processType>Flow</processType>
     <runInMode>DefaultMode</runInMode>
     <screens>

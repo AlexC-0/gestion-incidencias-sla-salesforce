@@ -14,7 +14,7 @@
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>P11 · Crear caso</masterLabel>
+    <masterLabel>Alta de incidencia</masterLabel>
     <template>
         <name>flexipage:defaultAppHomeTemplate</name>
     </template>

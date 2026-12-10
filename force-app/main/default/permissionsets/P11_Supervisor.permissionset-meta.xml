@@ -577,7 +577,7 @@
         <flow>P11_Supervision</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>P11 Responsable</label>
+    <label>Responsable</label>
     <objectPermissions>
         <allowCreate>true</allowCreate>
         <allowDelete>false</allowDelete>

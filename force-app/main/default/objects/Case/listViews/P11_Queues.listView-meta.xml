@@ -14,7 +14,7 @@
         <operation>notEqual</operation>
         <value/>
     </filters>
-    <label>P11 · Casos accesibles</label>
+    <label>Casos accesibles</label>
     <sharedTo>
         <role>P11_Agent</role>
         <role>P11_Supervisor</role>

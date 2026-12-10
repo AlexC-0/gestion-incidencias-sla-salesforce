@@ -4,7 +4,7 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>false</editHeading>
-        <label>Caso P11</label>
+        <label>Caso</label>
         <layoutColumns>
             <layoutItems><behavior>Readonly</behavior><field>SuppliedEmail</field></layoutItems>
             <layoutItems><behavior>Readonly</behavior><field>ContactId</field></layoutItems>

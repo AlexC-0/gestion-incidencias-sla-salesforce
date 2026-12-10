@@ -1,14 +1,14 @@
 # Contraste nativo previo
 
-Ejecución real: 2026-12-05, destino P11 propio, antes de instalar los triggers. Resultados y artefactos con hashes en .local/native-compatibility.json; decisión en .local/architecture-decision.json. El ensayo básico del manifiesto terminó Succeeded y produjo dos CaseMilestone asociados. Los errores anteriores permanecen conservados y no cuentan como brechas.
+Ejecución real: 2026-12-05, destino de atención propio, antes de instalar los triggers. Resultados y artefactos con hashes en .local/native-compatibility.json; decisión en .local/architecture-decision.json. El ensayo básico del manifiesto terminó Succeeded y produjo dos CaseMilestone asociados. Los errores anteriores permanecen conservados y no cuentan como brechas.
 
 ## Preparación reproducible
 
-Verificar la organización y sesión con sf:verify. No ejecutar el ensayo después de instalar P11CaseService: las guardas operativas impiden mezclar motores. Usar únicamente Account, Entitlement y Case ficticios propios, nombres P11 DEMO Native, con una consulta previa para recuperar la preparación existente y evitar duplicarla.
+Verificar la organización y sesión con sf:verify. No ejecutar el ensayo después de instalar P11CaseService: las guardas operativas impiden mezclar motores. Usar únicamente Account, Entitlement y Case ficticios propios, nombres históricos de la sonda nativa, con una consulta previa para recuperar la preparación existente y evitar duplicarla.
 
 1. Ejecutar sf:probe: instala configuración, calendario y dos MilestoneType; después el proceso P11_Probe. La primera creación omite VersionMaster; una repetición recupera la versión 1 y utiliza su ID nativo de 15 caracteres en la copia privada del XML. No versionar ese valor. El campo de entrada se expresa Case.CreatedDate. SlaStartDate se asigna con el minuto del servidor al insertar el caso de prueba.
-2. Para contrastes breves, crear desde Setup otro proceso aislado P11 Native Short, Case, inactivo inicialmente. Recuperar su definición por Metadata API. La definición obtenida contiene entryStartDateField Case.CreatedDate, salida Case.IsClosed equals true y el VersionMaster generado.
-3. Crear Case.P11_ProbeStart__c de tipo DateTime y permiso P11_NativeProbe exclusivamente sobre ese campo, asignado solo a la cuenta técnica P11. Confirmar acceso antes de ejecutar Apex anónimo. No conceder acceso a actores operativos ni trasladar ese permiso a otros entornos.
+2. Para contrastes breves, crear desde Setup otro proceso aislado `P11 Native Short` (nombre histórico del ensayo), Case, inactivo inicialmente. Recuperar su definición por Metadata API. La definición obtenida contiene entryStartDateField Case.CreatedDate, salida Case.IsClosed equals true y el VersionMaster generado.
+3. Crear Case.P11_ProbeStart__c de tipo DateTime y permiso P11_NativeProbe exclusivamente sobre ese campo, asignado solo a la cuenta técnica vinculada. Confirmar acceso antes de ejecutar Apex anónimo. No conceder acceso a actores operativos ni trasladar ese permiso a otros entornos.
 4. Crear MilestoneType P11_Probe_RecurringResolution con recurrenceType recursIndependently. Configurar el proceso de ensayo con entrada Case.P11_ProbeStart__c, calendario Default 24 horas previamente leído, respuesta de 1 minuto con criterio ISBLANK(SuppliedName), y resolución recurrente de 3 minutos con NOT(IsClosed). useCriteriaStartTime=false en ambos. Activar después de incorporar hitos.
 5. Crear cinco casos de ensayo: Boundary, Pause, History, Version y Atomic. Su inicio procede de System.now y Datetime.newInstance((original.getTime()/60000L)*60000L), asignado en servidor. No aceptar fechas de cliente ni utilizar Test.setCreatedDate en estas demostraciones.
 

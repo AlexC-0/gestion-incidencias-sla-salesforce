@@ -5,7 +5,7 @@
         <name>P11_Configure</name>
     </customPermissions>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>P11 Configuración</label>
+    <label>Configuración</label>
     <userPermissions>
         <enabled>true</enabled>
         <name>ViewSetup</name>

@@ -31,11 +31,11 @@ config/acceptance-plan.json conserva 18 criterios con referencias concretas, con
 
 [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md) demuestra que la discrepancia 4103588… frente a 8ada611… procede de 14 representaciones CRLF/LF, con los mismos 272 archivos publicados y sin diferencias de contenido. Se conserva además jsconfig.json, no publicado en esa referencia, y se incluye en el candidato. Los recibos originales no se modificaron.
 
-El nuevo ámbito 3 registra inventarios canónicos y crudos de 278 archivos, con huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15. Coinciden la regresión local, las fuentes actuales y el recibo final de despliegue. Resultado: 81 comprobaciones locales, sintaxis de 17 archivos Apex y 199 XML, estructura parcial de 203 XML, conversión correcta y 56 pruebas Apex aprobadas en las cuatro clases exigidas. El manifiesto terminó Succeeded, con fuentes estables.
+El nuevo ámbito 3 registra inventarios canónicos y crudos de 278 archivos, con huella 23e0f8eda3ade8136ef65df0d023d36ff6a95d6c60951eafcde3684c2f916d15. Coinciden la regresión local histórica, las fuentes históricas inventariadas y el recibo final de despliegue del 7 de diciembre. Resultado: 81 comprobaciones locales, sintaxis de 17 archivos Apex y 199 XML, estructura parcial de 203 XML, conversión correcta y 56 pruebas Apex aprobadas en las cuatro clases exigidas. El manifiesto terminó Succeeded, con fuentes estables.
 
 ## Volumen y continuidad
 
-[VOLUME_ACCEPTANCE.md](VOLUME_ACCEPTANCE.md) registra el productor programado de las 09:05 UTC y la confirmación posterior de las 09:10 UTC: 200 hechos de la cohorte, claves únicas, 22/22 lotes en cada barrido, cero errores y campos originales iguales. El productor creó 202 hechos totales; dos son ajenos a la cohorte. La confirmación no produjo hechos nuevos. Se archivó el grafo antes de detener exclusivamente las franjas P11 para desplegar.
+[VOLUME_ACCEPTANCE.md](VOLUME_ACCEPTANCE.md) registra el productor programado de las 09:05 UTC y la confirmación posterior de las 09:10 UTC: 200 hechos de la cohorte, claves únicas, 22/22 lotes en cada barrido, cero errores y campos originales iguales. El productor creó 202 hechos totales; dos son ajenos a la cohorte. La confirmación no produjo hechos nuevos. Se archivó el grafo antes de detener exclusivamente las franjas de atención para desplegar.
 
 Tras el despliegue, las doce franjas quedaron reinstaladas y se observaron ejecuciones Scheduled correctas de las 09:25 y 09:30 UTC. Los triggers nuevos no sustituyen la procedencia histórica archivada. La comprobación final en vivo también confirma hechos inmutables, objetivos de resolución conservados, tres actores mínimos, roles, cuatro colas, cuatro de cinco licencias utilizadas, Active=v2, calendarios iguales y recursos temporales restaurados.
 
@@ -47,6 +47,10 @@ Las pruebas de interfaz con tres actores mínimos pertenecen a los ensayos publi
 
 ## Consulta de evidencia y conclusión
 
-Desde la raíz P11, acceptance -- plan y acceptance -- report validan la matriz y consultan los recibos. No autentican de nuevo Salesforce ni despliegan. La matriz documental se valida con su hash actual separado; actualizarla no exige repetir las pruebas funcionales.
+Desde la raíz del repositorio, acceptance -- plan y acceptance -- report validan la matriz y consultan los recibos. No autentican de nuevo Salesforce ni despliegan. La matriz documental se valida con su hash actual separado; actualizarla no exige repetir las pruebas funcionales.
 
 [TECHNICAL_CLOSURE.md](TECHNICAL_CLOSURE.md) es el acta de aptitud para cierre técnico y [PROFESSIONAL_EVIDENCE.md](PROFESSIONAL_EVIDENCE.md) la ficha de evidencia profesional. La V1 está técnicamente apta para cierre, sin pendientes funcionales o de evidencia del alcance comprometido. No se ha ejecutado publicación ni cierre automático.
+
+## Revisión local posterior a la publicación
+
+La matriz conserva sus 18 criterios y contextos históricos. La revisión editorial del 2026-12-10 cambia fuentes y genera una regresión local independiente; no traslada las 56 pruebas Apex ni los 200 hechos autónomos a esas fuentes. acceptance -- local revalida el paquete físico de 89 archivos y 198 miembros, su inventario y los hashes canónico/crudo. El reporte conserva accepted=false y v1=open; la aptitud del acta del 7 de diciembre no implica un nuevo despliegue.

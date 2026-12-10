@@ -6,7 +6,7 @@ private class P11ResolutionTest {
     }
     private static void at(Integer year,Integer month,Integer day,Integer hour,Integer minute,Integer second) { P11CaseService.clock=new FixedClock(Datetime.newInstanceGmt(year,month,day,hour,minute,second)); }
     private static User actor(String tag,String permission) {
-        User row=new User(Alias=('p11'+tag).left(8),LastName='P11 DEMO '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='America/Los_Angeles',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);row.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName=:permission].Id;insert row;
+        User row=new User(Alias=('p11'+tag).left(8),LastName='Actor ficticio '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='America/Los_Angeles',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);row.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName=:permission].Id;insert row;
         insert new PermissionSetAssignment(AssigneeId=row.Id,PermissionSetId=[SELECT Id FROM PermissionSet WHERE Name=:permission].Id);
         List<GroupMember> groups=new List<GroupMember>();for(Group queue:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN ('P11_Acceso','P11_Tecnica','P11_Consulta','P11_General')])groups.add(new GroupMember(GroupId=queue.Id,UserOrGroupId=row.Id));insert groups;return row;
     }
@@ -14,7 +14,7 @@ private class P11ResolutionTest {
         P11CaseService.Command c=new P11CaseService.Command();c.operation=op;c.caseId=caseId;c.requestKey='e2_'+EncodingUtil.convertToHex(Crypto.generateAesKey(128));c.content='Explicación ficticia.';if(caseId!=null)c.expectedVersion=[SELECT P11_Version__c FROM Case WHERE Id=:caseId].P11_Version__c;return c;
     }
     private static Id createCase() {
-        P11CaseService.Command c=command('CREATE',null);c.subject='P11 DEMO resolución';c.description='Datos ficticios.';c.category='Acceso';c.priority='High';Id id=P11CaseService.execute(c).caseId;P11CaseService.execute(command('TAKE',id));return id;
+        P11CaseService.Command c=command('CREATE',null);c.subject='Incidencia ficticia: resolución';c.description='Datos ficticios.';c.category='Acceso';c.priority='High';Id id=P11CaseService.execute(c).caseId;P11CaseService.execute(command('TAKE',id));return id;
     }
     private static Id ready() { Id id=createCase();P11CaseService.execute(command('RESPOND',id));return id; }
     private static P11_ResolutionCycle__c cycle(Id caseId) { Id id=[SELECT P11_ActiveCycle__c FROM Case WHERE Id=:caseId].P11_ActiveCycle__c;List<P11_ResolutionCycle__c> rows=Database.query('SELECT '+P11CaseService.CYCLE_COLUMNS+' FROM P11_ResolutionCycle__c WHERE Id=:id');return rows[0]; }

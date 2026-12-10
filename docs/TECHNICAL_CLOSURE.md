@@ -1,6 +1,6 @@
 # Acta de aptitud para cierre técnico V1
 
-Fecha: 2026-12-07, Europe/Madrid. Resultado: **V1 apta para cierre técnico**. Los 18 criterios comprometidos disponen de evidencia adecuada a su alcance; no quedan fallos ni observaciones pendientes. La publicación y las operaciones Git permanecen fuera de esta ejecución.
+Fecha: 2026-12-07, Europe/Madrid. Resultado: **V1 apta para cierre técnico**. Los 18 criterios comprometidos disponen de evidencia adecuada a su alcance; no quedan fallos ni observaciones pendientes. El acta quedó publicada posteriormente en `9219348745f6861cf945c6c0ea424e2e8bca293e`. La revisión local del 2026-12-10 se registra en [LOCAL_REVIEW.md](LOCAL_REVIEW.md) y no reabre ni repite los ensayos históricos.
 
 ## Funcionalidades aceptadas
 
@@ -12,7 +12,7 @@ El servidor comprueba identidad, permisos, sharing, campos, versión, bloqueo Ca
 
 BusinessHours es la autoridad única después de seis contrastes nativos en el mismo destino. La diferencia observada de precisión de pausa justifica la decisión dentro de las reglas V1, sin inferir una imposibilidad general de Salesforce. Se mantienen v1/v2, sus calendarios y festivos independientes, Default, instantáneas y ciclos cerrados. La política breve de ensayo está aislada por tipo de registro.
 
-Se conservaron organización, actores, cohorte y todos los recibos anteriores. No se intervino en otros proyectos, respaldos o formación. La retirada anterior de capacidad no se repitió. No hubo staging, commits, push, releases ni pull requests.
+Se conservaron organización, actores, cohorte y todos los recibos anteriores. No se intervino en otros proyectos, respaldos o recursos ajenos. La retirada anterior de capacidad no se repitió. No hubo staging, commits, push, releases ni pull requests.
 
 ## Evidencia determinante
 
@@ -31,7 +31,7 @@ Se conservaron organización, actores, cohorte y todos los recibos anteriores. N
 
 ## Contexto y límites
 
-La base publicada es 3a9dd13. SOURCE_PROVENANCE conserva el puente hacia los recibos de ámbito 2 y documenta el ámbito 3; no se reinterpretan sus hashes. Las nuevas pruebas y el despliegue corresponden a las fuentes posteriores inventariadas. La matriz conserva por criterio sus contextos originales y actuales de destino y fuentes.
+La base de los ensayos anteriores es 3a9dd13. SOURCE_PROVENANCE conserva el puente hacia los recibos de ámbito 2 y documenta el ámbito 3; no se reinterpretan sus hashes. Las nuevas pruebas y el despliegue corresponden a las fuentes posteriores inventariadas. La matriz conserva por criterio sus contextos originales y actuales de destino y fuentes.
 
 No se envían comunicaciones reales. La validación usa datos ficticios en un entorno temporal, no acredita uso productivo ni una carga superior a la observada. La recuperación no demuestra interrupción o capacidad agotada; las trazas no identifican la concesión exacta del bloqueo. La prueba de representaciones LF/CRLF no equivale a ejecutar la suite nativamente en Linux. Estos límites no dejan incumplido ningún criterio comprometido de V1.
 
@@ -39,4 +39,4 @@ El respaldo íntegro de los resultados permanece privado en .local/closing, con 
 
 ## Conclusión
 
-Procede el cierre técnico de V1 por resultados reales y correspondencia acreditada. readiness=ready-for-technical-closure expresa esa aptitud; v1=open y accepted=false en el runner preservan la separación entre comprobación y un cierre administrativo automático. No quedan pendientes técnicos. La revisión y publicación mediante GitHub Desktop se mantienen manuales.
+Procede el cierre técnico de V1 por resultados reales y correspondencia acreditada. readiness=ready-for-technical-closure expresa esa aptitud; v1=open y accepted=false en el runner preservan la separación entre comprobación y un cierre administrativo automático. No quedan pendientes técnicos. Las nuevas fuentes revisadas requieren validación en plataforma antes de atribuirles estos resultados; staging, commit y push siguen siendo manuales.

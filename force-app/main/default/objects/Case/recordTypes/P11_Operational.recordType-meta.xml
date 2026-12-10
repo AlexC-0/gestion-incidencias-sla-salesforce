@@ -4,5 +4,5 @@
     <active>true</active>
     <businessProcess>P11_Validation</businessProcess>
     <description>Tipo operativo con selección general de política vigente.</description>
-    <label>P11 · Atención</label>
+    <label>Gestión de incidencias</label>
 </RecordType>

@@ -8,7 +8,7 @@ Los ensayos siguientes se publicaron en 3a9dd13 sobre la base 128efb0. Sus cifra
 
 ## Fuentes y destino
 
-Todos los ensayos usan exclusivamente la organización P11 vinculada y las tres identidades operativas mínimas existentes. No se recrearon organización, actores ni cohorte. El contraste nativo previo, v1, v2, Default y los respaldos ajenos se conservan. La ventana de proyectos permanece conectada sin abrir otra sesión de navegador.
+Todos los ensayos usan exclusivamente la organización de atención vinculada y las tres identidades operativas mínimas existentes. No se recrearon organización, actores ni cohorte. El contraste nativo previo, v1, v2, Default y los respaldos ajenos se conservan. La ventana de proyectos permanece conectada sin abrir otra sesión de navegador.
 
 El despliegue A habilitó el fallo controlado y está conservado en .local/acceptance-final/deployment-stage-A.json, huella ea3ecae1947a5035cea0536c477598c7f4999ace67734d3a6a01a8c276ea54f4. El despliegue de esa fecha restauró la regla inactiva: .local/closing/original-deployment.json, huella 8ada611cad2f429b32a7f621960a547d678c4418659e307aa73f1f07e82cdd17, Succeeded, fuentes sin cambios, 56 pruebas Apex aprobadas en las cuatro clases exigidas. Ambos recibos corresponden al mismo destino verificado; no se atribuyen los ensayos previos a una única instalación posterior.
 
@@ -28,7 +28,7 @@ Los recibos pause-active, pause-resumed y pause-result, dentro de .local/accepta
 
 La regla nativa P11_ControlledRecovery restringe únicamente el escalado Response del caso ficticio con clave p11_acceptance_recovery_20261205 y tipo P11_Validation. Su activación temporal en el despliegue A provocó FIELD_CUSTOM_VALIDATION_EXCEPTION durante el DML real del procesador. No hay un bypass, escritura manual de registros técnicos ni inyección privada de test.
 
-recovery-partial-result.json y recovery-partial-native-proof.json conservan el barrido Scheduled parcial: 219 candidatos revisados, uno fallido, candidato sano con escalado en la misma ejecución y Batch Completed sin errores nativos. Los campos protegidos de ambos casos permanecieron iguales. La incidencia identifica un fallo de candidato; no demuestra interrupción del Batch ni falta de capacidad. El grafo productor se archivó antes de detener únicamente las franjas P11 para restaurar la regla mediante el manifiesto principal.
+recovery-partial-result.json y recovery-partial-native-proof.json conservan el barrido Scheduled parcial: 219 candidatos revisados, uno fallido, candidato sano con escalado en la misma ejecución y Batch Completed sin errores nativos. Los campos protegidos de ambos casos permanecieron iguales. La incidencia identifica un fallo de candidato; no demuestra interrupción del Batch ni falta de capacidad. El grafo productor se archivó antes de detener únicamente las franjas de atención para restaurar la regla mediante el manifiesto principal.
 
 La recuperación observada consta en recovery-result.json y recovery-recovered-native-proof.json: el barrido Scheduled de las 20:55 UTC terminó Succeeded, 219 candidatos y 22/22 lotes, cero fallos y cero errores Batch. Produjo tres hechos: respuesta y resolución del recuperado y resolución del sano; la respuesta sana original procede del barrido parcial de las 20:40 UTC y permanece idéntica. Hubo otra incidencia real a las 20:45 UTC: Recovered.Previous enlaza esa incidencia más reciente del mismo candidato, sin atribuir el enlace a la primera. Cada compromiso conserva un único escalado.
 
@@ -46,7 +46,7 @@ La medida usa los tramos nativos P11CaseService.execute y P11DeadlineProcessor.d
 
 baseline.json y final-verification.json contrastan la cohorte existente de 200 contra sus campos persistidos. El objetivo real de respuesta continúa en 2026-12-07 09:00 UTC, lunes 7 a las 10:00 Europe/Madrid. El primer minuto tardío es 10:01 Madrid. A fecha de esta revisión todavía no ha llegado; cero escalados de esa cohorte no acredita su producción.
 
-Los productores Scheduled de los dos casos breves no sustituyen los productores pendientes de esos 200 casos. Tras el vencimiento, esperar un Batch programado productor completo y otro barrido programado posterior de confirmación, sin modificar fechas. Ejecutar desde P11:
+Los productores Scheduled de los dos casos breves no sustituyen los productores pendientes de esos 200 casos. Tras el vencimiento, esperar un Batch programado productor completo y otro barrido programado posterior de confirmación, sin modificar fechas. Ejecutar desde la raíz del repositorio:
 
 ~~~powershell
 npm run sf:verify
@@ -58,7 +58,7 @@ La captura recupera todas las referencias Run__c de los 200 hechos y contrasta s
 
 ## Herramientas de observación
 
-scripts/acceptance-runtime.cjs utiliza exclusivamente el vínculo privado P11. Los planes conservados impiden recrear ensayos terminados. El orden realizado fue trial-prepare, traces-on, trial-pause, races, recovery-partial, trial-resume, traces-capture, analyze-traces y traces-off; los comandos de pausa se ejecutan solamente después de sus minutos reales. El reloj local sirve únicamente para programar la llamada; la autoridad de los resultados es el servidor.
+scripts/acceptance-runtime.cjs utiliza exclusivamente el vínculo privado del entorno. Los planes conservados impiden recrear ensayos terminados. El orden realizado fue trial-prepare, traces-on, trial-pause, races, recovery-partial, trial-resume, traces-capture, analyze-traces y traces-off; los comandos de pausa se ejecutan solamente después de sus minutos reales. El reloj local sirve únicamente para programar la llamada; la autoridad de los resultados es el servidor.
 
 Para finalizar un ensayo existente: recovery-recovered, recovery-finish y trial-restore-permission. El cambio de activación de la regla exige manifiesto principal y regresión; el ejecutor no permite un bypass operativo ni cambia el calendario. No reactivar una regla restaurada para repetir evidencias ya completas. Conservar los recibos anteriores y no reproducir este procedimiento contra otro proyecto.
 

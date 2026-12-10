@@ -17,11 +17,11 @@ public without sharing class P11DeadlineProcessor {
     @TestVisible private static String identityKey() { return Test.isRunningTest()?'P11_TEST_'+UserInfo.getUserId():'P11'; }
     public static P11_Processor__c registry(Boolean locked) {
         requireTechnical();String key=identityKey();List<P11_Processor__c> rows=Database.query('SELECT '+REG_FIELDS+' FROM P11_Processor__c WHERE Key__c=:key'+(locked?' FOR UPDATE':''));
-        check(rows.size()==1&&rows[0].TechnicalUser__c==UserInfo.getUserId(),'La programación P11 no está vinculada a esta cuenta técnica.');return rows[0];
+        check(rows.size()==1&&rows[0].TechnicalUser__c==UserInfo.getUserId(),'La programación no está vinculada a esta cuenta técnica.');return rows[0];
     }
     private static P11_ProcessingRun__c run(Id id) {
         List<P11_ProcessingRun__c> rows=Database.query('SELECT '+RUN_FIELDS+' FROM P11_ProcessingRun__c WHERE Id=:id FOR UPDATE');
-        check(rows.size()==1,'Ejecución P11 inexistente.');return rows[0];
+        check(rows.size()==1,'Ejecución inexistente.');return rows[0];
     }
     @TestVisible private static void writeRecord(SObject row) {
         permitted.add(row.clone(true,true,false,false));
@@ -39,7 +39,7 @@ public without sharing class P11DeadlineProcessor {
                 }
                 if(same)allowed=true;
             }
-            if(!allowed)row.addError('Registro protegido: utilice el mecanismo técnico P11 autorizado.');
+            if(!allowed)row.addError('Registro protegido: utilice el mecanismo técnico autorizado.');
         }
     }
     // Twelve fixed hourly schedules: minutes do not support increments in the documented Apex CRON grammar.
@@ -48,7 +48,7 @@ public without sharing class P11DeadlineProcessor {
         try { return installInternal(); } catch(Exception ex) { Database.rollback(sp);throw ex; } finally { Database.releaseSavepoint(sp); }
     }
     private static List<Id> installInternal() {
-        requireTechnical();check(FeatureManagement.checkPermission('P11_Configure'),'Instalar exige configuración técnica P11.');
+        requireTechnical();check(FeatureManagement.checkPermission('P11_Configure'),'Instalar exige configuración técnica autorizada.');
         String key=identityKey();List<P11_Processor__c> found=Database.query('SELECT '+REG_FIELDS+' FROM P11_Processor__c WHERE Key__c=:key FOR UPDATE');
         P11_Processor__c config;
         if(found.isEmpty()) { config=new P11_Processor__c(OwnerId=UserInfo.getUserId(),Key__c=key,TechnicalUser__c=UserInfo.getUserId(),Jobs__c='{}',State__c='Stopped');writeRecord(config); }
@@ -63,7 +63,7 @@ public without sharing class P11DeadlineProcessor {
         List<Id> ids=new List<Id>();Map<String,Object> registered=new Map<String,Object>();
         for(Integer m=0;m<60;m+=5) {
             String name=jobName(m);Id jobId;
-            if(existing.containsKey(name)) { check(existing.get(name).State=='WAITING'||existing.get(name).State=='ACQUIRED'||existing.get(name).State=='EXECUTING','Trabajo P11 detenido: revisar antes de instalar.');jobId=existing.get(name).Id; }
+            if(existing.containsKey(name)) { check(existing.get(name).State=='WAITING'||existing.get(name).State=='ACQUIRED'||existing.get(name).State=='EXECUTING','Trabajo detenido: revisar antes de instalar.');jobId=existing.get(name).Id; }
             else jobId=System.schedule(name,'0 '+m+' * * * ?',new P11DeadlineSchedule());
             registered.put(name,String.valueOf(jobId));ids.add(jobId);
         }
@@ -71,11 +71,11 @@ public without sharing class P11DeadlineProcessor {
     }
     @TestVisible private static String jobName(Integer minuteValue) { return identityKey()+'_ESCALATION_'+(minuteValue<10?'0':'')+minuteValue; }
     private static void verifyJob(CronTrigger job,Map<String,Object> stored,String name) {
-        check(stored.containsKey(name)&&String.valueOf(stored.get(name))==String.valueOf(job.Id)&&job.OwnerId==UserInfo.getUserId()&&job.CronJobDetail.JobType=='7','Colisión o procedencia de programación P11 no verificada.');
-        Integer m=Integer.valueOf(name.right(2));check(job.CronExpression=='0 '+m+' * * * ?','La expresión de la franja P11 ha cambiado.');
+        check(stored.containsKey(name)&&String.valueOf(stored.get(name))==String.valueOf(job.Id)&&job.OwnerId==UserInfo.getUserId()&&job.CronJobDetail.JobType=='7','Colisión o procedencia de programación no verificada.');
+        Integer m=Integer.valueOf(name.right(2));check(job.CronExpression=='0 '+m+' * * * ?','La expresión de la franja ha cambiado.');
     }
     public static void stop() {
-        requireTechnical();check(FeatureManagement.checkPermission('P11_Configure'),'Detener exige configuración técnica P11.');P11_Processor__c config=registry(true);
+        requireTechnical();check(FeatureManagement.checkPermission('P11_Configure'),'Detener exige configuración técnica autorizada.');P11_Processor__c config=registry(true);
         Map<String,Object> stored=(Map<String,Object>)JSON.deserializeUntyped(config.Jobs__c);Set<Id> ids=new Set<Id>();for(Object jobValue:stored.values())ids.add(Id.valueOf(String.valueOf(jobValue)));
         for(CronTrigger job:[SELECT Id,OwnerId,CronExpression,State,CronJobDetail.Name,CronJobDetail.JobType FROM CronTrigger WHERE Id IN :ids]) {
             verifyJob(job,stored,job.CronJobDetail.Name);if(!new Set<String>{'DELETED','COMPLETE','ERROR'}.contains(job.State))System.abortJob(job.Id);
@@ -109,7 +109,7 @@ public without sharing class P11DeadlineProcessor {
         config.ActiveRun__c=current.Id;writeRecord(config);return current.Id;
     }
     public static Id requestSweep() {
-        requireTechnical();check(FeatureManagement.checkPermission('P11_Configure'),'La ejecución manual exige configuración técnica P11.');
+        requireTechnical();check(FeatureManagement.checkPermission('P11_Configure'),'La ejecución manual exige configuración técnica autorizada.');
         Savepoint sp=Database.setSavepoint();try { return launch(registry(true),'Manual',null); } catch(Exception ex) { Database.rollback(sp);throw ex; } finally { Database.releaseSavepoint(sp); }
     }
     public static void verifyBatch(Id runId,Id jobId) {
@@ -143,7 +143,7 @@ public without sharing class P11DeadlineProcessor {
         P11_ResolutionCycle__c selected=[SELECT Case__c FROM P11_ResolutionCycle__c WHERE Id=:cycleId];Id caseId=selected.Case__c;
         Case parent=[SELECT Id,OwnerId,Priority,P11_Version__c,P11_ResponseDue__c,P11_ResponseEffective__c,P11_RespondedAt__c,P11_PolicySnapshot__c,P11_CalendarSnapshot__c FROM Case WHERE Id=:caseId FOR UPDATE];
         P11_ResolutionCycle__c cycle=[SELECT Id,Case__c,Sequence__c,Version__c,State__c,Due__c,PolicySnapshot__c,CalendarSnapshot__c,ResolvedOriginal__c,ResolvedEffective__c,OnTime__c,Breached__c FROM P11_ResolutionCycle__c WHERE Id=:cycleId FOR UPDATE];
-        check(parent.P11_Version__c!=null&&cycle.Case__c==parent.Id,'Agregado P11 no válido.');
+        check(parent.P11_Version__c!=null&&cycle.Case__c==parent.Id,'Agregado no válido.');
         check(cycle.Due__c!=null&&parent.P11_ResponseDue__c!=null&&new Set<String>{'Active','Paused','Resolved'}.contains(cycle.State__c),'Objetivo o estado de ciclo no válido.');
         if(Test.isRunningTest()&&configFailureForTest.contains(cycleId))throw new ProcessingException('Configuración incompleta de prueba.');
         if(Test.isRunningTest()&&failOnce.remove(cycleId))throw new TransientFailureException('Fallo transitorio de prueba.');

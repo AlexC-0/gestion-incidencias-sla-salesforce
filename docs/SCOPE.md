@@ -1,6 +1,6 @@
 # Alcance y criterios de aceptación
 
-## Entrega 1
+## Alta y primera respuesta
 
 El recorrido previsto crea un caso ficticio con asunto, descripción, categoría y prioridad; lo encola, permite su toma por un agente autorizado y registra una primera respuesta expresa. Cuenta y contacto son opcionales; si se indican, deben ser accesibles y el contacto debe pertenecer a la cuenta.
 
@@ -25,18 +25,18 @@ Son minutos laborables de lunes a viernes de 09:00 a 17:00, Europe/Madrid. Los d
 
 La matriz vigente de 18 criterios está en [ACCEPTANCE.md](ACCEPTANCE.md). [STATUS.md](STATUS.md) separa implementación, comprobación local, Salesforce y aceptación. La selección vigente es v2: conserva las prioridades y jornada anteriores y añade el festivo ficticio 2027-01-07 a su calendario independiente. V1 permanece publicada e inmutable para sus ciclos.
 
-| Entrega | Alcance conservado | Comprobación actual | Pendiente |
+| Funcionalidad | Alcance conservado | Comprobación actual | Pendiente |
 | --- | --- | --- | --- |
-| 1 | Creación válida/inválida, cuenta/contacto, clasificación, colas, toma, primera respuesta y fechas | Apex, cuatro categorías API, repetición y Flow con agente mínimo | Ninguno |
-| 2 | Resolución, explicación, pausas, consumo, presupuesto cero, reapertura, prioridad, reasignación e historia transaccional | Apex, API/pantalla con tres actores; pausa positiva y cierres tardíos aislados; v2 e historia | Ninguno |
-| 3 | Vencimientos, escalado único por respuesta/ciclo, lotes, recuperación, programación y supervisión | Apex, franjas autónomas, fallo real de candidato, recuperación y solapamiento nativo de seis familias | Ninguno; 200 hechos y confirmación comprobados |
-| 4 | Matriz, regresión con huella, recibos exactos y procedencia productor/confirmación | 81 locales; 56 Apex; fuentes coincidentes, API, pantalla y trazas nativas | Ninguno; apta para cierre técnico |
+| Alta y primera respuesta | Creación válida/inválida, cuenta/contacto, clasificación, colas, toma, primera respuesta y fechas | Apex, cuatro categorías API, repetición y Flow con agente mínimo | Ninguno |
+| Ciclo de resolución | Resolución, explicación, pausas, consumo, presupuesto cero, reapertura, prioridad, reasignación e historia transaccional | Apex, API/pantalla con tres actores; pausa positiva y cierres tardíos aislados; v2 e historia | Ninguno |
+| Vencimientos y supervisión | Vencimientos, escalado único por respuesta/ciclo, lotes, recuperación, programación y supervisión | Apex, franjas autónomas, fallo real de candidato, recuperación y solapamiento nativo de seis familias | Ninguno; 200 hechos y confirmación comprobados |
+| Aceptación integral | Matriz, regresión con huella, recibos exactos y procedencia productor/confirmación | 81 locales; 56 Apex; fuentes coincidentes, API, pantalla y trazas nativas | Ninguno; apta para cierre técnico |
 
-El desarrollo local puede continuar mientras se completan validaciones de entregas anteriores. La aceptación exige pruebas reales adecuadas al criterio; análisis sintáctico, fixtures o llamadas manuales no sustituyen interfaz, concurrencia ni autonomía.
+El desarrollo local puede continuar mientras se completan validaciones de funcionalidades anteriores. La aceptación exige pruebas reales adecuadas al criterio; análisis sintáctico, fixtures o llamadas manuales no sustituyen interfaz, concurrencia ni autonomía.
 
 La captura del 2026-12-07 comprobó 200 escalados autónomos y un barrido programado posterior de confirmación, después del objetivo real y sin alterar casos. VOLUME_ACCEPTANCE conserva ambos grafos separados. No crear otra cohorte ni adelantar fechas para repetir evidencias.
 
-La preservación y retirada específica de capacidad ya se completaron según CAPACITY_DECISION. Las dos copias y evidencias P10 permanecen separadas; no se autoriza otra retirada.
+La preservación y retirada específica de capacidad ya se completaron según CAPACITY_DECISION. Las dos copias y evidencias del entorno anterior permanecen separadas; no se autoriza otra retirada.
 
 ## Exclusiones
 

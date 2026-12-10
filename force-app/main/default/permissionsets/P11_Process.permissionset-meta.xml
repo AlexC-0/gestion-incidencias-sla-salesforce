@@ -16,6 +16,6 @@
         <enabled>true</enabled>
         <name>P11_Process</name>
     </customPermissions>
-    <description>Procesador técnico acotado a registros P11. No concede operaciones de atención ni edición de hechos.</description>
-    <label>P11: procesamiento técnico</label>
+    <description>Procesador técnico acotado a registros de compromisos. No concede operaciones de atención ni edición de hechos.</description>
+    <label>procesamiento técnico</label>
 </PermissionSet>

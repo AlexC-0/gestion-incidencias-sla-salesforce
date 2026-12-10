@@ -7,7 +7,7 @@ private class P11DeadlineTest {
     private static void at(Datetime instant) { P11CaseService.clock=new FixedClock(instant);P11DeadlineProcessor.clock=new FixedClock(instant); }
     private static Datetime monday() { return Datetime.newInstanceGmt(2026,12,7,8,0,0); }
     private static User actor(String tag,Boolean operational,Boolean processing) {
-        User row=new User(Alias=('p11'+tag).left(8),LastName='P11 DEMO '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='Europe/Madrid',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);if(operational){row.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName='P11_Supervisor'].Id;}insert row;
+        User row=new User(Alias=('p11'+tag).left(8),LastName='Actor ficticio '+tag,Email='p11-'+tag+'@example.invalid',Username='p11-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid',EmailEncodingKey='UTF-8',LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='Europe/Madrid',ProfileId=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce'].Id);if(operational){row.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName='P11_Supervisor'].Id;}insert row;
         Set<String> names=new Set<String>();if(operational)names.add('P11_Supervisor');if(processing)names.addAll(new Set<String>{'P11_Process','P11_Configure'});
         List<PermissionSetAssignment> assignments=new List<PermissionSetAssignment>();for(PermissionSet p:[SELECT Id FROM PermissionSet WHERE Name IN :names])assignments.add(new PermissionSetAssignment(AssigneeId=row.Id,PermissionSetId=p.Id));insert assignments;
         if(operational) { List<GroupMember> groups=new List<GroupMember>();for(Group queue:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN ('P11_Acceso','P11_Tecnica','P11_Consulta','P11_General')])groups.add(new GroupMember(GroupId=queue.Id,UserOrGroupId=row.Id));insert groups; }return row;
@@ -20,7 +20,7 @@ private class P11DeadlineTest {
         P11CaseService.Command c=new P11CaseService.Command();c.operation=op;c.caseId=caseId;c.requestKey='e3_'+EncodingUtil.convertToHex(Crypto.generateAesKey(128));c.content='Explicación ficticia.';c.pauseReason='PendingCustomer';if(caseId!=null)c.expectedVersion=[SELECT P11_Version__c FROM Case WHERE Id=:caseId].P11_Version__c;return c;
     }
     private static Id createCase(Boolean respond) {
-        P11CaseService.Command c=command('CREATE',null);c.subject='P11 DEMO vencimientos';c.description='Datos ficticios.';c.category='Acceso';c.priority='High';Id id=P11CaseService.execute(c).caseId;
+        P11CaseService.Command c=command('CREATE',null);c.subject='Incidencia ficticia: vencimientos';c.description='Datos ficticios.';c.category='Acceso';c.priority='High';Id id=P11CaseService.execute(c).caseId;
         if(respond)P11CaseService.execute(command('RESPOND',id));return id;
     }
     private static P11_ResolutionCycle__c cycle(Id caseId) { Id id=[SELECT P11_ActiveCycle__c FROM Case WHERE Id=:caseId].P11_ActiveCycle__c;return [SELECT Id,Due__c,State__c,PolicySnapshot__c,CalendarSnapshot__c,Version__c,ResolvedOriginal__c,ResolvedEffective__c,OnTime__c,Breached__c FROM P11_ResolutionCycle__c WHERE Id=:id]; }
@@ -103,7 +103,7 @@ private class P11DeadlineTest {
     }
     @IsTest static void candidateLocatorIncludesAtLeastTwoHundredCases() {
         User actor=actor('bulk',true,true);System.runAs(actor) {
-            at(System.now().addDays(-30));bind();List<Case> rows=new List<Case>();for(Integer i=0;i<200;i++)rows.add(new Case(Subject='P11 DEMO lote '+i,Description='Ficticio',Origin='Web',Priority='High',P11_Category__c='General',P11_CreateKey__c='e3bulk_'+i));insert rows;
+            at(System.now().addDays(-30));bind();List<Case> rows=new List<Case>();for(Integer i=0;i<200;i++)rows.add(new Case(Subject='Incidencia ficticia: lote '+i,Description='Ficticio',Origin='Web',Priority='High',P11_Category__c='General',P11_CreateKey__c='e3bulk_'+i));insert rows;
             Set<Id> ids=new Map<Id,Case>(rows).keySet(),found=new Set<Id>();for(P11_ResolutionCycle__c cycle:[SELECT Id,Case__c FROM P11_ResolutionCycle__c WHERE Case__c IN :ids])found.add(cycle.Id);
             Test.startTest();Database.QueryLocatorIterator iterator=P11DeadlineBatch.candidates().iterator();while(iterator.hasNext())found.remove(iterator.next().Id);System.assertEquals(0,found.size(),'Ningún ciclo de los 200 casos queda fuera del locator.');System.assertEquals(10,P11DeadlineProcessor.SCOPE);Test.stopTest();
         }
@@ -149,7 +149,7 @@ private class P11DeadlineTest {
     }
     @IsTest static void supervisionPaginatesResponseAndActiveCyclesWithoutOmissions() {
         User manager=actor('pages',true,false);System.runAs(manager) {
-            at(monday());List<Case> rows=new List<Case>();for(Integer i=0;i<26;i++)rows.add(new Case(Subject='P11 DEMO página '+i,Description='Ficticio',Origin='Web',Priority='High',P11_Category__c='General',P11_CreateKey__c='e3_page_'+i));insert rows;
+            at(monday());List<Case> rows=new List<Case>();for(Integer i=0;i<26;i++)rows.add(new Case(Subject='Incidencia ficticia: página '+i,Description='Ficticio',Origin='Web',Priority='High',P11_Category__c='General',P11_CreateKey__c='e3_page_'+i));insert rows;
             Test.startTest();P11Supervision.testCases=new Map<Id,Case>(rows).keySet();P11Supervision.Report first=readView('RESPONSE',null);System.assert(first.hasMore);System.assertNotEquals(null,first.nextCursor);System.assertEquals(25,first.content.countMatches('<p>'));
             P11Supervision.Report second=readView('RESPONSE',Id.valueOf(first.nextCursor));System.assert(!second.hasMore);System.assertEquals(null,second.nextCursor);System.assertEquals(1,second.content.countMatches('<p>'));
             first=readView('ACTIVE',null);System.assert(first.hasMore);second=readView('ACTIVE',Id.valueOf(first.nextCursor));System.assert(!second.hasMore);System.assertEquals(1,second.content.countMatches('<p>'));

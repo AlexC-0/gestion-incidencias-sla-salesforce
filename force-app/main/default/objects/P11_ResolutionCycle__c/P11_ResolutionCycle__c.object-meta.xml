@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <deploymentStatus>Deployed</deploymentStatus>
-    <label>Ciclo de resolución P11</label>
+    <label>Ciclo de resolución</label>
     <nameField>
         <displayFormat>P11-C-{000000}</displayFormat>
         <label>Ciclo</label>
         <type>AutoNumber</type>
     </nameField>
-    <pluralLabel>Ciclos de resolución P11</pluralLabel>
+    <pluralLabel>Ciclos de resolución</pluralLabel>
     <sharingModel>ControlledByParent</sharingModel>
 </CustomObject>

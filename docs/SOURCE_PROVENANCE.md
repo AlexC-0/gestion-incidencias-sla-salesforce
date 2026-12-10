@@ -29,7 +29,7 @@ Existe además force-app/main/default/lwc/jsconfig.json, no publicado en esa ref
 
 ## Reproducción
 
-Desde P11, con la copia privada original conservada:
+Desde la raíz del repositorio, con la copia privada original conservada:
 
 ~~~powershell
 node scripts/source-audit.cjs 3a9dd13f41d1a032440d474b7e9de8f9e18d084e .local/closing/original-source
@@ -46,3 +46,7 @@ Las rutas se convierten a POSIX y se ordenan por punto de código, sin depender 
 Cada inventario nuevo registra sha256 canónico y rawSha256 por archivo, digest agregado canónico y rawDigest, además de hashes documental canónico y crudo. La regresión y el despliegue comprueban que no cambie ninguna de las dos representaciones durante su ejecución. El ámbito 3 no se aplica retroactivamente a recibos del ámbito 2: la auditoría histórica y los nuevos recibos se consultan por separado.
 
 Las regresiones contrastan entradas LF/CRLF, rutas y orden Windows/POSIX, contenido real, archivos adicionales, binarios, BOM, Unicode y rechazo de ambigüedades. No equivalen a afirmar una ejecución nativa de la suite en otro sistema operativo. La validación final de fuentes, manifiesto y pruebas se registra en STATUS y TECHNICAL_CLOSURE.
+
+## Fuentes de la revisión local del 10 de diciembre
+
+La base revisada es 9219348745f6861cf945c6c0ea424e2e8bca293e. Las etiquetas, generadores y conversión corregidos cambian la huella operativa; los recibos de 81 comprobaciones locales y 56 Apex no se atribuyen al árbol actual. Los recibos locales nuevos conservan los mismos algoritmos canónico/crudo de ámbito 3, sin modificar inventarios, bytes ni hashes históricos. La matriz conserva por separado sus hashes documentales y sus 18 criterios históricos. El paquete físico nuevo exige 89 archivos y 198 miembros; los recibos antiguos de conversión no prueban ese contenido. [LOCAL_REVIEW.md](LOCAL_REVIEW.md) delimita esta revisión.

@@ -14,7 +14,7 @@
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>P11 · Supervisión</masterLabel>
+    <masterLabel>Supervisión de compromisos</masterLabel>
     <template>
         <name>flexipage:defaultAppHomeTemplate</name>
     </template>

@@ -7,8 +7,8 @@ function instant(value,label){const n=typeof value==='string'&&/^\d{4}-\d{2}-\d{
 const minute=n=>Math.floor(n/60000)*60000,second=n=>Math.floor(n/1000);
 function index(rows,label){need(Array.isArray(rows),'Falta procedencia: '+label);const result=new Map();for(const row of rows){need(fullId(row.Id)&&!result.has(row.Id),'Identidad ausente o duplicada: '+label);result.set(row.Id,row);}return result;}
 function assertBulkEvidence(cohort,cases,escalations,confirmationRun,confirmationJob,provenance){
- need(cohort?.project==='P11'&&fullId(cohort.orgId,'00D')&&fullId(cohort.technicalUserId,'005'),'Falta el ámbito P11 verificado de la cohorte.');
- need(cohort.caseIds?.length>=200&&new Set(cohort.caseIds).size===cohort.caseIds.length&&cohort.caseIds.every(x=>fullId(x,'500')),'Se requieren al menos 200 casos P11 únicos.');
+ need(cohort?.project==='P11'&&fullId(cohort.orgId,'00D')&&fullId(cohort.technicalUserId,'005'),'Falta el ámbito verificado de la cohorte.');
+ need(cohort.caseIds?.length>=200&&new Set(cohort.caseIds).size===cohort.caseIds.length&&cohort.caseIds.every(x=>fullId(x,'500')),'Se requieren al menos 200 casos únicos.');
  const ids=new Set(cohort.caseIds),current=index(cases,'casos'),initial=index(cohort.initial,'casos iniciales');
  need(current.size===ids.size&&initial.size===ids.size&&[...current.keys()].every(id=>ids.has(id))&&[...initial.keys()].every(id=>ids.has(id)),'La captura no cubre toda la cohorte.');
  need(provenance?.schemaVersion===2&&provenance.scope?.project==='P11'&&provenance.scope.orgId===cohort.orgId&&provenance.scope.technicalUserId===cohort.technicalUserId,'Falta procedencia de la misma organización y cuenta técnica.');
@@ -25,10 +25,10 @@ function assertBulkEvidence(cohort,cases,escalations,confirmationRun,confirmatio
   const created=instant(job.CreatedDate,'creación Batch'),completed=instant(job.CompletedDate,'fin Batch');need(second(created)>=second(start)&&second(created)<=second(end)&&second(completed)>=second(end),'Fechas Batch incompatibles con la ejecución.');
   const trigger=triggers.get(run.TriggerId__c);need(trigger&&fullId(trigger.Id,'08e')&&trigger.OwnerId===user&&trigger.CronJobDetail?.JobType==='7'&&Number.isInteger(trigger.TimesTriggered)&&trigger.TimesTriggered>=1,'Falta evidencia nativa del trigger utilizado.');
   new Intl.DateTimeFormat('en',{timeZone:trigger.TimeZoneSidKey});
-  const name=trigger.CronJobDetail.Name,match=/^P11_ESCALATION_(\d{2})$/.exec(name||'');need(match&&Number(match[1])<60&&Number(match[1])%5===0&&trigger.CronExpression==='0 '+Number(match[1])+' * * * ?'&&typeof trigger.TimeZoneSidKey==='string','Trigger o expresión incompatible con P11.');
+  const name=trigger.CronJobDetail.Name,match=/^P11_ESCALATION_(\d{2})$/.exec(name||'');need(match&&Number(match[1])<60&&Number(match[1])%5===0&&trigger.CronExpression==='0 '+Number(match[1])+' * * * ?'&&typeof trigger.TimeZoneSidKey==='string','Trigger o expresión incompatible con la programación registrada.');
   need(instant(trigger.StartTime,'alta del trigger')<=start&&instant(trigger.PreviousFireTime,'disparo observado')>=instant(trigger.StartTime,'alta del trigger'),'Fechas del trigger incompatibles.');
   const scheduled=[...jobs.values()].filter(j=>j.JobType==='ScheduledApex'&&j.CronTriggerId===trigger.Id&&j.ApexClassId===scheduleClass&&j.CreatedById===user&&['Queued','Completed'].includes(j.Status)&&j.NumberOfErrors===0&&second(instant(j.CreatedDate,'alta Scheduled'))<=second(start)&&(j.Status!=='Completed'||second(instant(j.CompletedDate,'fin Scheduled'))>=second(start)));
-  need(scheduled.length>=1,'Falta el trabajo ScheduledApex de la clase y trigger P11.');
+  need(scheduled.length>=1,'Falta el trabajo ScheduledApex de la clase y trigger.');
   if(job.ParentJobId!=null)need(scheduled.some(j=>j.Id===job.ParentJobId),'El padre del Batch no corresponde a su programador.');
   const proof={run,job,trigger,start,end,created};verified.set(id,proof);return proof;
  }

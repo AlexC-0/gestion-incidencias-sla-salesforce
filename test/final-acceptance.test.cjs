@@ -2,7 +2,7 @@
 const test=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs');
 test('la matriz distingue observación, limitación y corrección sin aceptar evidencia incompleta',()=>{
  const {validatePlan}=require('../scripts/lib/acceptance.cjs');const p=JSON.parse(fs.readFileSync('config/acceptance-plan.json'));
- for(const state of ['executed-verified','executed-limited','pending-observation','failed-corrected']){const next=structuredClone(p);delete next.readiness;next.criteria[0].acceptance=state;next.criteria[0].verification={state,evidence:[{category:'api',reference:'.local/demo-result.json',context:'P11 / referencia publicada 128efb0'}],remaining:['executed-limited','pending-observation'].includes(state)?['Ensayo pendiente']:[]};a.doesNotThrow(()=>validatePlan(next,fs.existsSync));}
+ for(const state of ['executed-verified','executed-limited','pending-observation','failed-corrected']){const next=structuredClone(p);delete next.readiness;next.criteria[0].acceptance=state;next.criteria[0].verification={state,evidence:[{category:'api',reference:'.local/demo-result.json',context:'/ referencia publicada 128efb0'}],remaining:['executed-limited','pending-observation'].includes(state)?['Ensayo pendiente']:[]};a.doesNotThrow(()=>validatePlan(next,fs.existsSync));}
  const next=structuredClone(p);next.criteria[0].acceptance='executed-verified';delete next.criteria[0].verification;a.throws(()=>validatePlan(next,fs.existsSync));
 });
 test('cambiar solo la matriz documental no altera la huella desplegable ni excluye configuración operativa',()=>{

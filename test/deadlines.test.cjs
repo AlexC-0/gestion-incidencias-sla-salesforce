@@ -1,6 +1,6 @@
 ﻿const fs=require('node:fs'),test=require('node:test'),a=require('node:assert/strict');
 const b='force-app/main/default/';
-test('la entrega 3 incluye escalados únicos, ejecuciones, recuperación y registro del programador',()=>{for(const n of ['P11_Escalation__c','P11_ProcessingRun__c','P11_ProcessingAttempt__c','P11_Processor__c'])a.ok(fs.existsSync(b+'objects/'+n+'/'+n+'.object-meta.xml'),'Falta '+n);});
+test('el procesamiento incluye escalados únicos, ejecuciones, recuperación y registro del programador',()=>{for(const n of ['P11_Escalation__c','P11_ProcessingRun__c','P11_ProcessingAttempt__c','P11_Processor__c'])a.ok(fs.existsSync(b+'objects/'+n+'/'+n+'.object-meta.xml'),'Falta '+n);});
 test('el detector y la programación permanecen separados del contrato operativo',()=>{for(const n of ['P11DeadlineProcessor','P11DeadlineBatch','P11DeadlineSchedule','P11Supervision','P11DeadlineTest'])a.ok(fs.existsSync(b+'classes/'+n+'.cls'),'Falta '+n);a.doesNotMatch(fs.readFileSync(b+'classes/P11CaseApi.cls','utf8'),/detectedAt|clock|processingTime/);});
 test('la supervisión tiene un acceso navegable y un Flow de lectura',()=>{for(const p of ['tabs/P11_Supervision.tab-meta.xml','flexipages/P11_Supervision.flexipage-meta.xml','flows/P11_Supervision.flow-meta.xml'])a.ok(fs.existsSync(b+p),'Falta '+p);});
 const {parseXml}=require('../scripts/verify.cjs');

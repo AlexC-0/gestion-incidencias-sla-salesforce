@@ -2,7 +2,7 @@
   "name": "gestion-incidencias-sla-salesforce",
   "version": "0.1.0",
   "private": true,
-  "description": "P11: gestión de casos y compromisos de atención simulada.",
+  "description": "Gestión de incidencias y compromisos de atención en Salesforce con datos ficticios.",
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "verify": "node scripts/verify.cjs",

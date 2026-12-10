@@ -7,7 +7,7 @@ private class P11CaseServiceTest {
     }
     private static User actor(String tag,String permissionSetName,Boolean inQueues) {
         Profile profile=[SELECT Id FROM Profile WHERE Name='Minimum Access - Salesforce' LIMIT 1];
-        User u=new User(Alias=('p11'+tag).left(8),Email='p11-'+tag+'@example.invalid',EmailEncodingKey='UTF-8',LastName='P11 DEMO '+tag,
+        User u=new User(Alias=('p11'+tag).left(8),Email='p11-'+tag+'@example.invalid',EmailEncodingKey='UTF-8',LastName='Actor ficticio '+tag,
             LanguageLocaleKey='en_US',LocaleSidKey='en_US',TimeZoneSidKey='America/Los_Angeles',ProfileId=profile.Id,
             Username='p11-'+tag+'-'+EncodingUtil.convertToHex(Crypto.generateAesKey(128))+'@example.invalid');
         if(permissionSetName=='P11_Agent'||permissionSetName=='P11_Supervisor')u.UserRoleId=[SELECT Id FROM UserRole WHERE DeveloperName=:permissionSetName].Id;
@@ -17,7 +17,7 @@ private class P11CaseServiceTest {
         return u;
     }
     private static P11CaseService.Command createCommand(String key) {
-        P11CaseService.Command c=new P11CaseService.Command(); c.operation='CREATE'; c.requestKey=key; c.subject='P11 DEMO acceso'; c.description='Datos ficticios para pruebas.'; c.category='Acceso'; c.priority='High'; return c;
+        P11CaseService.Command c=new P11CaseService.Command(); c.operation='CREATE'; c.requestKey=key; c.subject='Incidencia ficticia: acceso'; c.description='Datos ficticios para pruebas.'; c.category='Acceso'; c.priority='High'; return c;
     }
     private static P11CaseService.Command action(String op,Id caseId,Decimal version,String key) {
         P11CaseService.Command c=new P11CaseService.Command(); c.operation=op; c.caseId=caseId; c.expectedVersion=version; c.requestKey=key; return c;
@@ -44,7 +44,7 @@ private class P11CaseServiceTest {
         User a=actor('bulk','P11_Agent',true);
         System.runAs(a) {
             at(Datetime.newInstanceGmt(2026,12,4,17,0,0)); List<Case> rows=new List<Case>();
-            for(Integer i=0;i<200;i++) rows.add(new Case(Subject='P11 DEMO '+i,Description='Ficticio',P11_Category__c=(Math.mod(i,4)==0?'General':Math.mod(i,4)==1?'Tecnica':Math.mod(i,4)==2?'Consulta':'Acceso'),Priority='High',P11_CreateKey__c='bulk_0000_'+i));
+            for(Integer i=0;i<200;i++) rows.add(new Case(Subject='Incidencia ficticia: '+i,Description='Ficticio',P11_Category__c=(Math.mod(i,4)==0?'General':Math.mod(i,4)==1?'Tecnica':Math.mod(i,4)==2?'Consulta':'Acceso'),Priority='High',P11_CreateKey__c='bulk_0000_'+i));
             Test.startTest(); insert rows; Test.stopTest();
             Set<Id> ids=new Map<Id,Case>(rows).keySet(); System.assertEquals(200,[SELECT COUNT() FROM P11_Evidence__c WHERE Case__c IN :ids]);
             Map<String,Id> queues=new Map<String,Id>();for(Group g:[SELECT Id,DeveloperName FROM Group WHERE Type='Queue' AND DeveloperName LIKE 'P11_%']) queues.put(g.DeveloperName,g.Id);
@@ -54,9 +54,9 @@ private class P11CaseServiceTest {
     @IsTest static void invalidCasesHaveNoPartialHistory() {
         User a=actor('invalid','P11_Agent',true);
         System.runAs(a) {
-            List<Case> rows=new List<Case>{new Case(Subject='P11 DEMO',P11_Category__c='Acceso',Priority='High',P11_CreateKey__c='invalid_01'),new Case(Subject='P11 DEMO',Description='Ficticio',P11_Category__c='Acceso',Priority='High',P11_CreateKey__c='invalid_02',P11_ResponseDue__c=System.now())};
+            List<Case> rows=new List<Case>{new Case(Subject='Incidencia ficticia:',P11_Category__c='Acceso',Priority='High',P11_CreateKey__c='invalid_01'),new Case(Subject='Incidencia ficticia:',Description='Ficticio',P11_Category__c='Acceso',Priority='High',P11_CreateKey__c='invalid_02',P11_ResponseDue__c=System.now())};
             Integer beforeCount=[SELECT COUNT() FROM P11_Evidence__c]; Database.SaveResult[] results=Database.insert(rows,false); for(Database.SaveResult r:results)System.assertEquals(false,r.isSuccess()); System.assertEquals(beforeCount,[SELECT COUNT() FROM P11_Evidence__c]);
-            List<Case> duplicate=new List<Case>();for(Integer i=0;i<2;i++)duplicate.add(new Case(Subject='P11 DEMO',Description='Ficticio',P11_Category__c='Acceso',Priority='High',P11_CreateKey__c='same_key_01'));
+            List<Case> duplicate=new List<Case>();for(Integer i=0;i<2;i++)duplicate.add(new Case(Subject='Incidencia ficticia:',Description='Ficticio',P11_Category__c='Acceso',Priority='High',P11_CreateKey__c='same_key_01'));
             Boolean rejected=false;try{insert duplicate;}catch(DmlException ex){rejected=true;}System.assert(rejected);System.assertEquals(beforeCount,[SELECT COUNT() FROM P11_Evidence__c]);
         }
     }
@@ -112,7 +112,7 @@ private class P11CaseServiceTest {
     }
     @IsTest static void accountContactMustBeConsistent() {
         User a=actor('contact','P11_Supervisor',true);
-        System.runAs(a){Account x=new Account(Name='P11 DEMO A'),y=new Account(Name='P11 DEMO B');insert new List<Account>{x,y};Contact p=new Contact(LastName='P11 DEMO',AccountId=x.Id);insert p;P11CaseService.Command c=createCommand('contact_bad_01');c.accountId=y.Id;c.contactId=p.Id;Boolean rejected=false;try{P11CaseService.execute(c);}catch(P11CaseService.P11Exception ex){rejected=true;}System.assert(rejected);c.requestKey='contact_good_01';c.accountId=x.Id;System.assertNotEquals(null,P11CaseService.execute(c).caseId);}
+        System.runAs(a){Account x=new Account(Name='Entidad ficticia A'),y=new Account(Name='Entidad ficticia B');insert new List<Account>{x,y};Contact p=new Contact(LastName='Contacto ficticio',AccountId=x.Id);insert p;P11CaseService.Command c=createCommand('contact_bad_01');c.accountId=y.Id;c.contactId=p.Id;Boolean rejected=false;try{P11CaseService.execute(c);}catch(P11CaseService.P11Exception ex){rejected=true;}System.assert(rejected);c.requestKey='contact_good_01';c.accountId=x.Id;System.assertNotEquals(null,P11CaseService.execute(c).caseId);}
     }
     @IsTest static void anotherAgentCannotRespondToOwnedCase() {
         User a=actor('owner2','P11_Agent',true),b=actor('other2','P11_Agent',true);Id caseId;
@@ -160,7 +160,7 @@ private class P11CaseServiceTest {
             at(Datetime.newInstanceGmt(2026,12,5,20,30,0));P11CaseService.Command original=createCommand('scope_normal_01');P11CaseService.Result normal=P11CaseService.execute(original);
             Id master=[SELECT Id FROM RecordType WHERE SobjectType='Case' AND DeveloperName='P11_Operational'].Id;
             System.assertEquals('v2',((Map<String,Object>)JSON.deserializeUntyped(normal.policy)).get('Version__c'));
-            List<Case> rows=new List<Case>{new Case(RecordTypeId=master,Subject='P11 DEMO normal bulk',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_bulk_normal'),new Case(RecordTypeId=typeId,Subject='P11 DEMO horario bulk',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_bulk_trial')};insert rows;
+            List<Case> rows=new List<Case>{new Case(RecordTypeId=master,Subject='Incidencia ficticia: normal bulk',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_bulk_normal'),new Case(RecordTypeId=typeId,Subject='Incidencia ficticia: horario bulk',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_bulk_trial')};insert rows;
             Map<Id,Case> saved=new Map<Id,Case>([SELECT RecordTypeId,P11_PolicySnapshot__c,P11_ResponseDue__c FROM Case WHERE Id IN :rows]);
             System.assertEquals('v2',((Map<String,Object>)JSON.deserializeUntyped(saved.get(rows[0].Id).P11_PolicySnapshot__c)).get('Version__c'));
             System.assertEquals('validation_v3',((Map<String,Object>)JSON.deserializeUntyped(saved.get(rows[1].Id).P11_PolicySnapshot__c)).get('Version__c'));
@@ -172,7 +172,7 @@ private class P11CaseServiceTest {
     @IsTest static void reopenedTypedCaseUsesItsPublishedScopeWithoutRewritingHistory() {
         User supervisor=actor('scopereopen','P11_Supervisor',true);insert new PermissionSetAssignment(AssigneeId=supervisor.Id,PermissionSetId=[SELECT Id FROM PermissionSet WHERE Name='P11_TrialCreate'].Id);
         System.runAs(supervisor){
-            at(Datetime.newInstanceGmt(2026,12,5,20,30,0));Case row=new Case(RecordTypeId=[SELECT Id FROM RecordType WHERE SobjectType='Case' AND DeveloperName='P11_Validation'].Id,Subject='P11 DEMO reapertura de ámbito',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_reopen_case');insert row;
+            at(Datetime.newInstanceGmt(2026,12,5,20,30,0));Case row=new Case(RecordTypeId=[SELECT Id FROM RecordType WHERE SobjectType='Case' AND DeveloperName='P11_Validation'].Id,Subject='Incidencia ficticia: reapertura de ámbito',Description='Ficticio',Priority='High',P11_Category__c='General',P11_CreateKey__c='scope_reopen_case');insert row;
             P11CaseService.Command reply=action('RESPOND',row.Id,1,'scope_reopen_reply');reply.content='Respuesta ficticia.';P11CaseService.execute(reply);P11CaseService.Command resolve=action('RESOLVE',row.Id,2,'scope_reopen_resolve');resolve.content='Resolución ficticia.';P11CaseService.execute(resolve);
             P11_ResolutionCycle__c closed=[SELECT Id,PolicySnapshot__c,CalendarSnapshot__c,Due__c,ResolvedOriginal__c FROM P11_ResolutionCycle__c WHERE Case__c=:row.Id];
             P11CaseService.Command reopen=action('REOPEN',row.Id,3,'scope_reopen_action');reopen.content='Nuevo ciclo del mismo ámbito publicado.';P11CaseService.execute(reopen);

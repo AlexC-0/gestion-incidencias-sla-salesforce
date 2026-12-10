@@ -4,5 +4,5 @@
     <active>true</active>
     <businessProcess>P11_Validation</businessProcess>
     <description>Ámbito explícito de ensayo; conserva separados los calendarios operativos.</description>
-    <label>P11 · Ensayo horario</label>
+    <label>Ensayo horario</label>
 </RecordType>

@@ -1,6 +1,6 @@
 # Contrato API operativo
 
-Endpoint: POST /services/apexrest/p11/v1/cases/. Requiere una sesión del actor P11 y acceso a la clase P11CaseApi. No admite marcas temporales aportadas por el cliente. La deserialización es estricta.
+Endpoint: POST /services/apexrest/p11/v1/cases/. Requiere una sesión del actor de atención y acceso a la clase P11CaseApi. No admite marcas temporales aportadas por el cliente. La deserialización es estricta.
 
 ## Crear
 
@@ -8,7 +8,7 @@ Endpoint: POST /services/apexrest/p11/v1/cases/. Requiere una sesión del actor 
 {
   "operation": "CREATE",
   "requestKey": "demo_create_0001",
-  "subject": "P11 DEMO acceso",
+  "subject": "Incidencia ficticia: acceso",
   "description": "Incidencia ficticia.",
   "category": "Acceso",
   "priority": "High"
@@ -24,7 +24,7 @@ accountId y contactId son opcionales. La clave admite de 8 a 80 caracteres alfan
 | READ | caseId | Ámbito operativo accesible. Devuelve versión y objetivos. |
 | TAKE | caseId, expectedVersion, requestKey | Miembro directo de la cola propietaria. |
 | RESPOND | caseId, expectedVersion, requestKey, content | Propietario o responsable; una sola primera respuesta. |
-| REASSIGN | caseId, expectedVersion, requestKey, content, newOwnerId | Responsable; motivo y destino P11 autorizado. |
+| REASSIGN | caseId, expectedVersion, requestKey, content, newOwnerId | Responsable; motivo y destino de atención autorizado. |
 | RESOLVE | caseId, expectedVersion, requestKey, content | Propietario o responsable; primera respuesta previa. |
 | PAUSE | caseId, expectedVersion, requestKey, content, pauseReason | Propietario o responsable; ciclo activo y no incumplido. |
 | RESUME | caseId, expectedVersion, requestKey | Propietario o responsable; pausa activa. content es opcional. |
@@ -51,4 +51,8 @@ La gestión técnica se realiza mediante scripts/processor.cjs y los métodos ac
 
 La captura técnica de volumen usa schemaVersion 2 y conserva las ejecuciones realmente referenciadas por Run__c, sus trabajos Batch y ScheduledApex, CronTrigger y clases nativas de la misma organización y cuenta técnica verificadas. producingRuns identifica productores; confirmation identifica el barrido posterior y cuántos hechos de la cohorte produjo realmente, incluso cero. Los resultados sin esta procedencia no acreditan autonomía. Una ejecución manual no se convierte en programada por presentar otro barrido correcto.
 
-`npm run sf:lifecycle` prepara y ejecuta, solo en destino verificado, un recorrido API de diez operaciones y dos ciclos con tres identidades. Conserva solicitudes y claves antes de enviar y compara fechas originales, objetivos y ciclos cerrados. Su plan lleva huella de fuentes y exclusión mutua local. Repetir recupera el mismo escenario; --new requiere haber terminado y conserva el plan anterior en historia privada. El resultado es API secuencial, no interfaz, concurrencia ni scheduler. Actualmente está preparado, no ejecutado.
+`npm run sf:lifecycle` prepara y ejecuta, solo en destino verificado, un recorrido API de diez operaciones y dos ciclos con tres identidades. Conserva solicitudes y claves antes de enviar y compara fechas originales, objetivos y ciclos cerrados. Su plan lleva huella de fuentes y exclusión mutua local. Repetir recupera el mismo escenario; --new requiere haber terminado y conserva el plan anterior en historia privada. El resultado es API secuencial, no interfaz, concurrencia ni scheduler. Su ejecución histórica se documenta en FINAL_ACCEPTANCE; esta revisión local no lo vuelve a ejecutar.
+
+## Revisión local de textos
+
+El ejemplo de alta y los generadores nuevos usan nombres funcionales. Los nombres API, endpoint, claves, expectedVersion, bloqueo Case → ciclo y autorización por actor se conservan. La compatibilidad con asuntos históricos se limita a recuperar la misma carga y a comprobar procedencia; no permite operar sobre casos ajenos. [LOCAL_REVIEW.md](LOCAL_REVIEW.md) documenta las excepciones.

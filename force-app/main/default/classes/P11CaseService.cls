@@ -59,7 +59,7 @@ public with sharing class P11CaseService {
         @InvocableVariable public String currentPriority;
         @InvocableVariable public Datetime currentResolutionDue;
     }
-    @InvocableMethod(label='P11: gestionar caso' description='Operaciones autorizadas; primera respuesta simulada sin envío.')
+    @InvocableMethod(label='Gestionar caso' description='Operaciones autorizadas; primera respuesta simulada sin envío.')
     public static List<Result> invoke(List<FlowCommand> commands) {
         require(commands != null && commands.size()==1,'Use una operación interactiva por transacción. Para lotes de creación use la API Case.');
         // Flow screen text boxes emit empty strings for optional references; the API keeps its typed contract.
@@ -152,7 +152,7 @@ public with sharing class P11CaseService {
         require(Schema.sObjectType.Case.isAccessible() && Schema.sObjectType.P11_Evidence__c.isAccessible(),'Falta acceso de lectura.');
         String columns=CASE_COLUMNS;
         Map<String,Schema.SObjectField> fields=Schema.sObjectType.Case.fields.getMap(); for(String name:columns.split(',')) require(fields.get(name).getDescribe().isAccessible(),'Falta lectura del campo Case.'+name);
-        List<Case> rows=Database.query('SELECT '+columns+' FROM Case WHERE Id = :caseId'+(locked?' FOR UPDATE':'')); require(rows.size()==1 && rows[0].P11_Version__c!=null,'Caso P11 no disponible.'); return rows[0];
+        List<Case> rows=Database.query('SELECT '+columns+' FROM Case WHERE Id = :caseId'+(locked?' FOR UPDATE':'')); require(rows.size()==1 && rows[0].P11_Version__c!=null,'Caso no disponible.'); return rows[0];
     }
     private static String policyVersionFor(Id recordTypeId) {
         P11_Settings__mdt selected=P11_Settings__mdt.getInstance('Active');
@@ -232,7 +232,7 @@ public with sharing class P11CaseService {
         try { update links;insert facts; } finally { for(Case row:rows)proposed.remove(row.Id);for(P11_Evidence__c fact:facts)evidence.remove(fact.OperationKey__c); }
     }
     public static void guardChanges(List<Case> rows,Map<Id,Case> oldRows) {
-        for(Case c:rows) { Case expected=proposed.get(c.Id); if(expected==null) { c.addError('Utilice las acciones P11 con versión observada. No se admite modificación directa.'); continue; } for(String name:GUARDED) if(c.get(name)!=expected.get(name)) { c.addError('Modificación ajena a la operación autorizada: '+name); break; } }
+        for(Case c:rows) { Case expected=proposed.get(c.Id); if(expected==null) { c.addError('Utilice las acciones con versión observada. No se admite modificación directa.'); continue; } for(String name:GUARDED) if(c.get(name)!=expected.get(name)) { c.addError('Modificación ajena a la operación autorizada: '+name); break; } }
     }
     public static void guardEvidence(List<P11_Evidence__c> rows) {
         for(P11_Evidence__c f:rows) { P11_Evidence__c expected=evidence.get(f.OperationKey__c); if(expected==null) { f.addError('La evidencia solo se crea mediante una operación autorizada.'); continue; } for(String name:new List<String>{'Case__c','OperationKey__c','PayloadHash__c','Kind__c','Content__c','Actor__c','OriginalAt__c','EffectiveAt__c','VersionAfter__c','PreviousOwner__c','NewOwner__c','Cycle__c','Data__c'}) if(f.get(name)!=expected.get(name)) { f.addError('Contenido de evidencia no autorizado.'); break; } }
@@ -243,9 +243,9 @@ public with sharing class P11CaseService {
     private static Boolean member(Id groupId,Id userId) { return [SELECT COUNT() FROM Group WHERE Id=:groupId AND Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]==1 && [SELECT COUNT() FROM GroupMember WHERE GroupId=:groupId AND UserOrGroupId=:userId]==1; }
     private static void authorizeOwner(Id ownerId) {
         if(ownerId.getSObjectType()==Group.SObjectType) require([SELECT COUNT() FROM Group WHERE Id=:ownerId AND Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]==1,'Cola no autorizada.');
-        else { require(ownerId.getSObjectType()==User.SObjectType && [SELECT COUNT() FROM User WHERE Id=:ownerId AND IsActive=true]==1,'Agente no disponible.'); require([SELECT COUNT() FROM PermissionSetAssignment WHERE AssigneeId=:ownerId AND PermissionSet.Name IN ('P11_Agent','P11_Supervisor')]>0,'Destinatario sin permiso operativo P11.'); Set<Id> ids=new Set<Id>(); for(Group g:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]) ids.add(g.Id); require([SELECT COUNT() FROM GroupMember WHERE GroupId IN :ids AND UserOrGroupId=:ownerId]>0,'Destinatario sin cola P11 autorizada.'); }
+        else { require(ownerId.getSObjectType()==User.SObjectType && [SELECT COUNT() FROM User WHERE Id=:ownerId AND IsActive=true]==1,'Agente no disponible.'); require([SELECT COUNT() FROM PermissionSetAssignment WHERE AssigneeId=:ownerId AND PermissionSet.Name IN ('P11_Agent','P11_Supervisor')]>0,'Destinatario sin permiso operativo de atención.'); Set<Id> ids=new Set<Id>(); for(Group g:[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName IN :P11_QUEUE_NAMES]) ids.add(g.Id); require([SELECT COUNT() FROM GroupMember WHERE GroupId IN :ids AND UserOrGroupId=:ownerId]>0,'Destinatario sin cola autorizada.'); }
     }
-    private static void operational() { require(FeatureManagement.checkPermission('P11_Agent') || supervisor(),'Se requiere permiso operativo P11.'); }
+    private static void operational() { require(FeatureManagement.checkPermission('P11_Agent') || supervisor(),'Se requiere permiso operativo de atención.'); }
     private static Boolean supervisor() { return FeatureManagement.checkPermission('P11_Supervisor'); }
     private static void checkKey(String key) { require(key!=null && Pattern.matches('[A-Za-z0-9_-]{8,80}',key),'Clave de operación requerida: 8–80 caracteres alfanuméricos, guion o guion bajo.'); }
     @TestVisible private static Datetime minute(Datetime instant) { return Datetime.newInstance((instant.getTime()/60000L)*60000L); }
@@ -317,7 +317,7 @@ public with sharing class P11CaseService {
         stagedCycles.put(cycle.Key__c,cycle.clone(true,true,false,false));try { if(cycle.Id==null)insert cycle;else update cycle; } finally { stagedCycles.remove(cycle.Key__c); }
     }
     public static void guardCycles(List<P11_ResolutionCycle__c> rows,Boolean inserting) {
-        for(P11_ResolutionCycle__c row:rows) { P11_ResolutionCycle__c expected=stagedCycles.get(row.Key__c);if(expected==null||(!inserting&&expected.Id!=row.Id)) { row.addError('Utilice las actuaciones P11; el ciclo y su historial están protegidos.');continue; }
+        for(P11_ResolutionCycle__c row:rows) { P11_ResolutionCycle__c expected=stagedCycles.get(row.Key__c);if(expected==null||(!inserting&&expected.Id!=row.Id)) { row.addError('Utilice las actuaciones autorizadas; el ciclo y su historial están protegidos.');continue; }
             for(String field:CYCLE_COLUMNS.split(','))if(field!='Id'&&row.get(field)!=expected.get(field)) { row.addError('Modificación de ciclo ajena a la actuación autorizada.');break; }
         }
     }

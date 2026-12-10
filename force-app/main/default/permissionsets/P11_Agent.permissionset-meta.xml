@@ -473,7 +473,7 @@
         <flow>P11_Supervision</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>P11 Agente</label>
+    <label>Agente</label>
     <objectPermissions>
         <allowCreate>true</allowCreate>
         <allowDelete>false</allowDelete>

@@ -12,7 +12,7 @@
         <operation>notEqual</operation>
         <value/>
     </filters>
-    <label>P11 · Cola Incidencia técnica</label>
+    <label>Cola Incidencia técnica</label>
     <queue>P11_Tecnica</queue>
     <sharedTo>
         <role>P11_Agent</role>

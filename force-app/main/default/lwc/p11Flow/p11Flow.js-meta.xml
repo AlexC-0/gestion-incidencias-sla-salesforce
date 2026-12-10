@@ -2,8 +2,8 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <isExposed>true</isExposed>
-    <masterLabel>P11 · Recorrido operativo</masterLabel>
-    <description>Aloja un Flow P11 mediante el componente nativo lightning-flow.</description>
+    <masterLabel>Recorrido de atención</masterLabel>
+    <description>Aloja un Flow mediante el componente nativo lightning-flow.</description>
     <targets><target>lightning__AppPage</target></targets>
     <targetConfigs>
         <targetConfig targets="lightning__AppPage">

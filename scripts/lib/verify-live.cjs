@@ -24,7 +24,7 @@ async function verifyLive(){
  const [org,user,hubOrg,hubUser,scratch,...actors]=results.map(r=>r.value);
  assertIdentity(b,{org,user,hubOrg,hubUser,scratch});
  for(let k=0;k<actors.length;k++)need(actors[k].Id===b.actors[k].userId&&actors[k].Username===b.actors[k].username&&actors[k].IsActive===true,'Actor vinculado diferente o inactivo.');
- for(let k=0;k<actors.length;k++)if(b.actors[k].userRoleId)need(actors[k].UserRoleId===b.actors[k].userRoleId&&actors[k].UserRole?.DeveloperName===b.actors[k].roleName&&actors[k].UserRole?.ParentRoleId===b.actors[k].parentRoleId,'La jerarquía del actor P11 cambió.');
+ for(let k=0;k<actors.length;k++)if(b.actors[k].userRoleId)need(actors[k].UserRoleId===b.actors[k].userRoleId&&actors[k].UserRole?.DeveloperName===b.actors[k].roleName&&actors[k].UserRole?.ParentRoleId===b.actors[k].parentRoleId,'La jerarquía del actor cambió.');
  return b;
 }
-verifyLive().then(b=>process.stdout.write(JSON.stringify({status:0,result:b}))).catch(()=>{process.stdout.write(JSON.stringify({status:1,message:'No se pudo contrastar la identidad, sesión o procedencia P11 en vivo.'}));process.exitCode=1;});
+verifyLive().then(b=>process.stdout.write(JSON.stringify({status:0,result:b}))).catch(()=>{process.stdout.write(JSON.stringify({status:1,message:'No se pudo contrastar la identidad, sesión o procedencia en vivo.'}));process.exitCode=1;});

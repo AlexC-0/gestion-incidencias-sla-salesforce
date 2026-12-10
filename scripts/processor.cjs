@@ -16,9 +16,9 @@ function main(){
  else if(mode==='run')apex(b,'Id runId=P11DeadlineProcessor.requestSweep();System.assertNotEquals(null,runId);','manual');
  else if(mode==='prepare-volume'){
   need(!fs.existsSync('.local/processor/cohort.json'),'Existe una cohorte registrada. Conservarla y capturar sus resultados antes de preparar otra.');
-  const actor=b.actors.find(x=>x.role==='agent-a');need(actor,'Falta el agente P11 vinculado.');
+  const actor=b.actors.find(x=>x.role==='agent-a');need(actor,'Falta el agente vinculado.');
   const pendingPath='.local/processor/cohort-pending.json';const pending=fs.existsSync(pendingPath)?JSON.parse(fs.readFileSync(pendingPath,'utf8')):null;need(!pending||(pending.project==='P11'&&pending.orgId===b.orgId&&pending.actor===actor.userId&&/^[a-f0-9-]{36}$/.test(pending.token)),'Intento de cohorte ajeno o inválido.');
-  const token=pending?.token||crypto.randomUUID(),records=Array.from({length:200},(_,i)=>({attributes:{type:'Case'},Subject:'P11 DEMO volumen '+i,Description:'Ensayo ficticio de continuidad programada. Sin comunicaciones.',Priority:'High',P11_Category__c:'General',P11_CreateKey__c:'e3_'+token+'_'+i}));
+  const token=pending?.token||crypto.randomUUID(),records=Array.from({length:200},(_,i)=>({attributes:{type:'Case'},Subject:'Incidencia ficticia: volumen '+i,Description:'Ensayo ficticio de continuidad programada. Sin comunicaciones.',Priority:'High',P11_Category__c:'General',P11_CreateKey__c:'e3_'+token+'_'+i}));
   const keys=records.map(x=>actor.userId+':'+x.P11_CreateKey__c);const recovered=query(t,"SELECT Id,OwnerId,Priority,P11_Version__c,P11_ResponseDue__c FROM Case WHERE P11_CreateKey__c IN ('"+keys.join("','")+"')");need(recovered.length===0||recovered.length===200,'Cohorte parcial: conservar el intento para revisión, sin crear duplicados.');
   if(recovered.length===200){save('processor/cohort.json',{project:'P11',orgId:b.orgId,createdAt:new Date().toISOString(),caseIds:recovered.map(x=>x.Id),initial:recovered});console.log('Cohorte anterior recuperada sin nueva creación.');return;}
   save(stamp+'/request.json',{allOrNone:true,records});save('processor/cohort-pending.json',{project:'P11',orgId:b.orgId,token,actor:actor.userId});
@@ -44,6 +44,6 @@ function main(){
 
  const configs=query(t,"SELECT Id,State__c,TechnicalUser__c,Jobs__c,ActiveRun__c FROM P11_Processor__c WHERE Key__c='P11'");
  const runs=query(t,'SELECT Id,Status__c,Origin__c,TriggerId__c,Started__c,Completed__c,JobId__c,Scanned__c,Escalations__c,Failures__c,Detail__c FROM P11_ProcessingRun__c ORDER BY Started__c DESC LIMIT 20');save(stamp+'/state.json',{checkedAt:new Date().toISOString(),project:'P11',orgId:b.orgId,configs,runs});
- console.log('Estado técnico conservado en .local. Solo se gestionan programaciones P11 registradas.');
+ console.log('Estado técnico conservado en.local. Solo se gestionan programaciones registradas.');
 }
 try{main();}catch(e){console.error(e.message);process.exitCode=1;}

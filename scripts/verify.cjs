@@ -11,7 +11,7 @@ function validate(){
   if(/\.(cls|trigger)$/.test(f)){try{apexSource(raw,f)}catch(e){issues.push(e.message)}class Listener extends ApexErrorListener{apexSyntaxError(line,col,msg){issues.push(f+':'+line+':'+col+' '+msg)}}const {parser}=ApexParserFactory.createLexerAndParser(s,new Listener());f.endsWith('.cls')?parser.compilationUnit():parser.triggerUnit();apex++;if(!fs.existsSync(f+'-meta.xml'))issues.push('Falta acompañante de '+f);}
  }
  for(const f of files('scripts').filter(f=>f.endsWith('.cjs'))){try{new (require('node:vm').Script)(fs.readFileSync(f,'utf8'),{filename:f})}catch(e){issues.push(e.message)}}
- if(issues.length)throw new Error(issues.join('\n'));return {apexSyntaxFiles:apex,metadataXmlFiles:xml,semanticCompilation:'pendiente de Salesforce P11'};
+ if(issues.length)throw new Error(issues.join('\n'));return {apexSyntaxFiles:apex,metadataXmlFiles:xml,semanticCompilation:'pendiente de Salesforce'};
 }
 if(require.main===module){try{const result=validate();fs.mkdirSync('.local',{recursive:true});fs.writeFileSync('.local/local-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),...result},null,2));console.log(JSON.stringify(result,null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
 module.exports={files,parseXml,validate,apexSource};

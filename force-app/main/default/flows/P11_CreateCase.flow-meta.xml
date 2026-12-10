@@ -132,8 +132,8 @@
             <stringValue>Low</stringValue>
         </value>
     </choices>
-    <interviewLabel>P11 · Crear caso {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>P11 · Crear caso</label>
+    <interviewLabel>Alta de incidencia {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Alta de incidencia</label>
     <processType>Flow</processType>
     <runInMode>DefaultMode</runInMode>
     <screens>

@@ -12,7 +12,7 @@
         <operation>notEqual</operation>
         <value/>
     </filters>
-    <label>P11 · Cola Consulta</label>
+    <label>Cola Consulta</label>
     <queue>P11_Consulta</queue>
     <sharedTo>
         <role>P11_Agent</role>
