@@ -1,6 +1,13 @@
 # Evidencia de las funcionalidades
 
-## Revisión local posterior a publicación · 2026-12-10
+## Corrección local de mensajes y comparación XML · 2026-12-10
+
+Base revisada: d4746e39baba6ba42acc4d3202260dcf6de44655, main y remoto esperado; árbol inicial limpio. Resultado actual: 92 pruebas, análisis de 17 archivos Apex/199 XML y contraste parcial de 203 XML; conversión auténtica de 89 archivos/198 miembros y aceptación local correctas. La regresión reprodujo primero la aceptación indebida del intercambio Help/SubjectInput; tras corregirlo, la copia reordenada se rechaza y el orden original pasa. Un fallo conserva paquete y recibo válidos anteriores; CRLF/LF y concesiones independientes reordenadas siguen siendo equivalentes.
+
+Se corrigen siete mensajes Apex y el errorMessage del ensayo de recuperación, conservando condiciones, permisos, claves, códigos y regla inactiva. STATUS registra por separado los comandos y la evidencia privada de esta corrección. Los resultados siguientes pertenecen a revisiones anteriores: se mantienen los 18 criterios, recibos, huellas y fecha de las 56 pruebas Apex históricas. No se ejecutó Salesforce ni se desplegó este árbol.
+
+
+## Revisión editorial anterior publicada en d4746e3 · 2026-12-10
 
 Base revisada: 9219348745f6861cf945c6c0ea424e2e8bca293e, main y origin del repositorio esperado; árbol inicial limpio. Esta revisión ejecuta 88 pruebas locales, sintaxis de 17 Apex/199 XML, control parcial de 203 XML y conversión física validada de 89 archivos/198 miembros. Las regresiones nuevas cubren paquetes incompletos, conservación de evidencia válida, aceptación local e identificación segura de datos ficticios. STATUS separa cada comprobación y LOCAL_REVIEW detalla etiquetas actuales frente a las observadas históricamente.
 
@@ -77,7 +84,7 @@ Apex, API, carreras reales, interfaz, asociaciones nativas de festivos y demostr
 
 ## Ampliación local de Ciclo de resolución · 2026-12-05
 
-La decisión vigente limita el entorno a la cuenta Developer existente y permite desarrollar la Ciclo de resolución sin esperar plataforma. La revisión de recursos se realizó una vez: cuota simultánea 3/3 ocupada y licencias Developer 4/4; p09-validation 4/5, p10-dev y p10-validation 2/2. Procedencia, caducidad y resultados nuevos se conservan en .local/runs/2026-12-05-e2-1796475570845.
+La decisión vigente limita el entorno a la cuenta Developer existente y permite desarrollar el ciclo de resolución sin esperar plataforma. La revisión de recursos se realizó una vez: cuota simultánea 3/3 ocupada y licencias Developer 4/4; p09-validation 4/5, p10-dev y p10-validation 2/2. Procedencia, caducidad y resultados nuevos se conservan en .local/runs/2026-12-05-e2-1796475570845.
 
 El candidato p10-dev se contrastó en lectura y contiene 50 oportunidades, 46 presupuestos, 69 líneas, 6 productos, 7 aplicaciones y 30 filas de evidencia de aplicación. Se consultó el cierre documentado del entorno anterior. No se respaldó, borró, desactivó ni sobrescribió ningún entorno. La propuesta incluye límites de restauración histórica; no equivale a una retirada aprobada.
 
@@ -110,7 +117,7 @@ El endpoint UserInfo respondió correctamente con la autenticación inspeccionad
 
 Las regresiones nuevas se ejecutaron primero con ausencia de implementación y detectaron los fallos previstos. Se volvieron a ejecutar tras las correcciones y aprobaron. No se registran esas pruebas locales como ejecución Apex, API, interfaz o carreras.
 
-Esta revisión inicial mantenía la Ciclo de resolución condicionada a la aceptación de la primera. Esa planificación está sustituida por el desarrollo local independiente y el uso exclusivo de los recursos existentes descritos en [DEV_HUB.md](DEV_HUB.md).
+Esta revisión inicial mantenía el ciclo de resolución condicionado a la aceptación del alta y la primera respuesta. Esa planificación está sustituida por el desarrollo local independiente y el uso exclusivo de los recursos existentes descritos en [DEV_HUB.md](DEV_HUB.md).
 
 El alcance editorial actual comprende todos los materiales propios publicables, incluidas instrucciones, nuevas herramientas, pruebas y documentación. Se excluyen .local, .git y dependencias de terceros; se conservan licencias y referencias legítimas. No se afirma revisión de organizaciones o artefactos remotos no inspeccionados.
 

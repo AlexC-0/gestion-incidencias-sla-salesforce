@@ -12,7 +12,7 @@ El servidor comprueba identidad, permisos, sharing, campos, versión, bloqueo Ca
 
 BusinessHours es la autoridad única después de seis contrastes nativos en el mismo destino. La diferencia observada de precisión de pausa justifica la decisión dentro de las reglas V1, sin inferir una imposibilidad general de Salesforce. Se mantienen v1/v2, sus calendarios y festivos independientes, Default, instantáneas y ciclos cerrados. La política breve de ensayo está aislada por tipo de registro.
 
-Se conservaron organización, actores, cohorte y todos los recibos anteriores. No se intervino en otros proyectos, respaldos o recursos ajenos. La retirada anterior de capacidad no se repitió. No hubo staging, commits, push, releases ni pull requests.
+Se conservaron organización, actores, cohorte y todos los recibos anteriores. No se intervino en otros proyectos, respaldos o recursos ajenos. La retirada anterior de capacidad no se repitió.
 
 ## Evidencia determinante
 
@@ -39,4 +39,4 @@ El respaldo íntegro de los resultados permanece privado en .local/closing, con 
 
 ## Conclusión
 
-Procede el cierre técnico de V1 por resultados reales y correspondencia acreditada. readiness=ready-for-technical-closure expresa esa aptitud; v1=open y accepted=false en el runner preservan la separación entre comprobación y un cierre administrativo automático. No quedan pendientes técnicos. Las nuevas fuentes revisadas requieren validación en plataforma antes de atribuirles estos resultados; staging, commit y push siguen siendo manuales.
+Procede el cierre técnico de V1 por resultados reales y correspondencia acreditada. readiness=ready-for-technical-closure expresa esa aptitud; v1=open y accepted=false en el runner preservan la separación entre comprobación y un cierre administrativo automático. No quedan pendientes técnicos. Las nuevas fuentes revisadas requieren validación en plataforma antes de atribuirles estos resultados.

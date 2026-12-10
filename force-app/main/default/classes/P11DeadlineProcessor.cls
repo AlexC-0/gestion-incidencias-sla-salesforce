@@ -10,7 +10,7 @@ public without sharing class P11DeadlineProcessor {
     private static final String RUN_FIELDS='Id,OwnerId,Status__c,Started__c,Completed__c,JobId__c,Detail__c,Scanned__c,Escalations__c,Failures__c,Origin__c,TriggerId__c';
     private static final String REG_FIELDS='Id,OwnerId,Key__c,TechnicalUser__c,ActiveRun__c,Jobs__c,State__c';
     public static void requireTechnical() {
-        check(FeatureManagement.checkPermission('P11_Process'),'Falta el permiso técnico de procesamiento P11.');
+        check(FeatureManagement.checkPermission('P11_Process'),'Se requiere permiso técnico de procesamiento.');
     }
     private static void check(Boolean condition,String message) { if(!condition)throw new ProcessingException(message); }
     @TestVisible private static Datetime minute(Datetime value) { return Datetime.newInstance((value.getTime()/60000)*60000); }
@@ -59,7 +59,7 @@ public without sharing class P11DeadlineProcessor {
         for(CronTrigger job:[SELECT Id,OwnerId,CronExpression,State,CronJobDetail.Name,CronJobDetail.JobType FROM CronTrigger WHERE CronJobDetail.Name IN :names AND State NOT IN ('DELETED','COMPLETE','ERROR')])existing.put(job.CronJobDetail.Name,job);
         for(String name:existing.keySet())verifyJob(existing.get(name),stored,name);
         Integer missing=12-existing.size();
-        check([SELECT COUNT() FROM CronTrigger WHERE CronJobDetail.JobType='7' AND State NOT IN ('DELETED','COMPLETE','ERROR')]+missing<=100,'Sin cuota suficiente para las doce franjas P11.');
+        check([SELECT COUNT() FROM CronTrigger WHERE CronJobDetail.JobType='7' AND State NOT IN ('DELETED','COMPLETE','ERROR')]+missing<=100,'No hay cuota de programación suficiente para las doce franjas.');
         List<Id> ids=new List<Id>();Map<String,Object> registered=new Map<String,Object>();
         for(Integer m=0;m<60;m+=5) {
             String name=jobName(m);Id jobId;
@@ -114,7 +114,7 @@ public without sharing class P11DeadlineProcessor {
     }
     public static void verifyBatch(Id runId,Id jobId) {
         requireTechnical();check(System.isBatch(),'Entrada exclusiva de Batch Apex.');P11_Processor__c config=registry(false);P11_ProcessingRun__c current=run(runId);
-        check(config.ActiveRun__c==runId,'La ejecución no es la activa del registro P11.');check(String.isNotBlank(current.JobId__c)&&Id.valueOf(current.JobId__c)==jobId,'El lote no corresponde al trabajo registrado.');check(new Set<String>{'Queued','Running'}.contains(current.Status__c),'Estado de ejecución no procesable: '+current.Status__c);
+        check(config.ActiveRun__c==runId,'La ejecución no es la activa del registro de procesamiento.');check(String.isNotBlank(current.JobId__c)&&Id.valueOf(current.JobId__c)==jobId,'El lote no corresponde al trabajo registrado.');check(new Set<String>{'Queued','Running'}.contains(current.Status__c),'Estado de ejecución no procesable: '+current.Status__c);
         AsyncApexJob job=[SELECT CreatedById,ApexClass.Name FROM AsyncApexJob WHERE Id=:jobId];check(job.CreatedById==UserInfo.getUserId()&&job.ApexClass.Name=='P11DeadlineBatch','Procedencia del lote no verificada.');
     }
     public static void processScope(Id runId,Id jobId,List<Id> cycleIds) {

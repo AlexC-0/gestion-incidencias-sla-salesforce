@@ -10,7 +10,7 @@ global with sharing class P11CaseApi {
             RestContext.response.statusCode=ex.getMessage().startsWith('Conflicto:')?409:422;
             RestContext.response.responseBody=Blob.valueOf(JSON.serialize(new Map<String,String>{'message'=>ex.getMessage()}));
         } catch(Exception ex) {
-            RestContext.response.statusCode=400; RestContext.response.responseBody=Blob.valueOf('{"message":"Solicitud no válida. Compruebe el contrato P11."}');
+            RestContext.response.statusCode=400; RestContext.response.responseBody=Blob.valueOf('{"message":"Solicitud de incidencia no válida. Compruebe los datos de entrada."}');
         }
     }
 }

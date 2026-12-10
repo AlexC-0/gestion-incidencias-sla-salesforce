@@ -12,7 +12,21 @@ function members(root){return children(root).filter(n=>n.localName==='types').fl
 const locations={ApexClass:['classes','.cls'],ApexTrigger:['triggers','.trigger'],CustomObject:['objects','.object'],CustomMetadata:['customMetadata','.md'],CustomPermission:['customPermissions','.customPermission'],PermissionSet:['permissionsets','.permissionset'],Queue:['queues','.queue'],Settings:['settings','.settings'],Flow:['flows','.flow'],FlexiPage:['flexipages','.flexipage'],CustomTab:['tabs','.tab'],CustomApplication:['applications','.app'],Layout:['layouts','.layout'],Role:['roles','.role']};
 const nested={BusinessProcess:'businessProcesses',RecordType:'recordTypes',ValidationRule:'validationRules'};
 const componentTypes={fields:'CustomField',listViews:'ListView',businessProcesses:'BusinessProcess',recordTypes:'RecordType',validationRules:'ValidationRule'};
-function shape(node,name=node.localName){const content=children(node);return JSON.stringify([name,Array.from(node.attributes||[]).filter(a=>!a.name.startsWith('xmlns')).map(a=>[a.localName,a.value]).sort(),content.length?content.map(n=>shape(n)).sort():node.textContent.replaceAll('\r\n','\n').trim()]);}
+// Estas colecciones representan concesiones o definiciones identificadas, sin orden de presentación.
+// Las demás repeticiones mantienen su secuencia: campos de pantalla, opciones, secciones y columnas.
+const unordered={
+ PermissionSet:new Set(['applicationVisibilities','classAccesses','customMetadataTypeAccesses','customPermissions','customSettingAccesses','externalDataSourceAccesses','fieldPermissions','flowAccesses','objectPermissions','pageAccesses','recordTypeVisibilities','tabSettings','userPermissions']),
+ CustomMetadata:new Set(['values']),
+ BusinessHoursSettings:new Set(['businessHours','holidays']),
+ Flow:new Set(['actionCalls','assignments','choices','constants','decisions','formulas','recordCreates','recordDeletes','recordLookups','recordUpdates','screens','subflows','textTemplates','variables'])
+};
+function shape(node,name=node.localName){
+ const content=children(node),groups=new Map();
+ for(const child of content){const tag=child.localName;if(!groups.has(tag))groups.set(tag,[]);groups.get(tag).push(shape(child));}
+ // Metadata API puede reordenar propiedades distintas; solo se ordenan repeticiones autorizadas.
+ const normalized=[...groups].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([tag,values])=>[tag,unordered[name]?.has(tag)?values.sort():values]);
+ return JSON.stringify([name,Array.from(node.attributes||[]).filter(a=>!a.name.startsWith('xmlns')).map(a=>[a.localName,a.value]).sort(),content.length?normalized:node.textContent.replaceAll('\r\n','\n').trim()]);
+}
 function validatePackage(output,{manifest='manifest/package.xml',source='force-app/main/default'}={}){
  const expected=members(xml(manifest)),actual=members(xml(path.join(output,'package.xml')));
  const expanded=new Set(expected),required=new Set(['package.xml']);
